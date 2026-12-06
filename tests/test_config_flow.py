@@ -24,10 +24,32 @@ from custom_components.fortune.const import (
 )
 
 
-def _form(profile_data: dict[str, Any]) -> dict[str, Any]:
-    """Stored profile data as the form sends it: one list choice instead of -a / -o."""
-    data = {k: v for k, v in profile_data.items() if k not in (CONF_ALL, CONF_OFFENSIVE)}
-    return {**data, "lists": "standard"}
+def _form(profile_data: dict[str, Any], **changes: Any) -> dict[str, Any]:
+    """Stored profile data as the first page sends it."""
+    data = {
+        k: v
+        for k, v in profile_data.items()
+        if k not in (CONF_ALL, CONF_OFFENSIVE, CONF_SOURCES, "percentages")
+    }
+    return {
+        **data,
+        "lists": "standard",
+        "quick": "manual",
+        CONF_DATABASES: [],
+        "offensive_databases": [],
+        "set_percentages": False,
+        **changes,
+    }
+
+
+def _defaults(result: Any) -> dict[str, Any]:
+    out = {}
+    for key in result["data_schema"].schema:
+        if callable(getattr(key, "default", None)):
+            out[str(key)] = key.default()
+        elif key.description and "suggested_value" in key.description:
+            out[str(key)] = key.description["suggested_value"]
+    return out
 
 
 def _database_options(result: Any, field: str = CONF_DATABASES) -> list[dict[str, str]]:
@@ -103,7 +125,7 @@ async def test_add_profile(
     profile_data: dict[str, Any],
     loaded: bool,
 ) -> None:
-    """Add a profile; bad input shows the fortune error on the right field."""
+    """Add a profile: two lists, quick selection, percentages on page two."""
     mock_config_entry.add_to_hass(hass)
     if loaded:
         await hass.config_entries.async_setup(mock_config_entry.entry_id)
@@ -118,49 +140,80 @@ async def test_add_profile(
     assert {"value": "off/racism", "label": "racism (4)"} in rude
     assert (len(normal), len(rude)) == (45, 26)
 
-    bad = {**_form(profile_data), "name": "Pratchett", CONF_SOURCES: "nope"}
-    result = await hass.config_entries.subentries.async_configure(result["flow_id"], bad)
-    assert result["errors"] == {CONF_SOURCES: "unknown_source"}
-    assert result["description_placeholders"]["detail"] == "nope"
+    # quick selection works like a button: the form comes back filled
+    flow = result["flow_id"]
+    result = await hass.config_entries.subentries.async_configure(
+        flow, _form(profile_data, quick="all")
+    )
+    assert result["step_id"] == "user"
+    defaults = _defaults(result)
+    assert len(defaults[CONF_DATABASES]) == 45 and len(defaults["offensive_databases"]) == 26
+    assert defaults["quick"] == "manual"
+    result = await hass.config_entries.subentries.async_configure(
+        flow, _form(profile_data, quick="none", **{CONF_DATABASES: ["zippy"]})
+    )
+    assert _defaults(result)[CONF_DATABASES] == []
+    result = await hass.config_entries.subentries.async_configure(
+        flow, _form(profile_data, quick="all_standard")
+    )
+    assert len(_defaults(result)[CONF_DATABASES]) == 45
+    assert _defaults(result)["offensive_databases"] == []
+    result = await hass.config_entries.subentries.async_configure(
+        flow, _form(profile_data, quick="all_offensive")
+    )
+    assert _defaults(result)[CONF_DATABASES] == []
+    assert len(_defaults(result)["offensive_databases"]) == 26
 
-    bad = {**_form(profile_data), CONF_LENGTH_FILTER: "short", CONF_LENGTH: 1}
-    result = await hass.config_entries.subentries.async_configure(result["flow_id"], bad)
+    # a length error stays on the first page
+    result = await hass.config_entries.subentries.async_configure(
+        flow,
+        _form(profile_data, **{CONF_LENGTH_FILTER: "short", CONF_LENGTH: 1}),
+    )
     assert result["errors"] == {CONF_LENGTH: "no_matching_fortunes"}
 
-    good = {
-        **_form(profile_data),
-        "name": "Pratchett",
-        "lists": "all",
-        CONF_SOURCES: " 80%  pratchett ",
-        CONF_DATABASES: ["zippy"],
-        "offensive_databases": ["off/art"],
-    }
-    result = await hass.config_entries.subentries.async_configure(result["flow_id"], good)
+    # page two: one percentage per database, the rest shares the remainder
+    result = await hass.config_entries.subentries.async_configure(
+        flow,
+        _form(
+            profile_data,
+            name="Pratchett",
+            set_percentages=True,
+            lists="all",
+            **{CONF_DATABASES: ["pratchett", "zippy"], "offensive_databases": ["off/art"]},
+        ),
+    )
+    assert result["step_id"] == "percentages"
+    assert set(_defaults(result)) >= {"pratchett", "zippy", "off/art", CONF_SOURCES}
+    result = await hass.config_entries.subentries.async_configure(
+        flow, {"pratchett": 70, "zippy": 40}
+    )
+    assert result["errors"] == {"base": "percent_over"}
+    result = await hass.config_entries.subentries.async_configure(
+        flow, {"pratchett": 70, CONF_SOURCES: "nope"}
+    )
+    assert result["errors"] == {"base": "unknown_source"}
+    result = await hass.config_entries.subentries.async_configure(
+        flow, {"pratchett": 70, CONF_SOURCES: ""}
+    )
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["title"] == "Pratchett"
-    assert result["data"][CONF_SOURCES] == "80% pratchett"
-    assert result["data"][CONF_DATABASES] == ["zippy", "off/art"]
-    assert "offensive_databases" not in result["data"]
-    assert (result["data"][CONF_ALL], result["data"][CONF_OFFENSIVE]) == (True, False)
-    assert "lists" not in result["data"]
+    data = result["data"]
+    assert data[CONF_DATABASES] == ["pratchett", "zippy", "off/art"]
+    assert data["percentages"] == {"pratchett": 70.0}
+    assert (data[CONF_ALL], data[CONF_OFFENSIVE]) == (True, False)
+    assert not {"quick", "set_percentages", "offensive_databases"} & data.keys()
     await hass.async_block_till_done()
     assert len(mock_config_entry.subentries) == 2
 
 
 @pytest.mark.parametrize(
-    ("error", "field", "key"),
-    [
-        ("no_databases", "base", "no_databases"),
-        ("os", "base", "read_error"),
-    ],
+    ("error", "key"),
+    [("no_databases", "no_databases"), ("os", "read_error")],
 )
 async def test_add_profile_library_errors(
-    *,
     hass: HomeAssistant,
     mock_config_entry: MockConfigEntry,
     profile_data: dict[str, Any],
     error: str,
-    field: str,
     key: str,
 ) -> None:
     """Library problems are reported as base errors."""
@@ -176,48 +229,63 @@ async def test_add_profile_library_errors(
         result = await hass.config_entries.subentries.async_configure(
             result["flow_id"], _form(profile_data)
         )
-    assert result["errors"] == {field: key}
+    assert result["errors"] == {"base": key}
 
 
 async def test_reconfigure_profile(
     hass: HomeAssistant, init_integration: MockConfigEntry, profile_data: dict[str, Any]
 ) -> None:
-    """Change a profile."""
+    """Old free sources become selections and percentages; changes are saved."""
     entry = init_integration
     hass.config_entries.async_update_subentry(
         entry,
         entry.subentries["profile1"],
-        data={**profile_data, CONF_DATABASES: ["zippy", "vanished", "off/art"]},
+        data={
+            **profile_data,
+            CONF_SOURCES: "60% startrek all",
+            CONF_DATABASES: ["zippy", "vanished", "off/art"],
+        },
     )
     await hass.async_block_till_done()
     result = await entry.start_subentry_reconfigure_flow(hass, "profile1")
     assert result["type"] is FlowResultType.FORM
-    defaults = {
-        str(k): k.default()
-        for k in result["data_schema"].schema
-        if callable(getattr(k, "default", None))
-    }
-    assert defaults[CONF_DATABASES] == ["zippy"]  # unknown names are dropped from the form
-    assert defaults["offensive_databases"] == ["off/art"]  # stored off/ names, second list
+    defaults = _defaults(result)
+    assert defaults[CONF_DATABASES] == ["startrek", "zippy"]  # unknown names dropped
+    assert defaults["offensive_databases"] == ["off/art"]
+    assert defaults["set_percentages"] is True
     assert defaults["lists"] == "standard"
+    flow = result["flow_id"]
     result = await hass.config_entries.subentries.async_configure(
-        result["flow_id"], {**_form(profile_data), CONF_SOURCES: "50% x"}
+        flow,
+        _form(
+            profile_data,
+            set_percentages=True,
+            **{CONF_DATABASES: ["startrek", "zippy"], "offensive_databases": ["off/art"]},
+        ),
     )
-    assert result["errors"] == {CONF_SOURCES: "unknown_source"}
+    assert result["step_id"] == "percentages"
+    defaults = _defaults(result)
+    assert defaults["startrek"] == 60.0 and defaults[CONF_SOURCES] == "all"
     result = await hass.config_entries.subentries.async_configure(
-        result["flow_id"],
-        {
-            **_form(profile_data),
-            "name": "Zippy",
-            CONF_SOURCES: "zippy",
-            CONF_DATABASES: [],
-            "lists": "offensive",
-        },
+        flow, {"startrek": 60, CONF_SOURCES: "all"}
     )
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "reconfigure_successful"
     await hass.async_block_till_done()
+    data = entry.subentries["profile1"].data
+    assert data[CONF_SOURCES] == "all"
+    assert data["percentages"] == {"startrek": 60.0}
+
+    # without percentages, sources and percentages are cleared
+    result = await entry.start_subentry_reconfigure_flow(hass, "profile1")
+    result = await hass.config_entries.subentries.async_configure(
+        result["flow_id"],
+        _form(profile_data, name="Zippy", lists="offensive", **{CONF_DATABASES: ["zippy"]}),
+    )
+    assert result["type"] is FlowResultType.ABORT
+    await hass.async_block_till_done()
     subentry: ConfigSubentry = entry.subentries["profile1"]
     assert subentry.title == "Zippy"
-    assert subentry.data[CONF_SOURCES] == "zippy"
+    assert subentry.data[CONF_SOURCES] == ""
+    assert subentry.data["percentages"] == {}
     assert (subentry.data[CONF_ALL], subentry.data[CONF_OFFENSIVE]) == (False, True)

@@ -115,3 +115,23 @@ async def test_fit_state_switch_removed(
     await hass.async_block_till_done()
     assert registry.async_get("switch.old_fit_state") is None
     assert hass.states.get(FIT) is None
+
+
+def test_split_and_build_sources() -> None:
+    """Free sources become selections and percentages; the rest stays text."""
+    from custom_components.fortune.coordinator import database_sources, split_sources
+
+    known = {"startrek", "zippy", "off/art"}
+    assert split_sources("90% startrek zippy 10% all x% off/art", known) == (
+        ["startrek", "zippy", "off/art"],
+        {"startrek": 90.0},
+        "10% all x%",
+    )
+    assert split_sources("", known) == ([], {}, "")
+    assert database_sources(
+        {
+            "sources": "10% all",
+            "databases": ["startrek", "zippy"],
+            "percentages": {"startrek": 62.5},
+        }
+    ) == ["10%", "all", "62.5%", "startrek", "zippy"]

@@ -43,9 +43,10 @@
           "description": "Un profil est un appareil avec un capteur qui affiche la citation actuelle et un bouton pour en tirer une nouvelle.",
           "data": {
             "name": "Nom",
+            "quick": "Sélection rapide",
             "databases": "Bases de données",
             "offensive_databases": "Bases de données choquantes",
-            "sources": "Sources",
+            "set_percentages": "Définir des pourcentages",
             "lists": "Listes (-a / -o)",
             "equal": "Fichiers de taille égale (-e)",
             "length_filter": "Longueur (-s / -l)",
@@ -58,9 +59,10 @@
           },
           "data_description": {
             "name": "Nom du profil et de son appareil.",
-            "databases": "Bases de données à utiliser, pondérées par leur taille (ou à parts égales avec -e). Combinées avec Sources ; si les deux listes et Sources sont vides, toutes les bases standard sont utilisées.",
+            "quick": "Remplit les deux listes ci-dessous. Choisissez une entrée et sélectionnez Suivant : le formulaire revient avec les listes remplies, prêtes à être ajustées.",
+            "databases": "Bases de données à utiliser, pondérées par leur taille (à parts égales avec -e, ou selon les pourcentages de la page suivante). Si les deux listes sont vides, toutes les bases standard sont utilisées.",
             "offensive_databases": "Bases choquantes (de off/) à utiliser, combinées avec les bases ci-dessus. Elles sont utilisées quel que soit le réglage Listes.",
-            "sources": "Facultatif, pour des pourcentages : fichiers, dossiers ou « all », chacun éventuellement précédé d'un pourcentage, p. ex. « 90% startrek ». Les bases sélectionnées ci-dessus se partagent le reste.",
+            "set_percentages": "À la page suivante, attribuer aux bases sélectionnées une part en pourcentage ([n%] de fortune). Les bases sans pourcentage se partagent le reste.",
             "lists": "Standard ne tire que des citations inoffensives ; Toutes les listes (-a) inclut les choquantes ; Choquantes uniquement (-o) tire seulement de off/.",
             "equal": "Considérer tous les fichiers comme de taille égale au lieu de les pondérer par leur nombre de citations.",
             "length_filter": "Uniquement les citations courtes (-s), uniquement les longues (-l), ou toutes.",
@@ -77,9 +79,10 @@
           "description": "Un profil est un appareil avec un capteur qui affiche la citation actuelle et un bouton pour en tirer une nouvelle.",
           "data": {
             "name": "Nom",
+            "quick": "Sélection rapide",
             "databases": "Bases de données",
             "offensive_databases": "Bases de données choquantes",
-            "sources": "Sources",
+            "set_percentages": "Définir des pourcentages",
             "lists": "Listes (-a / -o)",
             "equal": "Fichiers de taille égale (-e)",
             "length_filter": "Longueur (-s / -l)",
@@ -92,9 +95,10 @@
           },
           "data_description": {
             "name": "Nom du profil et de son appareil.",
-            "databases": "Bases de données à utiliser, pondérées par leur taille (ou à parts égales avec -e). Combinées avec Sources ; si les deux listes et Sources sont vides, toutes les bases standard sont utilisées.",
+            "quick": "Remplit les deux listes ci-dessous. Choisissez une entrée et sélectionnez Suivant : le formulaire revient avec les listes remplies, prêtes à être ajustées.",
+            "databases": "Bases de données à utiliser, pondérées par leur taille (à parts égales avec -e, ou selon les pourcentages de la page suivante). Si les deux listes sont vides, toutes les bases standard sont utilisées.",
             "offensive_databases": "Bases choquantes (de off/) à utiliser, combinées avec les bases ci-dessus. Elles sont utilisées quel que soit le réglage Listes.",
-            "sources": "Facultatif, pour des pourcentages : fichiers, dossiers ou « all », chacun éventuellement précédé d'un pourcentage, p. ex. « 90% startrek ». Les bases sélectionnées ci-dessus se partagent le reste.",
+            "set_percentages": "À la page suivante, attribuer aux bases sélectionnées une part en pourcentage ([n%] de fortune). Les bases sans pourcentage se partagent le reste.",
             "lists": "Standard ne tire que des citations inoffensives ; Toutes les listes (-a) inclut les choquantes ; Choquantes uniquement (-o) tire seulement de off/.",
             "equal": "Considérer tous les fichiers comme de taille égale au lieu de les pondérer par leur nombre de citations.",
             "length_filter": "Uniquement les citations courtes (-s), uniquement les longues (-l), ou toutes.",
@@ -104,6 +108,16 @@
             "show_file": "Faire précéder la citation du fichier dont elle provient, comme fortune -c.",
             "interval": "Minutes entre deux tirages automatiques. Avec 0, une citation n'est tirée que sur demande du bouton ou d'une action.",
             "draw_time": "Facultatif : tirer aussi une nouvelle citation chaque jour à cette heure, p. ex. une citation du jour à 07:00. Avec un intervalle de tirage de 0, le tirage n’a lieu qu’à ce moment."
+          }
+        },
+        "percentages": {
+          "title": "Pourcentages",
+          "description": "Facultatif : la part de chaque base sélectionnée en pourcentage. Si un champ reste vide, cette base partage le reste avec les autres champs vides. Le total ne doit pas dépasser 100 %.",
+          "data": {
+            "sources": "Autres sources (experts)"
+          },
+          "data_description": {
+            "sources": "Facultatif, comme sur la ligne de commande de fortune : dossiers ou « all », chacun éventuellement précédé d'un pourcentage, p. ex. « 10% all »."
           }
         }
       },
@@ -177,6 +191,15 @@
         "standard": "Standard (inoffensives)",
         "all": "Toutes les listes (-a)",
         "offensive": "Choquantes uniquement (-o)"
+      }
+    },
+    "quick": {
+      "options": {
+        "manual": "Utiliser la sélection ci-dessous",
+        "all_standard": "Tout sélectionner (inoffensives)",
+        "all_offensive": "Tout sélectionner (choquantes)",
+        "all": "Tout sélectionner",
+        "none": "Ne rien sélectionner"
       }
     }
   },

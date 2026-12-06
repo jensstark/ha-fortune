@@ -43,9 +43,10 @@
           "description": "A profile is a device with a sensor showing the current fortune and a button to draw a new one.",
           "data": {
             "name": "Name",
+            "quick": "Quick selection",
             "databases": "Databases",
             "offensive_databases": "Offensive databases",
-            "sources": "Sources",
+            "set_percentages": "Set percentages",
             "lists": "Lists (-a / -o)",
             "equal": "Equal file sizes (-e)",
             "length_filter": "Length (-s / -l)",
@@ -58,9 +59,10 @@
           },
           "data_description": {
             "name": "Name of the profile and its device.",
-            "databases": "Databases to draw from, weighted by their size (or equally with -e). Combined with Sources; if both lists and Sources are empty, all standard databases are used.",
+            "quick": "Fills the two lists below. Choose an entry and select Next: the form comes back with the lists filled, ready to adjust.",
+            "databases": "Databases to draw from, weighted by their size (or equally with -e, or by the percentages on the next page). If both lists are empty, all standard databases are used.",
             "offensive_databases": "Offensive databases (from off/) to draw from, combined with the databases above. They are used whatever Lists says.",
-            "sources": "Optional, for percentages: files, directories or 'all', each optionally preceded by a percentage, e.g. '90% startrek'. Databases selected above share the remaining percentage.",
+            "set_percentages": "On the next page, give selected databases a share in percent (fortune's [n%]). Databases without a percentage share the rest.",
             "lists": "Standard draws only inoffensive fortunes; All lists (-a) includes the offensive ones; Offensive only (-o) draws from off/ alone.",
             "equal": "Consider all fortune files to be of equal size instead of weighting them by their number of fortunes.",
             "length_filter": "Only short fortunes (-s), only long ones (-l), or any.",
@@ -77,9 +79,10 @@
           "description": "A profile is a device with a sensor showing the current fortune and a button to draw a new one.",
           "data": {
             "name": "Name",
+            "quick": "Quick selection",
             "databases": "Databases",
             "offensive_databases": "Offensive databases",
-            "sources": "Sources",
+            "set_percentages": "Set percentages",
             "lists": "Lists (-a / -o)",
             "equal": "Equal file sizes (-e)",
             "length_filter": "Length (-s / -l)",
@@ -92,9 +95,10 @@
           },
           "data_description": {
             "name": "Name of the profile and its device.",
-            "databases": "Databases to draw from, weighted by their size (or equally with -e). Combined with Sources; if both lists and Sources are empty, all standard databases are used.",
+            "quick": "Fills the two lists below. Choose an entry and select Next: the form comes back with the lists filled, ready to adjust.",
+            "databases": "Databases to draw from, weighted by their size (or equally with -e, or by the percentages on the next page). If both lists are empty, all standard databases are used.",
             "offensive_databases": "Offensive databases (from off/) to draw from, combined with the databases above. They are used whatever Lists says.",
-            "sources": "Optional, for percentages: files, directories or 'all', each optionally preceded by a percentage, e.g. '90% startrek'. Databases selected above share the remaining percentage.",
+            "set_percentages": "On the next page, give selected databases a share in percent (fortune's [n%]). Databases without a percentage share the rest.",
             "lists": "Standard draws only inoffensive fortunes; All lists (-a) includes the offensive ones; Offensive only (-o) draws from off/ alone.",
             "equal": "Consider all fortune files to be of equal size instead of weighting them by their number of fortunes.",
             "length_filter": "Only short fortunes (-s), only long ones (-l), or any.",
@@ -104,6 +108,16 @@
             "show_file": "Prefix the fortune with the cookie file it came from, as fortune -c does.",
             "interval": "Minutes between automatically drawn fortunes. 0 draws only when the button or an action asks for it.",
             "draw_time": "Optional: also draw a new fortune every day at this time, e.g. a fortune of the day at 07:00. Combine with a draw interval of 0 to draw only then."
+          }
+        },
+        "percentages": {
+          "title": "Percentages",
+          "description": "Optional: the share of each selected database in percent. Leave a field empty and that database shares the remaining percentage with the other empty ones. The total of all entries must not exceed 100 %.",
+          "data": {
+            "sources": "Further sources (experts)"
+          },
+          "data_description": {
+            "sources": "Optional, as on the fortune command line: directories or 'all', each optionally preceded by a percentage, e.g. '10% all'."
           }
         }
       },
@@ -177,6 +191,15 @@
         "standard": "Standard (inoffensive)",
         "all": "All lists (-a)",
         "offensive": "Offensive only (-o)"
+      }
+    },
+    "quick": {
+      "options": {
+        "manual": "Use the selection below",
+        "all_standard": "Select all inoffensive",
+        "all_offensive": "Select all offensive",
+        "all": "Select all",
+        "none": "Select none"
       }
     }
   },

@@ -6,6 +6,7 @@ from collections.abc import Mapping
 from typing import Any
 
 from homeassistant.config_entries import (
+    SOURCE_RECONFIGURE,
     ConfigEntry,
     ConfigEntryState,
     ConfigFlow,
@@ -42,6 +43,9 @@ from .const import (
     CONF_NO_REPEAT,
     CONF_OFFENSIVE,
     CONF_OFFENSIVE_DATABASES,
+    CONF_PERCENTAGES,
+    CONF_QUICK,
+    CONF_SET_PERCENTAGES,
     CONF_SHOW_FILE,
     CONF_SOURCES,
     CONF_USER_DIR,
@@ -54,9 +58,22 @@ from .const import (
     LENGTH_FILTERS,
     LISTS_OPTIONS,
     MAX_NO_REPEAT,
+    QUICK_ALL,
+    QUICK_ALL_OFFENSIVE,
+    QUICK_ALL_STANDARD,
+    QUICK_MANUAL,
+    QUICK_NONE,
+    QUICK_OPTIONS,
     SUBENTRY_PROFILE,
 )
-from .coordinator import create_library, lists_data, lists_from, options_from, user_dir_path
+from .coordinator import (
+    create_library,
+    lists_data,
+    lists_from,
+    options_from,
+    split_sources,
+    user_dir_path,
+)
 from .engine import OFFENSIVE_DIR, FortuneError, FortuneLibrary
 
 LENGTH_ERRORS = {"no_matching_fortunes", "short_and_long", "bad_length"}
@@ -92,13 +109,28 @@ def _profile_schema(
     return vol.Schema(
         {
             vol.Required(CONF_NAME, default=defaults.get(CONF_NAME, "Fortune")): TextSelector(),
+            vol.Required(CONF_QUICK, default=QUICK_MANUAL): SelectSelector(
+                SelectSelectorConfig(
+                    options=QUICK_OPTIONS,
+                    translation_key=CONF_QUICK,
+                    mode=SelectSelectorMode.DROPDOWN,
+                )
+            ),
             vol.Optional(
                 CONF_DATABASES, default=[n for n, _ in normal if n in chosen]
             ): _database_selector(normal, strip=""),
             vol.Optional(
                 CONF_OFFENSIVE_DATABASES, default=[n for n, _ in rude if n in chosen]
             ): _database_selector(rude, strip=f"{OFFENSIVE_DIR}/"),
-            vol.Optional(CONF_SOURCES, default=defaults.get(CONF_SOURCES, "")): TextSelector(),
+            vol.Required(
+                CONF_SET_PERCENTAGES,
+                default=bool(
+                    defaults.get(
+                        CONF_SET_PERCENTAGES,
+                        defaults.get(CONF_PERCENTAGES) or defaults.get(CONF_SOURCES),
+                    )
+                ),
+            ): BooleanSelector(),
             vol.Required(CONF_LISTS, default=lists_from(defaults)): SelectSelector(
                 SelectSelectorConfig(
                     options=LISTS_OPTIONS,
@@ -151,8 +183,54 @@ def _profile_schema(
     )
 
 
+def _percentage_schema(databases: list[str], defaults: Mapping[str, Any]) -> vol.Schema:
+    """One optional percentage per selected database, plus free sources for experts."""
+    percentages: Mapping[str, Any] = defaults.get(CONF_PERCENTAGES) or {}
+    fields: dict[Any, Any] = {
+        vol.Optional(name, description={"suggested_value": percentages.get(name)}): (
+            NumberSelector(
+                NumberSelectorConfig(
+                    min=0, max=100, step=0.1, unit_of_measurement="%", mode=NumberSelectorMode.BOX
+                )
+            )
+        )
+        for name in databases
+    }
+    fields[
+        vol.Optional(CONF_SOURCES, description={"suggested_value": defaults.get(CONF_SOURCES)})
+    ] = TextSelector()
+    return vol.Schema(fields)
+
+
+def _apply_quick(
+    user_input: dict[str, Any], quick: str, catalog: list[tuple[str, int, bool]]
+) -> dict[str, Any]:
+    """Fill or clear the database lists as the quick selection asks."""
+    normal = [name for name, _, offensive in catalog if not offensive]
+    rude = [name for name, _, offensive in catalog if offensive]
+    picked = {
+        QUICK_ALL_STANDARD: (normal, user_input.get(CONF_OFFENSIVE_DATABASES) or []),
+        QUICK_ALL_OFFENSIVE: (user_input.get(CONF_DATABASES) or [], rude),
+        QUICK_ALL: (normal, rude),
+        QUICK_NONE: ([], []),
+    }[quick]
+    return {**user_input, CONF_DATABASES: picked[0], CONF_OFFENSIVE_DATABASES: picked[1]}
+
+
+def _normalized(stored: Mapping[str, Any], known: set[str]) -> dict[str, Any]:
+    """Return stored profile data with known databases moved out of the free sources."""
+    data = dict(stored)
+    databases, percentages, rest = split_sources(str(data.get(CONF_SOURCES) or ""), known)
+    data[CONF_DATABASES] = list(dict.fromkeys([*(data.get(CONF_DATABASES) or []), *databases]))
+    data[CONF_PERCENTAGES] = {**(data.get(CONF_PERCENTAGES) or {}), **percentages}
+    data[CONF_SOURCES] = rest
+    return data
+
+
 def _clean_profile(user_input: dict[str, Any]) -> dict[str, Any]:
     data = dict(user_input)
+    data.pop(CONF_QUICK, None)
+    data.pop(CONF_SET_PERCENTAGES, None)
     data.update(lists_data(str(data.pop(CONF_LISTS, lists_from(data)))))
     data[CONF_SOURCES] = " ".join(str(data.get(CONF_SOURCES) or "").split())
     data[CONF_DATABASES] = [
@@ -167,6 +245,12 @@ def _clean_profile(user_input: dict[str, Any]) -> dict[str, Any]:
     data[CONF_NO_REPEAT] = int(data.get(CONF_NO_REPEAT, DEFAULT_NO_REPEAT))
     if not data.get(CONF_DRAW_TIME):
         data.pop(CONF_DRAW_TIME, None)
+    percentages = data.get(CONF_PERCENTAGES) or {}
+    data[CONF_PERCENTAGES] = {
+        name: float(percentages[name])
+        for name in data[CONF_DATABASES]
+        if percentages.get(name) is not None
+    }
     return data
 
 
@@ -289,41 +373,99 @@ class ProfileSubentryFlow(ConfigSubentryFlow):
             return {"base": "read_error"}, {"detail": str(err)}
         return {}, {}
 
+    _stored: dict[str, Any]
+    _draft: dict[str, Any]
+
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> SubentryFlowResult:
         """Add a profile."""
-        errors: dict[str, str] = {}
-        placeholders: dict[str, str] = {"detail": ""}
-        if user_input is not None:
-            data = _clean_profile(user_input)
-            errors, found = await self._validate(data)
-            placeholders.update(found)
-            if not errors:
-                return self.async_create_entry(title=data[CONF_NAME], data=data)
-        return self.async_show_form(
-            step_id="user",
-            data_schema=_profile_schema(user_input or {}, await self._catalog()),
-            errors=errors,
-            description_placeholders=placeholders,
-        )
+        if user_input is None:
+            self._stored = {}
+        return await self._async_main("user", user_input)
 
     async def async_step_reconfigure(
         self, user_input: dict[str, Any] | None = None
     ) -> SubentryFlowResult:
         """Change a profile."""
-        subentry = self._get_reconfigure_subentry()
+        if user_input is None:
+            known = {name for name, _, _ in await self._catalog()}
+            self._stored = _normalized(self._get_reconfigure_subentry().data, known)
+        return await self._async_main("reconfigure", user_input)
+
+    async def _async_main(
+        self, step_id: str, user_input: dict[str, Any] | None
+    ) -> SubentryFlowResult:
+        """First page: databases, lists, lengths and timing."""
+        catalog = await self._catalog()
         errors: dict[str, str] = {}
         placeholders: dict[str, str] = {"detail": ""}
+        defaults: Mapping[str, Any] = user_input or self._stored
         if user_input is not None:
-            data = _clean_profile(user_input)
-            errors, found = await self._validate(data)
-            placeholders.update(found)
-            if not errors:
-                return self.async_update_and_abort(
-                    self._get_entry(), subentry, title=data[CONF_NAME], data=data
-                )
+            quick = user_input.get(CONF_QUICK, QUICK_MANUAL)
+            if quick != QUICK_MANUAL:
+                # Works like a button: show the form again with the lists filled.
+                defaults = _apply_quick(user_input, quick, catalog)
+            else:
+                keep: dict[str, Any] = {
+                    k: self._stored[k]
+                    for k in (CONF_SOURCES, CONF_PERCENTAGES)
+                    if k in self._stored
+                }
+                data = _clean_profile({**keep, **user_input})
+                if user_input.get(CONF_SET_PERCENTAGES):
+                    self._draft = data
+                    return await self.async_step_percentages()
+                data[CONF_SOURCES] = ""
+                data[CONF_PERCENTAGES] = {}
+                errors, found = await self._validate(data)
+                placeholders.update(found)
+                if not errors:
+                    return self._async_finish(data)
+                if CONF_LENGTH not in errors:
+                    errors = {"base": next(iter(errors.values()))}
         return self.async_show_form(
-            step_id="reconfigure",
-            data_schema=_profile_schema(user_input or subentry.data, await self._catalog()),
+            step_id=step_id,
+            data_schema=_profile_schema(defaults, catalog),
             errors=errors,
             description_placeholders=placeholders,
         )
+
+    async def async_step_percentages(
+        self, user_input: dict[str, Any] | None = None
+    ) -> SubentryFlowResult:
+        """Second page: a percentage per selected database and free sources."""
+        databases: list[str] = self._draft[CONF_DATABASES]
+        errors: dict[str, str] = {}
+        placeholders: dict[str, str] = {"detail": ""}
+        if user_input is not None:
+            data = _clean_profile(
+                {
+                    **self._draft,
+                    CONF_SOURCES: user_input.get(CONF_SOURCES, ""),
+                    CONF_PERCENTAGES: {
+                        name: user_input[name] for name in databases if name in user_input
+                    },
+                }
+            )
+            errors, found = await self._validate(data)
+            placeholders.update(found)
+            if not errors:
+                return self._async_finish(data)
+            errors = {"base": next(iter(errors.values()))}
+            self._draft = data
+        return self.async_show_form(
+            step_id="percentages",
+            data_schema=_percentage_schema(databases, self._draft),
+            errors=errors,
+            description_placeholders=placeholders,
+        )
+
+    def _async_finish(self, data: dict[str, Any]) -> SubentryFlowResult:
+        """Create or update the profile."""
+        if self.source == SOURCE_RECONFIGURE:
+            return self.async_update_and_abort(
+                self._get_entry(),
+                self._get_reconfigure_subentry(),
+                title=data[CONF_NAME],
+                data=data,
+            )
+        return self.async_create_entry(title=data[CONF_NAME], data=data)

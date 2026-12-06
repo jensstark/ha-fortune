@@ -43,9 +43,10 @@
           "description": "Ein Profil ist ein Gerät mit einem Sensor für den aktuellen Spruch und einer Taste für einen neuen.",
           "data": {
             "name": "Name",
+            "quick": "Schnellauswahl",
             "databases": "Datenbanken",
             "offensive_databases": "Anstößige Datenbanken",
-            "sources": "Quellen",
+            "set_percentages": "Prozente festlegen",
             "lists": "Listen (-a / -o)",
             "equal": "Gleich große Dateien (-e)",
             "length_filter": "Länge (-s / -l)",
@@ -58,9 +59,10 @@
           },
           "data_description": {
             "name": "Name des Profils und seines Geräts.",
-            "databases": "Datenbanken, aus denen gezogen wird, gewichtet nach ihrer Größe (mit -e gleichmäßig). Wird mit „Quellen“ kombiniert; sind beide Listen und „Quellen“ leer, werden alle Standard-Datenbanken verwendet.",
+            "quick": "Füllt die beiden Listen darunter. Eintrag wählen und „Weiter“ klicken: Das Formular erscheint wieder mit gefüllten Listen, die du noch anpassen kannst.",
+            "databases": "Datenbanken, aus denen gezogen wird, gewichtet nach ihrer Größe (mit -e gleichmäßig, oder nach den Prozenten auf der nächsten Seite). Sind beide Listen leer, werden alle Standard-Datenbanken verwendet.",
             "offensive_databases": "Anstößige Datenbanken (aus off/), aus denen gezogen wird, zusammen mit den Datenbanken oben. Sie werden unabhängig von „Listen“ verwendet.",
-            "sources": "Optional, für Prozentangaben: Dateien, Verzeichnisse oder „all“, jeweils mit vorangestellter Prozentangabe, z. B. „90% startrek“. Oben ausgewählte Datenbanken teilen sich den restlichen Anteil.",
+            "set_percentages": "Auf der nächsten Seite ausgewählten Datenbanken einen Anteil in Prozent geben (fortunes [n%]). Datenbanken ohne Prozentangabe teilen sich den Rest.",
             "lists": "Standard zieht nur harmlose Sprüche; Alle Listen (-a) nimmt die anstößigen dazu; Nur anstößige (-o) zieht allein aus off/.",
             "equal": "Alle Spruchdateien als gleich groß betrachten, statt sie nach der Zahl ihrer Sprüche zu gewichten.",
             "length_filter": "Nur kurze Sprüche (-s), nur lange (-l) oder beliebige.",
@@ -77,9 +79,10 @@
           "description": "Ein Profil ist ein Gerät mit einem Sensor für den aktuellen Spruch und einer Taste für einen neuen.",
           "data": {
             "name": "Name",
+            "quick": "Schnellauswahl",
             "databases": "Datenbanken",
             "offensive_databases": "Anstößige Datenbanken",
-            "sources": "Quellen",
+            "set_percentages": "Prozente festlegen",
             "lists": "Listen (-a / -o)",
             "equal": "Gleich große Dateien (-e)",
             "length_filter": "Länge (-s / -l)",
@@ -92,9 +95,10 @@
           },
           "data_description": {
             "name": "Name des Profils und seines Geräts.",
-            "databases": "Datenbanken, aus denen gezogen wird, gewichtet nach ihrer Größe (mit -e gleichmäßig). Wird mit „Quellen“ kombiniert; sind beide Listen und „Quellen“ leer, werden alle Standard-Datenbanken verwendet.",
+            "quick": "Füllt die beiden Listen darunter. Eintrag wählen und „Weiter“ klicken: Das Formular erscheint wieder mit gefüllten Listen, die du noch anpassen kannst.",
+            "databases": "Datenbanken, aus denen gezogen wird, gewichtet nach ihrer Größe (mit -e gleichmäßig, oder nach den Prozenten auf der nächsten Seite). Sind beide Listen leer, werden alle Standard-Datenbanken verwendet.",
             "offensive_databases": "Anstößige Datenbanken (aus off/), aus denen gezogen wird, zusammen mit den Datenbanken oben. Sie werden unabhängig von „Listen“ verwendet.",
-            "sources": "Optional, für Prozentangaben: Dateien, Verzeichnisse oder „all“, jeweils mit vorangestellter Prozentangabe, z. B. „90% startrek“. Oben ausgewählte Datenbanken teilen sich den restlichen Anteil.",
+            "set_percentages": "Auf der nächsten Seite ausgewählten Datenbanken einen Anteil in Prozent geben (fortunes [n%]). Datenbanken ohne Prozentangabe teilen sich den Rest.",
             "lists": "Standard zieht nur harmlose Sprüche; Alle Listen (-a) nimmt die anstößigen dazu; Nur anstößige (-o) zieht allein aus off/.",
             "equal": "Alle Spruchdateien als gleich groß betrachten, statt sie nach der Zahl ihrer Sprüche zu gewichten.",
             "length_filter": "Nur kurze Sprüche (-s), nur lange (-l) oder beliebige.",
@@ -104,6 +108,16 @@
             "show_file": "Dem Spruch die Spruchdatei voranstellen, aus der er stammt, wie bei fortune -c.",
             "interval": "Minuten zwischen automatisch gezogenen Sprüchen. Bei 0 wird nur auf Knopfdruck oder per Aktion gezogen.",
             "draw_time": "Optional: zusätzlich jeden Tag zu dieser Uhrzeit einen neuen Spruch ziehen, z. B. einen Spruch des Tages um 07:00. Mit Ziehintervall 0 wird nur dann gezogen."
+          }
+        },
+        "percentages": {
+          "title": "Prozente",
+          "description": "Optional: der Anteil jeder ausgewählten Datenbank in Prozent. Bleibt ein Feld leer, teilt sich diese Datenbank den restlichen Anteil mit den anderen leeren. Die Summe aller Angaben darf 100 % nicht übersteigen.",
+          "data": {
+            "sources": "Weitere Quellen (für Experten)"
+          },
+          "data_description": {
+            "sources": "Optional, wie auf der fortune-Kommandozeile: Verzeichnisse oder „all“, jeweils mit optionaler Prozentangabe davor, z. B. „10% all“."
           }
         }
       },
@@ -177,6 +191,15 @@
         "standard": "Standard (harmlos)",
         "all": "Alle Listen (-a)",
         "offensive": "Nur anstößige (-o)"
+      }
+    },
+    "quick": {
+      "options": {
+        "manual": "Auswahl unten verwenden",
+        "all_standard": "Alle harmlosen auswählen",
+        "all_offensive": "Alle anstößigen auswählen",
+        "all": "Alle auswählen",
+        "none": "Keine auswählen"
       }
     }
   },

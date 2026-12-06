@@ -43,9 +43,10 @@
           "description": "Un perfil es un dispositivo con un sensor que muestra la cita actual y un botón para sacar una nueva.",
           "data": {
             "name": "Nombre",
+            "quick": "Selección rápida",
             "databases": "Bases de datos",
             "offensive_databases": "Bases de datos ofensivas",
-            "sources": "Fuentes",
+            "set_percentages": "Definir porcentajes",
             "lists": "Listas (-a / -o)",
             "equal": "Archivos de igual tamaño (-e)",
             "length_filter": "Longitud (-s / -l)",
@@ -58,9 +59,10 @@
           },
           "data_description": {
             "name": "Nombre del perfil y de su dispositivo.",
-            "databases": "Bases de datos de las que sacar, ponderadas por su tamaño (o por igual con -e). Se combinan con Fuentes; si ambas listas y Fuentes están vacías, se usan todas las bases estándar.",
+            "quick": "Rellena las dos listas de abajo. Elige una entrada y selecciona Siguiente: el formulario vuelve con las listas rellenas, listas para ajustar.",
+            "databases": "Bases de datos de las que sacar, ponderadas por su tamaño (por igual con -e, o según los porcentajes de la página siguiente). Si ambas listas están vacías, se usan todas las bases estándar.",
             "offensive_databases": "Bases ofensivas (de off/) de las que sacar, junto con las bases de arriba. Se usan sea cual sea el ajuste de Listas.",
-            "sources": "Opcional, para porcentajes: archivos, carpetas o «all», cada uno precedido opcionalmente por un porcentaje, p. ej. «90% startrek». Las bases seleccionadas arriba se reparten el resto.",
+            "set_percentages": "En la página siguiente, da a las bases seleccionadas una parte en porcentaje ([n%] de fortune). Las bases sin porcentaje se reparten el resto.",
             "lists": "Estándar solo saca citas inofensivas; Todas las listas (-a) incluye las ofensivas; Solo ofensivas (-o) saca únicamente de off/.",
             "equal": "Considerar todos los archivos de igual tamaño en lugar de ponderarlos por su número de citas.",
             "length_filter": "Solo citas cortas (-s), solo largas (-l) o cualquiera.",
@@ -77,9 +79,10 @@
           "description": "Un perfil es un dispositivo con un sensor que muestra la cita actual y un botón para sacar una nueva.",
           "data": {
             "name": "Nombre",
+            "quick": "Selección rápida",
             "databases": "Bases de datos",
             "offensive_databases": "Bases de datos ofensivas",
-            "sources": "Fuentes",
+            "set_percentages": "Definir porcentajes",
             "lists": "Listas (-a / -o)",
             "equal": "Archivos de igual tamaño (-e)",
             "length_filter": "Longitud (-s / -l)",
@@ -92,9 +95,10 @@
           },
           "data_description": {
             "name": "Nombre del perfil y de su dispositivo.",
-            "databases": "Bases de datos de las que sacar, ponderadas por su tamaño (o por igual con -e). Se combinan con Fuentes; si ambas listas y Fuentes están vacías, se usan todas las bases estándar.",
+            "quick": "Rellena las dos listas de abajo. Elige una entrada y selecciona Siguiente: el formulario vuelve con las listas rellenas, listas para ajustar.",
+            "databases": "Bases de datos de las que sacar, ponderadas por su tamaño (por igual con -e, o según los porcentajes de la página siguiente). Si ambas listas están vacías, se usan todas las bases estándar.",
             "offensive_databases": "Bases ofensivas (de off/) de las que sacar, junto con las bases de arriba. Se usan sea cual sea el ajuste de Listas.",
-            "sources": "Opcional, para porcentajes: archivos, carpetas o «all», cada uno precedido opcionalmente por un porcentaje, p. ej. «90% startrek». Las bases seleccionadas arriba se reparten el resto.",
+            "set_percentages": "En la página siguiente, da a las bases seleccionadas una parte en porcentaje ([n%] de fortune). Las bases sin porcentaje se reparten el resto.",
             "lists": "Estándar solo saca citas inofensivas; Todas las listas (-a) incluye las ofensivas; Solo ofensivas (-o) saca únicamente de off/.",
             "equal": "Considerar todos los archivos de igual tamaño en lugar de ponderarlos por su número de citas.",
             "length_filter": "Solo citas cortas (-s), solo largas (-l) o cualquiera.",
@@ -104,6 +108,16 @@
             "show_file": "Anteponer a la cita el archivo del que procede, como hace fortune -c.",
             "interval": "Minutos entre extracciones automáticas. Con 0 solo se saca una cita cuando lo pide el botón o una acción.",
             "draw_time": "Opcional: sacar también una cita nueva cada día a esta hora, p. ej. una cita del día a las 07:00. Con un intervalo de extracción de 0 solo se saca entonces."
+          }
+        },
+        "percentages": {
+          "title": "Porcentajes",
+          "description": "Opcional: la parte de cada base seleccionada en porcentaje. Si un campo queda vacío, esa base se reparte el resto con las demás vacías. El total no debe superar el 100 %.",
+          "data": {
+            "sources": "Otras fuentes (expertos)"
+          },
+          "data_description": {
+            "sources": "Opcional, como en la línea de comandos de fortune: carpetas o «all», cada una precedida opcionalmente por un porcentaje, p. ej. «10% all»."
           }
         }
       },
@@ -177,6 +191,15 @@
         "standard": "Estándar (inofensivas)",
         "all": "Todas las listas (-a)",
         "offensive": "Solo ofensivas (-o)"
+      }
+    },
+    "quick": {
+      "options": {
+        "manual": "Usar la selección de abajo",
+        "all_standard": "Seleccionar todas las inofensivas",
+        "all_offensive": "Seleccionar todas las ofensivas",
+        "all": "Seleccionar todo",
+        "none": "No seleccionar nada"
       }
     }
   },

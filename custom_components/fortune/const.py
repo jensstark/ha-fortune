@@ -17,6 +17,21 @@ CONF_USER_DIR: Final = "user_dir"
 CONF_SOURCES: Final = "sources"
 CONF_DATABASES: Final = "databases"
 CONF_OFFENSIVE_DATABASES: Final = "offensive_databases"  # form only, merged into databases
+CONF_PERCENTAGES: Final = "percentages"  # {database: percent}
+CONF_SET_PERCENTAGES: Final = "set_percentages"  # form only: show the percentage page
+CONF_QUICK: Final = "quick"  # form only: quick selection of databases
+QUICK_MANUAL: Final = "manual"
+QUICK_ALL_STANDARD: Final = "all_standard"
+QUICK_ALL_OFFENSIVE: Final = "all_offensive"
+QUICK_ALL: Final = "all"
+QUICK_NONE: Final = "none"
+QUICK_OPTIONS: Final = [
+    QUICK_MANUAL,
+    QUICK_ALL_STANDARD,
+    QUICK_ALL_OFFENSIVE,
+    QUICK_ALL,
+    QUICK_NONE,
+]
 CONF_ALL: Final = "all"
 CONF_OFFENSIVE: Final = "offensive"
 CONF_LISTS: Final = "lists"  # UI choice that sets CONF_ALL / CONF_OFFENSIVE

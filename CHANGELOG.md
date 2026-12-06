@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/).
 
+## 1.5.3 - 2026-12-06
+
+### Changed
+- Profile settings without typing: a *Quick selection* (select all inoffensive,
+  all offensive, all, none) fills the two database lists, and *Set
+  percentages* opens a second page with a percentage field per selected
+  database. The free sources field moved there as *Further sources* for
+  directories and `all`. Existing profiles are converted when they are opened.
+
 ## 1.5.2 - 2026-12-06
 
 ### Changed

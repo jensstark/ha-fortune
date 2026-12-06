@@ -29,6 +29,7 @@ from .const import (
     CONF_LISTS,
     CONF_NO_REPEAT,
     CONF_OFFENSIVE,
+    CONF_PERCENTAGES,
     CONF_SOURCES,
     CONF_USER_DIR,
     DEFAULT_LENGTH,
@@ -90,6 +91,53 @@ def lists_data(choice: str) -> dict[str, bool]:
     return {CONF_ALL: choice == LISTS_ALL, CONF_OFFENSIVE: choice == LISTS_OFFENSIVE}
 
 
+def database_sources(data: Mapping[str, Any]) -> list[str]:
+    """Fortune's source arguments: free sources, then databases with and without percent."""
+    percentages: Mapping[str, Any] = data.get(CONF_PERCENTAGES) or {}
+    databases = [str(name) for name in data.get(CONF_DATABASES) or []]
+    with_percent = [name for name in databases if percentages.get(name) is not None]
+    return [
+        *str(data.get(CONF_SOURCES) or "").split(),
+        *(token for name in with_percent for token in (f"{percentages[name]:g}%", name)),
+        *(name for name in databases if name not in with_percent),
+    ]
+
+
+def split_sources(sources: str, known: set[str]) -> tuple[list[str], dict[str, float], str]:
+    """Split free sources into known databases, their percentages and the rest.
+
+    "90% startrek zippy all" -> (["startrek", "zippy"], {"startrek": 90.0}, "all").
+    """
+    databases: list[str] = []
+    percentages: dict[str, float] = {}
+    rest: list[str] = []
+    tokens = sources.split()
+    i = 0
+    while i < len(tokens):
+        token = tokens[i]
+        percent: float | None = None
+        name = token
+        if token.endswith("%") and i + 1 < len(tokens):
+            try:
+                percent = float(token[:-1])
+            except ValueError:
+                percent = None
+            else:
+                name = tokens[i + 1]
+        if name in known:
+            databases.append(name)
+            if percent is not None:
+                percentages[name] = percent
+                i += 1
+        elif percent is not None:
+            rest.extend((token, name))
+            i += 1
+        else:
+            rest.append(token)
+        i += 1
+    return databases, percentages, " ".join(rest)
+
+
 def options_from(data: Mapping[str, Any]) -> Options:
     """Translate profile or action data into fortune options."""
     length_filter = data.get(CONF_LENGTH_FILTER)
@@ -105,10 +153,7 @@ def options_from(data: Mapping[str, Any]) -> Options:
         short_only=length_filter == LENGTH_SHORT or fit,
         long_only=length_filter == LENGTH_LONG,
         length=min(length, MAX_STATE_LENGTH) if fit and length_filter != LENGTH_LONG else length,
-        sources=[
-            *str(data.get(CONF_SOURCES) or "").split(),
-            *(str(name) for name in data.get(CONF_DATABASES) or []),
-        ],
+        sources=database_sources(data),
     )
 
 

@@ -43,9 +43,10 @@
           "description": "Un profilo è un dispositivo con un sensore che mostra la citazione attuale e un pulsante per estrarne una nuova.",
           "data": {
             "name": "Nome",
+            "quick": "Selezione rapida",
             "databases": "Database",
             "offensive_databases": "Database offensivi",
-            "sources": "Fonti",
+            "set_percentages": "Imposta percentuali",
             "lists": "Elenchi (-a / -o)",
             "equal": "File di uguale dimensione (-e)",
             "length_filter": "Lunghezza (-s / -l)",
@@ -58,9 +59,10 @@
           },
           "data_description": {
             "name": "Nome del profilo e del suo dispositivo.",
-            "databases": "Database da cui estrarre, ponderati per dimensione (o in parti uguali con -e). Combinati con Fonti; se entrambi gli elenchi e Fonti sono vuoti, si usano tutti i database standard.",
+            "quick": "Riempie i due elenchi qui sotto. Scegli una voce e seleziona Avanti: il modulo ricompare con gli elenchi riempiti, pronti da modificare.",
+            "databases": "Database da cui estrarre, ponderati per dimensione (in parti uguali con -e, o secondo le percentuali della pagina successiva). Se entrambi gli elenchi sono vuoti, si usano tutti i database standard.",
             "offensive_databases": "Database offensivi (da off/) da cui estrarre, insieme ai database sopra. Vengono usati indipendentemente da Elenchi.",
-            "sources": "Facoltativo, per le percentuali: file, cartelle o «all», ciascuno eventualmente preceduto da una percentuale, ad es. «90% startrek». I database selezionati sopra si dividono il resto.",
+            "set_percentages": "Nella pagina successiva assegna ai database selezionati una quota in percentuale ([n%] di fortune). I database senza percentuale si dividono il resto.",
             "lists": "Standard estrae solo citazioni innocue; Tutti gli elenchi (-a) include quelle offensive; Solo offensive (-o) estrae solo da off/.",
             "equal": "Considera tutti i file di uguale dimensione invece di ponderarli per il numero di citazioni.",
             "length_filter": "Solo citazioni brevi (-s), solo lunghe (-l) o qualsiasi.",
@@ -77,9 +79,10 @@
           "description": "Un profilo è un dispositivo con un sensore che mostra la citazione attuale e un pulsante per estrarne una nuova.",
           "data": {
             "name": "Nome",
+            "quick": "Selezione rapida",
             "databases": "Database",
             "offensive_databases": "Database offensivi",
-            "sources": "Fonti",
+            "set_percentages": "Imposta percentuali",
             "lists": "Elenchi (-a / -o)",
             "equal": "File di uguale dimensione (-e)",
             "length_filter": "Lunghezza (-s / -l)",
@@ -92,9 +95,10 @@
           },
           "data_description": {
             "name": "Nome del profilo e del suo dispositivo.",
-            "databases": "Database da cui estrarre, ponderati per dimensione (o in parti uguali con -e). Combinati con Fonti; se entrambi gli elenchi e Fonti sono vuoti, si usano tutti i database standard.",
+            "quick": "Riempie i due elenchi qui sotto. Scegli una voce e seleziona Avanti: il modulo ricompare con gli elenchi riempiti, pronti da modificare.",
+            "databases": "Database da cui estrarre, ponderati per dimensione (in parti uguali con -e, o secondo le percentuali della pagina successiva). Se entrambi gli elenchi sono vuoti, si usano tutti i database standard.",
             "offensive_databases": "Database offensivi (da off/) da cui estrarre, insieme ai database sopra. Vengono usati indipendentemente da Elenchi.",
-            "sources": "Facoltativo, per le percentuali: file, cartelle o «all», ciascuno eventualmente preceduto da una percentuale, ad es. «90% startrek». I database selezionati sopra si dividono il resto.",
+            "set_percentages": "Nella pagina successiva assegna ai database selezionati una quota in percentuale ([n%] di fortune). I database senza percentuale si dividono il resto.",
             "lists": "Standard estrae solo citazioni innocue; Tutti gli elenchi (-a) include quelle offensive; Solo offensive (-o) estrae solo da off/.",
             "equal": "Considera tutti i file di uguale dimensione invece di ponderarli per il numero di citazioni.",
             "length_filter": "Solo citazioni brevi (-s), solo lunghe (-l) o qualsiasi.",
@@ -104,6 +108,16 @@
             "show_file": "Anteponi alla citazione il file da cui proviene, come fa fortune -c.",
             "interval": "Minuti tra un'estrazione automatica e l'altra. Con 0 si estrae solo su richiesta del pulsante o di un'azione.",
             "draw_time": "Facoltativo: estrai anche una nuova citazione ogni giorno a quest’ora, ad es. una citazione del giorno alle 07:00. Con intervallo di estrazione 0 si estrae solo allora."
+          }
+        },
+        "percentages": {
+          "title": "Percentuali",
+          "description": "Facoltativo: la quota di ogni database selezionato in percentuale. Se un campo resta vuoto, quel database si divide il resto con gli altri vuoti. Il totale non deve superare il 100 %.",
+          "data": {
+            "sources": "Altre fonti (esperti)"
+          },
+          "data_description": {
+            "sources": "Facoltativo, come sulla riga di comando di fortune: cartelle o «all», ciascuna eventualmente preceduta da una percentuale, ad es. «10% all»."
           }
         }
       },
@@ -177,6 +191,15 @@
         "standard": "Standard (innocue)",
         "all": "Tutti gli elenchi (-a)",
         "offensive": "Solo offensive (-o)"
+      }
+    },
+    "quick": {
+      "options": {
+        "manual": "Usa la selezione qui sotto",
+        "all_standard": "Seleziona tutti gli innocui",
+        "all_offensive": "Seleziona tutti gli offensivi",
+        "all": "Seleziona tutto",
+        "none": "Non selezionare nulla"
       }
     }
   },

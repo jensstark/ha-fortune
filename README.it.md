@@ -88,7 +88,8 @@ my.home-assistant.io; il tuo indirizzo resta nel browser). Scegli
 | Nome | | nome del profilo e del suo dispositivo |
 | Database | `file …` | selezione multipla dei database innocui con il numero di citazioni, compresi i tuoi; ponderati per dimensione (in parti uguali con `-e`) |
 | Database offensivi | `off/file …` | selezione multipla dei database offensivi in `off/`; insieme all'elenco sopra e usati indipendentemente da *Elenchi* |
-| Fonti | `[n%] file/cartella/all …` | facoltativo, per percentuali come `90% startrek`; i database selezionati sopra si dividono il resto. Se entrambi sono vuoti, si usano tutti i database standard. |
+| Selezione rapida | | *Seleziona tutti gli innocui*, *tutti gli offensivi*, *Seleziona tutto* o *Non selezionare nulla*; dopo **Avanti** il modulo ricompare con gli elenchi riempiti, pronti da modificare |
+| Imposta percentuali | `[n%] file …` | apre una seconda pagina con un campo percentuale per ogni database selezionato; i campi vuoti si dividono il resto. La pagina ha anche *Altre fonti* per cartelle o `all`, come sulla riga di comando. Senza percentuali i database selezionati sono ponderati per dimensione; se entrambi gli elenchi sono vuoti, si usano tutti i database standard. |
 | Elenchi | `-a` / `-o` | menu a tendina: *Standard* (solo innocue), *Tutti gli elenchi* (`-a`: innocue e offensive; un nome semplice come `art` usa `art` e `off/art` insieme) o *Solo offensive* (`-o`: solo `off/`) |
 | File di uguale dimensione | `-e` | ogni file ha la stessa probabilità invece di essere ponderato per numero di citazioni |
 | Lunghezza | `-s` / `-l` | solo brevi, solo lunghe o qualsiasi |

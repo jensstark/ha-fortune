@@ -88,7 +88,8 @@ de my.home-assistant.io; tu dirección se queda en tu navegador). Elige
 | Nombre | | nombre del perfil y de su dispositivo |
 | Bases de datos | `archivo …` | selección múltiple de las bases inofensivas con su número de citas, incluidas las tuyas; ponderadas por tamaño (por igual con `-e`) |
 | Bases de datos ofensivas | `off/archivo …` | selección múltiple de las bases ofensivas de `off/`; junto con la lista de arriba y usadas sea cual sea *Listas* |
-| Fuentes | `[n%] archivo/carpeta/all …` | opcional, para porcentajes como `90% startrek`; las bases seleccionadas arriba se reparten el resto. Si ambas están vacías, se usan todas las bases estándar. |
+| Selección rápida | | *Seleccionar todas las inofensivas*, *todas las ofensivas*, *Seleccionar todo* o *No seleccionar nada*; tras **Siguiente** el formulario vuelve con las listas rellenas, listas para ajustar |
+| Definir porcentajes | `[n%] archivo …` | abre una segunda página con un campo de porcentaje por cada base seleccionada; los campos vacíos se reparten el resto. La página tiene también *Otras fuentes* para carpetas o `all`, como en la línea de comandos. Sin porcentajes, las bases seleccionadas se ponderan por tamaño; si ambas listas están vacías, se usan todas las bases estándar. |
 | Listas | `-a` / `-o` | desplegable: *Estándar* (solo inofensivas), *Todas las listas* (`-a`: inofensivas y ofensivas; un nombre simple como `art` usa `art` y `off/art` juntas) o *Solo ofensivas* (`-o`: solo `off/`) |
 | Archivos de igual tamaño | `-e` | cada archivo tiene la misma probabilidad en lugar de ponderarse por su número de citas |
 | Longitud | `-s` / `-l` | solo cortas, solo largas o cualquiera |
