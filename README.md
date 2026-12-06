@@ -22,11 +22,10 @@ with the complete English databases of
 
 | Device | Entity | Content |
 |---|---|---|
-| each **profile** | `sensor.<profile>_fortune` | the current fortune (state: first 255 characters) |
-| | attributes | `text` (complete), `file`, `length`, `offensive`, `wait_seconds`, `formatted` (with the file name when `-c` is on) |
+| each **profile** | `sensor.<profile>_fortune` | the current fortune (state: one line, at most 255 characters, cut at a word with `…`) |
+| | attributes | `text` (complete), `truncated` (state was shortened), `file`, `length`, `offensive`, `wait_seconds`, `formatted` (with the file name when `-c` is on) |
 | | `button.<profile>_draw_new_fortune` | draws a new fortune now |
-| | `switch.<profile>_offensive_only_o` | toggles `-o` for the profile (configuration) |
-| | `switch.<profile>_all_lists_a` | toggles `-a` for the profile (configuration) |
+| | `select.<profile>_lists` | *Standard*, *All lists (-a)* or *Offensive only (-o)* for the profile (configuration) |
 | | `sensor.<profile>_cookie_file` | file of the current fortune (disabled by default) |
 | **Fortune databases** | `sensor.fortune_databases_databases` | number of databases (diagnostic) |
 | | `sensor.fortune_databases_fortunes` | number of fortunes (diagnostic) |
@@ -74,16 +73,17 @@ Requires Home Assistant 2026.3 or newer.
 | Name | | name of the profile and its device |
 | Databases | `file …` | multi-select of every available database with its number of fortunes, including `off/…` and your own; weighted by size (equally with `-e`) |
 | Sources | `[n%] file/dir/all …` | optional, for percentages such as `90% startrek`; the databases selected above share the rest. If databases and sources are both empty, all standard databases are used. |
-| All lists | `-a` | inoffensive and offensive databases; a plain name such as `art` uses `art` and `off/art` together |
-| Offensive only | `-o` | only `off/` |
+| Lists | `-a` / `-o` | dropdown: *Standard* (inoffensive only), *All lists* (`-a`: inoffensive and offensive; a plain name such as `art` uses `art` and `off/art` together) or *Offensive only* (`-o`: only `off/`) |
 | Equal file sizes | `-e` | every file equally likely instead of weighted by its number of fortunes |
 | Length | `-s` / `-l` | short only, long only or any |
 | Short/long limit | `-n` | default 160 characters |
 | Show cookie file | `-c` | `formatted` starts with `(file)` and `%` |
 | Draw interval | | minutes; 0 = only via the button, `homeassistant.update_entity` or an action |
 
-*All lists* and *Offensive only* are also switches on the profile device.
-Toggling one saves the profile and draws a new fortune right away.
+The list choice is also a dropdown on the profile device. Changing it saves
+the profile and draws a new fortune right away. Only one of `-a` and `-o` can
+be active; profiles from version 1.1 with both set behave as `-a`, as
+fortune-mod does.
 
 Percentages follow the man page: sources without a percentage share the
 remainder by size (equally with `-e`). A total above 100 %, a total below 100 %
@@ -187,8 +187,10 @@ Databases are read when the integration loads and after `fortune.strfile`.
 
 ## Known limitations
 
-- A sensor state can hold at most 255 characters. Longer fortunes are complete
-  in the `text` attribute, which is not recorded in the history.
+- A sensor state can hold at most 255 characters (a Home Assistant limit).
+  Longer fortunes end with `…` in the state and `truncated` is `true`; the
+  complete text is in the `text` attribute, which is not recorded in the
+  history. Show it with the Markdown card above instead of an entity card.
 - Only English databases are bundled; your own can be in any language.
 - Where the real fortune loops forever on impossible length requests (man
   page, `-n`), the integration reports an error.

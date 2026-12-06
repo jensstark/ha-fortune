@@ -22,6 +22,7 @@ from .const import (
     CONF_INTERVAL,
     CONF_LENGTH,
     CONF_LENGTH_FILTER,
+    CONF_LISTS,
     CONF_OFFENSIVE,
     CONF_SOURCES,
     CONF_USER_DIR,
@@ -30,6 +31,9 @@ from .const import (
     DOMAIN,
     LENGTH_LONG,
     LENGTH_SHORT,
+    LISTS_ALL,
+    LISTS_OFFENSIVE,
+    LISTS_STANDARD,
 )
 from .engine import OFFENSIVE_DIR, Fortune, FortuneError, FortuneLibrary, Options
 
@@ -60,6 +64,22 @@ class FortuneData:
 
 
 type FortuneConfigEntry = ConfigEntry[FortuneData]
+
+
+def lists_from(data: Mapping[str, Any]) -> str:
+    """Which lists a profile draws from; -a wins over -o, as in fortune-mod."""
+    if CONF_LISTS in data:
+        return str(data[CONF_LISTS])
+    if data.get(CONF_ALL):
+        return LISTS_ALL
+    if data.get(CONF_OFFENSIVE):
+        return LISTS_OFFENSIVE
+    return LISTS_STANDARD
+
+
+def lists_data(choice: str) -> dict[str, bool]:
+    """Return the stored -a / -o flags for a list choice (at most one is set)."""
+    return {CONF_ALL: choice == LISTS_ALL, CONF_OFFENSIVE: choice == LISTS_OFFENSIVE}
 
 
 def options_from(data: Mapping[str, Any]) -> Options:

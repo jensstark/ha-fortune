@@ -36,7 +36,7 @@ Test coverage of the integration is 100 %; keep it above 95 %
 | `custom_components/fortune/coordinator.py` | runtime data, one coordinator per profile, repair issues |
 | `custom_components/fortune/config_flow.py` | setup, reconfiguration and the profile subentry flow |
 | `custom_components/fortune/services.py` | the actions |
-| `custom_components/fortune/sensor.py`, `button.py`, `switch.py` | entities |
+| `custom_components/fortune/sensor.py`, `button.py`, `select.py` | entities |
 | `custom_components/fortune/databases/` | the bundled databases (generated, do not edit by hand) |
 | `custom_components/fortune/quality_scale.yaml` | status of every Integration Quality Scale rule |
 | `tools/` | database build, checks and release helpers |

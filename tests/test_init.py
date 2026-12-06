@@ -223,3 +223,29 @@ async def test_diagnostics(hass: HomeAssistant, init_integration: MockConfigEntr
     assert "off/racism" in diag["databases"]
     profile = diag["profiles"]["profile1"]
     assert profile["current_file"] == "startrek" and profile["last_exception"] is None
+
+
+def test_shorten() -> None:
+    """Long fortunes end at a word with an ellipsis; short ones become one line."""
+    from custom_components.fortune.sensor import shorten
+
+    assert shorten("Line one\n  line two\n") == "Line one line two"
+    long = "word " * 80
+    short = shorten(long)
+    assert len(short) <= 255
+    assert short.endswith("word…")
+    assert shorten("x" * 300) == "x" * 254 + "…"
+
+
+async def test_long_fortune_state(hass: HomeAssistant, init_integration: MockConfigEntry) -> None:
+    """A fortune over 255 characters is shortened in the state and flagged."""
+    from custom_components.fortune.engine import Fortune
+
+    coordinator = next(iter(init_integration.runtime_data.coordinators.values()))
+    text = "Tech support? " * 40
+    coordinator.async_set_updated_data(Fortune(text, "x", "/x", 0, len(text), False))
+    await hass.async_block_till_done()
+    state = hass.states.get(FORTUNE)
+    assert state.state.endswith("…") and len(state.state) <= 255
+    assert state.attributes["text"] == text
+    assert state.attributes["truncated"] is True

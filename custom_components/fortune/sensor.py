@@ -15,12 +15,28 @@ from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .const import MAX_STATE_LENGTH
+from .const import ELLIPSIS, MAX_STATE_LENGTH
 from .coordinator import FortuneConfigEntry, FortuneCoordinator
 from .engine import Fortune
 from .entity import FortuneLibraryEntity, FortuneProfileEntity
 
 PARALLEL_UPDATES = 0
+
+
+def shorten(text: str, limit: int = MAX_STATE_LENGTH) -> str:
+    """Fit a fortune into a state: one line, cut at a word boundary with an ellipsis.
+
+    Home Assistant allows at most 255 characters in a state; the full text stays
+    in the ``text`` attribute.
+    """
+    flat = " ".join(text.split())
+    if len(flat) <= limit:
+        return flat
+    cut = flat[: limit - len(ELLIPSIS)]
+    space = cut.rfind(" ")
+    if space > limit // 2:
+        cut = cut[:space]
+    return cut.rstrip(" ,;:-") + ELLIPSIS
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -41,7 +57,7 @@ PROFILE_SENSORS: tuple[FortuneSensorDescription, ...] = (
     FortuneSensorDescription(
         key="fortune",
         translation_key="fortune",
-        value_fn=lambda f: f.text.rstrip("\n")[:MAX_STATE_LENGTH],
+        value_fn=lambda f: shorten(f.text),
     ),
     FortuneSensorDescription(
         key="cookie_file",
@@ -122,6 +138,7 @@ class FortuneSensor(FortuneProfileEntity, SensorEntity):
         show_file = bool(self.coordinator.subentry.data.get("show_file", False))
         details = self.coordinator.data.as_dict(show_file)
         details.pop("index")
+        details["truncated"] = len(" ".join(self.coordinator.data.text.split())) > MAX_STATE_LENGTH
         return details
 
 

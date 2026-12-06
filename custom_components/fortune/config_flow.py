@@ -35,6 +35,7 @@ from .const import (
     CONF_INTERVAL,
     CONF_LENGTH,
     CONF_LENGTH_FILTER,
+    CONF_LISTS,
     CONF_OFFENSIVE,
     CONF_SHOW_FILE,
     CONF_SOURCES,
@@ -45,9 +46,10 @@ from .const import (
     DOMAIN,
     LENGTH_ANY,
     LENGTH_FILTERS,
+    LISTS_OPTIONS,
     SUBENTRY_PROFILE,
 )
-from .coordinator import create_library, options_from, user_dir_path
+from .coordinator import create_library, lists_data, lists_from, options_from, user_dir_path
 from .engine import FortuneError, FortuneLibrary
 
 LENGTH_ERRORS = {"no_matching_fortunes", "short_and_long", "bad_length"}
@@ -76,10 +78,13 @@ def _profile_schema(
                 )
             ),
             vol.Optional(CONF_SOURCES, default=defaults.get(CONF_SOURCES, "")): TextSelector(),
-            vol.Required(CONF_ALL, default=defaults.get(CONF_ALL, False)): BooleanSelector(),
-            vol.Required(
-                CONF_OFFENSIVE, default=defaults.get(CONF_OFFENSIVE, False)
-            ): BooleanSelector(),
+            vol.Required(CONF_LISTS, default=lists_from(defaults)): SelectSelector(
+                SelectSelectorConfig(
+                    options=LISTS_OPTIONS,
+                    translation_key=CONF_LISTS,
+                    mode=SelectSelectorMode.DROPDOWN,
+                )
+            ),
             vol.Required(CONF_EQUAL, default=defaults.get(CONF_EQUAL, False)): BooleanSelector(),
             vol.Required(
                 CONF_LENGTH_FILTER, default=defaults.get(CONF_LENGTH_FILTER, LENGTH_ANY)
@@ -115,6 +120,7 @@ def _profile_schema(
 
 def _clean_profile(user_input: dict[str, Any]) -> dict[str, Any]:
     data = dict(user_input)
+    data.update(lists_data(str(data.pop(CONF_LISTS, lists_from(data)))))
     data[CONF_SOURCES] = " ".join(str(data.get(CONF_SOURCES) or "").split())
     data[CONF_DATABASES] = [str(d) for d in data.get(CONF_DATABASES) or []]
     data[CONF_LENGTH] = int(data[CONF_LENGTH])

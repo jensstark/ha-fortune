@@ -22,15 +22,13 @@
         "default": "mdi:cookie-refresh"
       }
     },
-    "switch": {
-      "offensive": {
-        "default": "mdi:emoticon-devil-outline",
+    "select": {
+      "lists": {
+        "default": "mdi:format-list-checks",
         "state": {
-          "off": "mdi:emoticon-happy-outline"
+          "standard": "mdi:emoticon-happy-outline",
+          "offensive": "mdi:emoticon-devil-outline"
         }
-      },
-      "all": {
-        "default": "mdi:format-list-checks"
       }
     }
   },

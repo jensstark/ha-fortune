@@ -19,11 +19,10 @@ den vollständigen englischen Spruch-Datenbanken von
 
 | Gerät | Entität | Inhalt |
 |---|---|---|
-| je **Profil** | `sensor.<profil>_spruch` | der aktuelle Spruch (Zustand: die ersten 255 Zeichen) |
-| | Attribute | `text` (vollständig), `file`, `length`, `offensive`, `wait_seconds`, `formatted` (mit `-c` samt Dateiname) |
+| je **Profil** | `sensor.<profil>_spruch` | der aktuelle Spruch (Zustand: eine Zeile, höchstens 255 Zeichen, am Wortende mit `…` gekürzt) |
+| | Attribute | `text` (vollständig), `truncated` (Zustand wurde gekürzt), `file`, `length`, `offensive`, `wait_seconds`, `formatted` (mit `-c` samt Dateiname) |
 | | `button.<profil>_neuen_spruch_ziehen` | zieht sofort einen neuen Spruch |
-| | `switch.<profil>_nur_anstossige_o` | schaltet `-o` des Profils um (Konfiguration) |
-| | `switch.<profil>_alle_listen_a` | schaltet `-a` des Profils um (Konfiguration) |
+| | `select.<profil>_listen` | *Standard*, *Alle Listen (-a)* oder *Nur anstößige (-o)* für das Profil (Konfiguration) |
 | | `sensor.<profil>_spruchdatei` | Datei des aktuellen Spruchs (standardmäßig deaktiviert) |
 | **Fortune-Datenbanken** | `sensor.fortune_datenbanken_datenbanken` | Zahl der Datenbanken (Diagnose) |
 | | `sensor.fortune_datenbanken_spruche` | Zahl aller Sprüche (Diagnose) |
@@ -71,16 +70,17 @@ Voraussetzung: Home Assistant 2026.3 oder neuer.
 | Name | | Name von Profil und Gerät |
 | Datenbanken | `datei …` | Mehrfachauswahl aller vorhandenen Datenbanken mit Spruchzahl, auch `off/…` und eigene; gewichtet nach Größe (mit `-e` gleich) |
 | Quellen | `[n%] datei/verz/all …` | optional, für Prozentangaben wie `90% startrek`; die oben gewählten Datenbanken teilen sich den Rest. Sind beide leer, gelten alle Standard-Datenbanken. |
-| Alle Listen | `-a` | harmlose und anstößige Datenbanken; ein Name wie `art` nimmt `art` und `off/art` zusammen |
-| Nur anstößige | `-o` | nur `off/` |
+| Listen | `-a` / `-o` | Auswahlliste: *Standard* (nur harmlose), *Alle Listen* (`-a`: harmlose und anstößige; ein Name wie `art` nimmt `art` und `off/art` zusammen) oder *Nur anstößige* (`-o`: nur `off/`) |
 | Gleich große Dateien | `-e` | jede Datei gleich wahrscheinlich statt nach Spruchzahl |
 | Länge | `-s` / `-l` | nur kurze, nur lange oder beliebige |
 | Grenze kurz/lang | `-n` | Standard 160 Zeichen |
 | Spruchdatei anzeigen | `-c` | `formatted` beginnt mit `(datei)` und `%` |
 | Ziehintervall | | Minuten; 0 = nur per Taste, `homeassistant.update_entity` oder Aktion |
 
-„Alle Listen“ und „Nur anstößige“ gibt es zusätzlich als Schalter am
-Profil-Gerät. Umschalten speichert das Profil und zieht sofort neu.
+Die Listenwahl gibt es zusätzlich als Auswahlliste am Profil-Gerät. Ändern
+speichert das Profil und zieht sofort neu. Es kann nur `-a` oder `-o` aktiv
+sein; Profile aus Version 1.1 mit beidem verhalten sich wie `-a`, wie bei
+fortune-mod.
 
 Die Prozentregeln entsprechen der Manpage: Angaben ohne Prozent teilen sich den
 Rest nach Größe (mit `-e` gleichmäßig). Eine Summe über 100 %, unter 100 % ohne
@@ -184,8 +184,10 @@ Datenbanken werden beim Laden der Integration und nach `fortune.strfile` gelesen
 
 ## Bekannte Einschränkungen
 
-- Ein Sensorzustand fasst höchstens 255 Zeichen. Längere Sprüche stehen
-  vollständig im Attribut `text`; dieses wird nicht im Verlauf gespeichert.
+- Ein Sensorzustand fasst höchstens 255 Zeichen (Grenze von Home Assistant).
+  Längere Sprüche enden im Zustand mit `…`, `truncated` ist dann `true`; der
+  vollständige Text steht im Attribut `text`, das nicht im Verlauf gespeichert
+  wird. Zum Anzeigen die Markdown-Karte oben statt einer Entitätskarte nehmen.
 - Mitgeliefert werden nur englische Datenbanken; eigene in jeder Sprache sind
   möglich.
 - Wo das echte fortune bei unerfüllbaren Längenwünschen endlos sucht (Manpage,

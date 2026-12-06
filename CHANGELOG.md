@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/).
 
+## 1.2.0 - 2026-12-06
+
+### Changed
+- The switches *Offensive only (-o)* and *All lists (-a)* are replaced by one
+  dropdown *Lists* (Standard / All lists / Offensive only), on the profile
+  device and in the profile settings, so only one of `-a` and `-o` can be
+  chosen. The old switches are removed automatically.
+- Fortunes longer than 255 characters are shortened in the sensor state at a
+  word boundary with `…` and put on one line; the new attribute `truncated`
+  says so. The complete text stays in the `text` attribute.
+
 ## 1.1.0 - 2026-12-06
 
 ### Added

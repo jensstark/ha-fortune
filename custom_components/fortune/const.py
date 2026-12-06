@@ -7,7 +7,7 @@ from typing import Final
 from homeassistant.const import Platform
 
 DOMAIN: Final = "fortune"
-PLATFORMS: Final = [Platform.BUTTON, Platform.SENSOR, Platform.SWITCH]
+PLATFORMS: Final = [Platform.BUTTON, Platform.SELECT, Platform.SENSOR]
 
 DEFAULT_USER_DIR: Final = "fortune"
 BUNDLED_DIR: Final = "databases"
@@ -18,6 +18,7 @@ CONF_SOURCES: Final = "sources"
 CONF_DATABASES: Final = "databases"
 CONF_ALL: Final = "all"
 CONF_OFFENSIVE: Final = "offensive"
+CONF_LISTS: Final = "lists"  # UI choice that sets CONF_ALL / CONF_OFFENSIVE
 CONF_EQUAL: Final = "equal"
 CONF_LENGTH_FILTER: Final = "length_filter"
 CONF_LENGTH: Final = "length"
@@ -37,10 +38,16 @@ LENGTH_SHORT: Final = "short"
 LENGTH_LONG: Final = "long"
 LENGTH_FILTERS: Final = [LENGTH_ANY, LENGTH_SHORT, LENGTH_LONG]
 
+LISTS_STANDARD: Final = "standard"  # neither -a nor -o
+LISTS_ALL: Final = "all"  # -a
+LISTS_OFFENSIVE: Final = "offensive"  # -o
+LISTS_OPTIONS: Final = [LISTS_STANDARD, LISTS_ALL, LISTS_OFFENSIVE]
+
 DEFAULT_LENGTH: Final = 160
 DEFAULT_INTERVAL: Final = 60  # minutes, 0 = only on demand
 DEFAULT_MAX_RESULTS: Final = 50
-MAX_STATE_LENGTH: Final = 255
+MAX_STATE_LENGTH: Final = 255  # Home Assistant limit for a state
+ELLIPSIS: Final = "\u2026"
 
 SERVICE_GET: Final = "get"
 SERVICE_SEARCH: Final = "search"

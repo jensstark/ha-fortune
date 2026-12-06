@@ -45,8 +45,7 @@
             "name": "Name",
             "databases": "Databases",
             "sources": "Sources",
-            "all": "All lists (-a)",
-            "offensive": "Offensive only (-o)",
+            "lists": "Lists (-a / -o)",
             "equal": "Equal file sizes (-e)",
             "length_filter": "Length (-s / -l)",
             "length": "Short/long limit (-n)",
@@ -57,8 +56,7 @@
             "name": "Name of the profile and its device.",
             "databases": "Databases to draw from, weighted by their size (or equally with -e). Combined with Sources; if both are empty, all standard databases are used. Databases in off/ are offensive.",
             "sources": "Optional, for percentages: files, directories or 'all', each optionally preceded by a percentage, e.g. '90% startrek'. Databases selected above share the remaining percentage.",
-            "all": "Choose from all lists of maxims, including the offensive ones.",
-            "offensive": "Choose only from the offensive databases (fortune-mod -o).",
+            "lists": "Standard draws only inoffensive fortunes; All lists (-a) includes the offensive ones; Offensive only (-o) draws from off/ alone.",
             "equal": "Consider all fortune files to be of equal size instead of weighting them by their number of fortunes.",
             "length_filter": "Only short fortunes (-s), only long ones (-l), or any.",
             "length": "Longest fortune length in characters still considered short. Default 160.",
@@ -73,8 +71,7 @@
             "name": "Name",
             "databases": "Databases",
             "sources": "Sources",
-            "all": "All lists (-a)",
-            "offensive": "Offensive only (-o)",
+            "lists": "Lists (-a / -o)",
             "equal": "Equal file sizes (-e)",
             "length_filter": "Length (-s / -l)",
             "length": "Short/long limit (-n)",
@@ -85,8 +82,7 @@
             "name": "Name of the profile and its device.",
             "databases": "Databases to draw from, weighted by their size (or equally with -e). Combined with Sources; if both are empty, all standard databases are used. Databases in off/ are offensive.",
             "sources": "Optional, for percentages: files, directories or 'all', each optionally preceded by a percentage, e.g. '90% startrek'. Databases selected above share the remaining percentage.",
-            "all": "Choose from all lists of maxims, including the offensive ones.",
-            "offensive": "Choose only from the offensive databases (fortune-mod -o).",
+            "lists": "Standard draws only inoffensive fortunes; All lists (-a) includes the offensive ones; Offensive only (-o) draws from off/ alone.",
             "equal": "Consider all fortune files to be of equal size instead of weighting them by their number of fortunes.",
             "length_filter": "Only short fortunes (-s), only long ones (-l), or any.",
             "length": "Longest fortune length in characters still considered short. Default 160.",
@@ -141,12 +137,14 @@
         "name": "Draw new fortune"
       }
     },
-    "switch": {
-      "offensive": {
-        "name": "Offensive only (-o)"
-      },
-      "all": {
-        "name": "All lists (-a)"
+    "select": {
+      "lists": {
+        "name": "Lists",
+        "state": {
+          "standard": "Standard (inoffensive)",
+          "all": "All lists (-a)",
+          "offensive": "Offensive only (-o)"
+        }
       }
     }
   },
@@ -156,6 +154,13 @@
         "any": "Any length",
         "short": "Short only (-s)",
         "long": "Long only (-l)"
+      }
+    },
+    "lists": {
+      "options": {
+        "standard": "Standard (inoffensive)",
+        "all": "All lists (-a)",
+        "offensive": "Offensive only (-o)"
       }
     }
   },

@@ -7,11 +7,12 @@ from homeassistant.exceptions import ConfigEntryError
 from homeassistant.helpers import (
     config_validation as cv,
     device_registry as dr,
+    entity_registry as er,
     issue_registry as ir,
 )
 from homeassistant.helpers.typing import ConfigType
 
-from .const import CONF_USER_DIR, DOMAIN, PLATFORMS, SUBENTRY_PROFILE
+from .const import CONF_ALL, CONF_OFFENSIVE, CONF_USER_DIR, DOMAIN, PLATFORMS, SUBENTRY_PROFILE
 from .coordinator import (
     FortuneConfigEntry,
     FortuneCoordinator,
@@ -54,6 +55,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: FortuneConfigEntry) -> b
     entry.runtime_data = data
 
     _remove_stale_devices(hass, entry)
+    _remove_old_switches(hass, entry)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_async_update_listener))
     return True
@@ -66,6 +68,15 @@ def _remove_stale_devices(hass: HomeAssistant, entry: FortuneConfigEntry) -> Non
     for device in dr.async_entries_for_config_entry(registry, entry.entry_id):
         if not any(i[0] == DOMAIN and i[1] in valid for i in device.identifiers):
             registry.async_update_device(device.id, remove_config_entry_id=entry.entry_id)
+
+
+def _remove_old_switches(hass: HomeAssistant, entry: FortuneConfigEntry) -> None:
+    """Remove the -a / -o switches of version 1.1, replaced by the list select."""
+    registry = er.async_get(hass)
+    old = {f"{sub}_{key}" for sub in entry.subentries for key in (CONF_ALL, CONF_OFFENSIVE)}
+    for entity in er.async_entries_for_config_entry(registry, entry.entry_id):
+        if entity.domain == "switch" and entity.unique_id in old:
+            registry.async_remove(entity.entity_id)
 
 
 async def _async_update_listener(hass: HomeAssistant, entry: FortuneConfigEntry) -> None:

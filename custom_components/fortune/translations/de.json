@@ -45,8 +45,7 @@
             "name": "Name",
             "databases": "Datenbanken",
             "sources": "Quellen",
-            "all": "Alle Listen (-a)",
-            "offensive": "Nur anstößige (-o)",
+            "lists": "Listen (-a / -o)",
             "equal": "Gleich große Dateien (-e)",
             "length_filter": "Länge (-s / -l)",
             "length": "Grenze kurz/lang (-n)",
@@ -57,8 +56,7 @@
             "name": "Name des Profils und seines Geräts.",
             "databases": "Datenbanken, aus denen gezogen wird, gewichtet nach ihrer Größe (mit -e gleichmäßig). Wird mit „Quellen“ kombiniert; sind beide leer, werden alle Standard-Datenbanken verwendet. Datenbanken in off/ sind anstößig.",
             "sources": "Optional, für Prozentangaben: Dateien, Verzeichnisse oder „all“, jeweils mit vorangestellter Prozentangabe, z. B. „90% startrek“. Oben ausgewählte Datenbanken teilen sich den restlichen Anteil.",
-            "all": "Aus allen Spruchlisten wählen, einschließlich der anstößigen.",
-            "offensive": "Nur aus den anstößigen Datenbanken wählen (fortune-mod -o).",
+            "lists": "Standard zieht nur harmlose Sprüche; Alle Listen (-a) nimmt die anstößigen dazu; Nur anstößige (-o) zieht allein aus off/.",
             "equal": "Alle Spruchdateien als gleich groß betrachten, statt sie nach der Zahl ihrer Sprüche zu gewichten.",
             "length_filter": "Nur kurze Sprüche (-s), nur lange (-l) oder beliebige.",
             "length": "Größte Länge in Zeichen, die noch als kurz gilt. Standard 160.",
@@ -73,8 +71,7 @@
             "name": "Name",
             "databases": "Datenbanken",
             "sources": "Quellen",
-            "all": "Alle Listen (-a)",
-            "offensive": "Nur anstößige (-o)",
+            "lists": "Listen (-a / -o)",
             "equal": "Gleich große Dateien (-e)",
             "length_filter": "Länge (-s / -l)",
             "length": "Grenze kurz/lang (-n)",
@@ -85,8 +82,7 @@
             "name": "Name des Profils und seines Geräts.",
             "databases": "Datenbanken, aus denen gezogen wird, gewichtet nach ihrer Größe (mit -e gleichmäßig). Wird mit „Quellen“ kombiniert; sind beide leer, werden alle Standard-Datenbanken verwendet. Datenbanken in off/ sind anstößig.",
             "sources": "Optional, für Prozentangaben: Dateien, Verzeichnisse oder „all“, jeweils mit vorangestellter Prozentangabe, z. B. „90% startrek“. Oben ausgewählte Datenbanken teilen sich den restlichen Anteil.",
-            "all": "Aus allen Spruchlisten wählen, einschließlich der anstößigen.",
-            "offensive": "Nur aus den anstößigen Datenbanken wählen (fortune-mod -o).",
+            "lists": "Standard zieht nur harmlose Sprüche; Alle Listen (-a) nimmt die anstößigen dazu; Nur anstößige (-o) zieht allein aus off/.",
             "equal": "Alle Spruchdateien als gleich groß betrachten, statt sie nach der Zahl ihrer Sprüche zu gewichten.",
             "length_filter": "Nur kurze Sprüche (-s), nur lange (-l) oder beliebige.",
             "length": "Größte Länge in Zeichen, die noch als kurz gilt. Standard 160.",
@@ -141,12 +137,14 @@
         "name": "Neuen Spruch ziehen"
       }
     },
-    "switch": {
-      "offensive": {
-        "name": "Nur anstößige (-o)"
-      },
-      "all": {
-        "name": "Alle Listen (-a)"
+    "select": {
+      "lists": {
+        "name": "Listen",
+        "state": {
+          "standard": "Standard (harmlos)",
+          "all": "Alle Listen (-a)",
+          "offensive": "Nur anstößige (-o)"
+        }
       }
     }
   },
@@ -156,6 +154,13 @@
         "any": "Beliebige Länge",
         "short": "Nur kurze (-s)",
         "long": "Nur lange (-l)"
+      }
+    },
+    "lists": {
+      "options": {
+        "standard": "Standard (harmlos)",
+        "all": "Alle Listen (-a)",
+        "offensive": "Nur anstößige (-o)"
       }
     }
   },
