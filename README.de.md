@@ -115,23 +115,73 @@ Alle Aktionen liefern ihr Ergebnis als Antwort (`response_variable`).
 
 ## Eigene Datenbanken
 
-1. Eine Textdatei in den Ordner für eigene Datenbanken legen (Standard
-   `/config/fortune/`), Sprüche durch Zeilen trennen, die nur `%` enthalten:
-   ```
-   Wer A sagt, muss nicht B sagen. Er kann auch erkennen, dass A falsch war.
-   -- Bertolt Brecht
-   %
-   Moin!
-   ```
-2. `fortune.strfile` mit `file: meine-sprueche` aufrufen (in `off/` mit
-   `rotated: true` für ROT13-kodierte Dateien).
-3. Die Datei steht sofort als Quelle `meine-sprueche` bereit, erscheint in der
-   Datenbankliste der Profile und gehört zu „allen Datenbanken“. Eigene Dateien
-   haben Vorrang vor gleichnamigen mitgelieferten.
+Eine Datenbank ist eine einfache Textdatei mit einem `.dat`-Index daneben,
+genau wie in `/usr/share/games/fortunes` unter Linux. Eigene Datenbanken liegen
+im Ordner, der bei der Einrichtung gewählt wurde (Standard `fortune`, also
+`/config/fortune/`); anstößige gehören in dessen Unterordner `off/`
+(`/config/fortune/off/`). Beide Ordner legt die Integration selbst an.
+
+### 1. Textdatei schreiben oder besorgen
+
+- Reiner Text in **UTF-8**, ein Spruch nach dem anderen, getrennt durch Zeilen,
+  die nur `%` enthalten. Der Dateiname ohne Endung ist der Datenbankname:
+
+  ```
+  Wer A sagt, muss nicht B sagen. Er kann auch erkennen, dass A falsch war.
+  		-- Bertolt Brecht
+  %
+  Moin!
+  ```
+
+- Zeilenumbrüche und Einrückungen bleiben genau so erhalten.
+  Windows-Zeilenenden (CRLF) sind kein Problem.
+- Vorhandene Datenbanken gehen auch: von einem Linux-Rechner kopieren
+  (`/usr/share/games/fortunes/`, zum Beispiel aus den Debian-Paketen
+  `fortunes-de`, `fortunes-fr` …) oder aus den fortune-mod-Quellen.
+
+### 2. In Home Assistant kopieren
+
+Jeder Weg in den Konfigurationsordner funktioniert:
+
+| Weg | Ziel |
+|---|---|
+| App „Samba share“ | `\\homeassistant\config\fortune\` (Windows) oder `smb://homeassistant/config/fortune/` |
+| App „File editor“ oder „Studio Code Server“ | `/config/fortune/` (Datei hochladen) |
+| SSH / App „Terminal“ | `/config/fortune/` (`scp meine-sprueche root@homeassistant:/config/fortune/`) |
+
+Anstößige Datenbanken stattdessen nach `off/`.
+
+### 3. Index anlegen
+
+Die Aktion `fortune.strfile` einmal je Datei ausführen, zum Beispiel unter
+**Entwicklerwerkzeuge → Aktionen** im YAML-Modus:
+
+```yaml
+action: fortune.strfile
+data:
+  file: meine-sprueche
+```
+
+Für eine Datei in `off/` `file: off/meine-sprueche` angeben; `rotated: true`
+dazu, wenn der Text ROT13-kodiert ist wie die anstößigen fortune-mod-
+Datenbanken. Die Aktion antwortet mit der Zahl der Sprüche sowie der längsten
+und kürzesten Länge und lädt die Datenbank sofort.
+
+Hast du eine Datenbank **samt ihrer `.dat`-Datei** von Linux kopiert und den
+Text nicht verändert, entfällt dieser Schritt: dann stattdessen die
+Integration neu laden (**Einstellungen → Geräte & Dienste → Fortune → ⋮ →
+Neu laden**), weil Datenbanken beim Laden der Integration gelesen werden.
+
+### 4. Benutzen
+
+Die Datenbank steht als Quelle `meine-sprueche` bereit, erscheint in der
+Datenbankliste der Profile und gehört zu „allen Datenbanken“. Eigene Dateien
+haben Vorrang vor gleichnamigen mitgelieferten. `fortune.list_files` listet
+alle Datenbanken mit ihrer Spruchzahl – so siehst du, ob deine dabei ist.
 
 Wie in der Manpage: **Löschst du die `.dat`, wird die Datenbank ignoriert**,
-der Text bleibt. Nach Änderungen an der Textdatei `fortune.strfile` erneut
-aufrufen.
+der Text bleibt. **Nach jeder Änderung an einer Textdatei `fortune.strfile`
+erneut aufrufen**; ein veralteter Index schneidet Sprüche an falschen Stellen.
 
 ## Beispiele
 

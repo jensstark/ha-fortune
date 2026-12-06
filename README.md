@@ -119,22 +119,73 @@ options select, so `-s`, `-l`, `-a` and `-o` apply.
 
 ## Your own databases
 
-1. Put a text file into the folder for your own databases (default
-   `/config/fortune/`), fortunes separated by lines containing only `%`:
-   ```
-   The best way to predict the future is to invent it.
-   -- Alan Kay
-   %
-   Hello!
-   ```
-2. Call `fortune.strfile` with `file: my-quotes` (in `off/` with
-   `rotated: true` for ROT13-encoded files).
-3. The file is available at once as source `my-quotes`, appears in the
-   database list of the profiles and is part of "all databases". Your own files
-   take precedence over bundled ones of the same name.
+A database is a plain text file plus a `.dat` index next to it, exactly as in
+`/usr/share/games/fortunes` on Linux. Your own databases live in the folder
+chosen at setup (default `fortune`, i.e. `/config/fortune/`); offensive ones go
+into its subfolder `off/` (`/config/fortune/off/`). Both folders are created by
+the integration.
+
+### 1. Write or get the text file
+
+- Plain text in **UTF-8**, one fortune after the other, separated by lines that
+  contain only `%`. The file name, without an extension, is the database name:
+
+  ```
+  The best way to predict the future is to invent it.
+  		-- Alan Kay
+  %
+  Hello!
+  ```
+
+- Line breaks and indentation are kept exactly as written. Windows line endings
+  (CRLF) are fine.
+- Existing databases work too: copy them from a Linux machine
+  (`/usr/share/games/fortunes/`, for example from the Debian packages
+  `fortunes-de`, `fortunes-fr` …) or from the fortune-mod sources.
+
+### 2. Copy it into Home Assistant
+
+Any way that reaches the configuration folder works:
+
+| Way | Target |
+|---|---|
+| Samba share app | `\\homeassistant\config\fortune\` (Windows) or `smb://homeassistant/config/fortune/` |
+| File editor or Studio Code Server app | `/config/fortune/` (upload the file) |
+| SSH / Terminal app | `/config/fortune/` (`scp my-quotes root@homeassistant:/config/fortune/`) |
+
+Offensive databases go into `off/` instead.
+
+### 3. Create the index
+
+Run the action `fortune.strfile` once per file, for example in
+**Developer tools → Actions** in YAML mode:
+
+```yaml
+action: fortune.strfile
+data:
+  file: my-quotes
+```
+
+For a file in `off/` use `file: off/my-quotes`; add `rotated: true` if the
+text is ROT13-encoded, as the offensive fortune-mod databases are. The action
+answers with the number of fortunes and the longest and shortest length, and
+loads the database at once.
+
+If you copied a database **together with its `.dat` file** from Linux and the
+text is unchanged, you can skip this step: reload the integration instead
+(**Settings → Devices & services → Fortune → ⋮ → Reload**), because databases
+are read when the integration loads.
+
+### 4. Use it
+
+The database is available as source `my-quotes`, appears in the database list
+of the profiles and is part of "all databases". Your own files take precedence
+over bundled ones of the same name. `fortune.list_files` lists every database
+with its number of fortunes, to check that yours is there.
 
 As the man page says: **delete the `.dat` file and the database is ignored**,
-while the text stays. Call `fortune.strfile` again after editing a text file.
+while the text stays. **Call `fortune.strfile` again after every change to a
+text file**; an outdated index cuts fortunes in the wrong places.
 
 ## Examples
 

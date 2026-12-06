@@ -12,6 +12,9 @@ All notable changes to this project are documented here. The format follows
 - Documentation: a ready-made dashboard view with a Markdown card that shows
   the complete fortune as a code block, formatted as `fortune` prints it,
   plus the draw button and the list choice.
+- Step-by-step guide for installing databases by hand (file format, copying
+  via Samba, File editor or SSH, creating the index, offensive and ROT13
+  files, databases copied from Linux with their `.dat`).
 - One-click buttons in the README: open Fortune in the Marketplace and start
   its setup (My Home Assistant links).
 
