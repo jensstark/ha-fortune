@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/).
 
+## 1.3.1 - 2026-12-06
+
+### Changed
+- Documentation: the example dashboard uses a plain button for a new fortune
+  (one tap, no "last pressed" time or history) and the list choice as a
+  dropdown on its tile. Card names come from the entities, so they follow the
+  language of Home Assistant.
+
 ## 1.3.0 - 2026-12-06
 
 ### Added

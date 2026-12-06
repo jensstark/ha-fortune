@@ -223,11 +223,26 @@ cards:
       ```text
       {{ state_attr('sensor.fortune_spruch', 'text') }}
       ```
-  - type: tile
+  - type: button
     entity: button.fortune_neuen_spruch_ziehen
+    show_state: false
+    tap_action:
+      action: perform-action
+      perform_action: button.press
+      target:
+        entity_id: button.fortune_neuen_spruch_ziehen
+    hold_action:
+      action: none
   - type: tile
     entity: select.fortune_listen
+    features:
+      - type: select-options
 ````
+
+Die Taste zieht mit einem Tipp einen neuen Spruch; sie zeigt keine „zuletzt
+gedrückt“-Zeit und öffnet keinen Verlauf. Die Karten übernehmen ihre Namen von
+den Entitäten und folgen damit der Sprache deines Home Assistant; nur der
+Kartentitel `Fortune` ist fester Text.
 
 Die Entitäts-IDs gegen die deines Profils tauschen (mit englischer Oberfläche
 heißen sie `sensor.fortune_fortune`, `button.fortune_draw_new_fortune` und

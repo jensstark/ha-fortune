@@ -227,11 +227,26 @@ cards:
       ```text
       {{ state_attr('sensor.fortune_fortune', 'text') }}
       ```
-  - type: tile
+  - type: button
     entity: button.fortune_draw_new_fortune
+    show_state: false
+    tap_action:
+      action: perform-action
+      perform_action: button.press
+      target:
+        entity_id: button.fortune_draw_new_fortune
+    hold_action:
+      action: none
   - type: tile
     entity: select.fortune_lists
+    features:
+      - type: select-options
 ````
+
+The button draws a new fortune with one tap; it shows no "last pressed" time
+and opens no history. The cards take their names from the entities, so they
+follow the language of your Home Assistant; only the card title `Fortune` is
+fixed text.
 
 Replace the entity IDs with those of your profile (with a German interface
 they are `sensor.fortune_spruch`, `button.fortune_neuen_spruch_ziehen` and
