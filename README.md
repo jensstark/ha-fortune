@@ -116,10 +116,10 @@ type: custom:fortune-profile-card
 profile: Star Trek   # optional: stay on this profile (name or id)
 ```
 
-At the top it manages the profiles: switch between them with the chips, *+ New profile*, rename in the *Name* field, *Copy*, and *Delete profile* (click twice). Below that it lists every database as a tick box, in two groups (inoffensive and
-offensive) with *All* and *None* buttons and its number of fortunes, and a
-percentage field next to each. Below are lists, length, no repeats, interval,
-daily draw time, free sources and the switches. Every change is checked by
+At the top it manages the profiles: switch between them with the chips, *+ New profile*, rename in the *Name* field, *Copy*, and *Delete profile* (click twice). Below that come the databases as chips in two groups (inoffensive and
+offensive), each group with *All* and *None*. *Shares* opens a percentage field
+for every selected database; *Settings* holds lists, length, no repeats,
+interval, daily draw time, the switches and free sources. Every change is checked by
 drawing once and saved at once (*Saved* in the corner); an invalid setting is
 shown in red and not saved. The card ships with the integration and loads by
 itself; after an update reload the browser once. Only administrators can use

@@ -121,11 +121,11 @@ type: custom:fortune-profile-card
 profile: Star Trek   # facultatif : uniquement ce profil (nom ou id)
 ```
 
-En haut, elle gère les profils : changer avec les puces, *+ Nouveau profil*, renommer dans le champ *Nom*, *Copier* et *Supprimer le profil* (deux clics). En dessous, elle affiche chaque base de données sous forme de case à cocher, en deux groupes
-(inoffensives et offensantes) avec les boutons *Toutes* et *Aucune* et le nombre
-de citations, et un champ de pourcentage à côté de chacune. En dessous : listes,
-longueur, pas de répétition, intervalle, heure quotidienne, sources libres et les
-options. Chaque modification est vérifiée par un tirage d'essai et enregistrée
+En haut, elle gère les profils : changer avec les puces, *+ Nouveau profil*, renommer dans le champ *Nom*, *Copier* et *Supprimer le profil* (deux clics). En dessous, les bases de données sous forme de puces en deux groupes
+(inoffensives et offensantes), chacun avec *Toutes* et *Aucune*. *Parts* ouvre un
+champ de pourcentage pour chaque base sélectionnée ; *Paramètres* contient listes,
+longueur, pas de répétition, intervalle, heure quotidienne, les options et les
+sources libres. Chaque modification est vérifiée par un tirage d'essai et enregistrée
 aussitôt (*Enregistré* en haut à droite) ; un réglage invalide s'affiche en rouge
 et n'est pas enregistré. La carte est fournie avec l'intégration et se charge
 toute seule ; après une mise à jour, rechargez une fois le navigateur. Seuls les

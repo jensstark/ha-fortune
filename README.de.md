@@ -112,10 +112,10 @@ type: custom:fortune-profile-card
 profile: Star Trek   # optional: nur dieses Profil (Name oder ID)
 ```
 
-Oben verwaltet sie die Profile: mit den Chips wechseln, *+ Neues Profil*, im Feld *Name* umbenennen, *Kopieren* und *Profil löschen* (zweimal klicken). Darunter zeigt sie jede Datenbank als Häkchen, in zwei Gruppen (harmlos und anstößig)
-mit den Knöpfen *Alle* und *Keine* und der Zahl ihrer Sprüche, daneben jeweils
-ein Prozentfeld. Darunter Listen, Länge, keine Wiederholungen, Intervall,
-tägliche Zeit, freie Quellen und die Schalter. Jede Änderung wird mit einem
+Oben verwaltet sie die Profile: mit den Chips wechseln, *+ Neues Profil*, im Feld *Name* umbenennen, *Kopieren* und *Profil löschen* (zweimal klicken). Darunter die Datenbanken als Chips in zwei Gruppen (harmlos und anstößig), je
+mit *Alle* und *Keine*. *Anteile* klappt für jede ausgewählte Datenbank ein
+Prozentfeld auf; unter *Einstellungen* stehen Listen, Länge, keine
+Wiederholungen, Intervall, tägliche Zeit, die Schalter und freie Quellen. Jede Änderung wird mit einem
 Probezug geprüft und sofort gespeichert (*Gespeichert* oben rechts); eine
 ungültige Einstellung erscheint rot und wird nicht gespeichert. Die Karte
 gehört zur Integration und lädt sich selbst; nach einem Update den Browser

@@ -120,10 +120,10 @@ type: custom:fortune-profile-card
 profile: Star Trek   # facoltativo: solo questo profilo (nome o id)
 ```
 
-In alto gestisce i profili: cambiare con i chip, *+ Nuovo profilo*, rinominare nel campo *Nome*, *Copia* ed *Elimina profilo* (due clic). Sotto mostra ogni database come casella di spunta, in due gruppi (innocui e offensivi)
-con i pulsanti *Tutti* e *Nessuno* e il numero di citazioni, e accanto a ciascuno
-un campo percentuale. Sotto: liste, lunghezza, niente ripetizioni, intervallo,
-orario giornaliero, fonti libere e le opzioni. Ogni modifica viene verificata
+In alto gestisce i profili: cambiare con i chip, *+ Nuovo profilo*, rinominare nel campo *Nome*, *Copia* ed *Elimina profilo* (due clic). Sotto, i database come chip in due gruppi (innocui e offensivi), ciascuno con
+*Tutti* e *Nessuno*. *Quote* apre un campo percentuale per ogni database
+selezionato; *Impostazioni* contiene liste, lunghezza, niente ripetizioni,
+intervallo, orario giornaliero, le opzioni e le fonti libere. Ogni modifica viene verificata
 con un'estrazione di prova e salvata subito (*Salvato* in alto a destra);
 un'impostazione non valida appare in rosso e non viene salvata. La scheda fa
 parte dell'integrazione e si carica da sola; dopo un aggiornamento ricarica una
