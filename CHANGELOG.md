@@ -12,6 +12,8 @@ All notable changes to this project are documented here. The format follows
 - Documentation: a ready-made dashboard view with a Markdown card that shows
   the complete fortune as a code block, formatted as `fortune` prints it,
   plus the draw button and the list choice.
+- One-click buttons in the README: open Fortune in the Marketplace and start
+  its setup (My Home Assistant links).
 
 ## 1.2.0 - 2026-12-06
 

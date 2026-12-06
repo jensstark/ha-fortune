@@ -40,6 +40,14 @@ Voraussetzung: Home Assistant 2026.3 oder neuer.
 
 ### Marketplace (empfohlen)
 
+Mit einem Klick:
+
+[![Fortune im Marketplace deines Home Assistant öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jensstark&repository=ha-fortune&category=integration)
+
+Der Knopf öffnet Fortune im Marketplace deines eigenen Home Assistant (über
+my.home-assistant.io; deine Adresse bleibt in deinem Browser). **Herunterladen**
+wählen, danach Home Assistant neu starten. Ohne Knopf:
+
 1. **Einstellungen → Marketplace → ⋮ → Aus Link hinzufügen**,
    `https://github.com/jensstark/ha-fortune` eingeben, Typ *Integration*.
    (Sobald das Repository im Standardkatalog ist, einfach nach *Fortune* suchen.)
@@ -53,7 +61,9 @@ Voraussetzung: Home Assistant 2026.3 oder neuer.
 
 ### Einrichten
 
-1. **Einstellungen → Geräte & Dienste → Integration hinzufügen → Fortune**.
+[![Fortune in deinem Home Assistant einrichten](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=fortune)
+
+1. Oder: **Einstellungen → Geräte & Dienste → Integration hinzufügen → Fortune**.
 2. Den Ordner für eigene Datenbanken bestätigen. Fortune legt ein erstes Profil
    „Fortune“ an, das stündlich aus allen harmlosen Datenbanken zieht.
 
