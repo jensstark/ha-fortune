@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
@@ -142,8 +143,9 @@ async def test_card_registered(hass: HomeAssistant) -> None:
     with patch("custom_components.fortune.add_extra_js_url") as add:
         assert await async_setup_component(hass, DOMAIN, {})
     add.assert_called_once()
-    assert add.call_args.args[1].startswith(f"{CARD_URL}?v=")
-    assert (Path(__file__).parent.parent / "custom_components" / DOMAIN / CARD_FILE).is_file()
+    card = Path(__file__).parent.parent / "custom_components" / DOMAIN / CARD_FILE
+    digest = hashlib.sha256(card.read_bytes()).hexdigest()[:12]
+    assert add.call_args.args[1] == f"{CARD_URL}?v={digest}"
 
 
 async def test_manage_profiles(

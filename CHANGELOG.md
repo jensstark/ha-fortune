@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/).
 
+## 1.5.5 - 2026-12-06
+
+### Fixed
+- After an update the browser loads the new profile card instead of a cached
+  one: the card's address now changes with its content, not only with the
+  version.
+
 ## 1.5.4 - 2026-12-06
 
 ### Added

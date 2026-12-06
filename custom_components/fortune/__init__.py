@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from pathlib import Path
 
 from homeassistant.components.frontend import DATA_EXTRA_MODULE_URL, add_extra_js_url
@@ -15,7 +16,6 @@ from homeassistant.helpers import (
     issue_registry as ir,
 )
 from homeassistant.helpers.typing import ConfigType
-from homeassistant.loader import async_get_integration
 
 from .const import (
     CARD_FILE,
@@ -54,11 +54,14 @@ async def _async_register_card(hass: HomeAssistant) -> None:
     """Serve the profile card and load it in the frontend."""
     if getattr(hass, "http", None) is None:
         return
-    version = (await async_get_integration(hass, DOMAIN)).version
-    path = str(Path(__file__).parent / CARD_FILE)
-    await hass.http.async_register_static_paths([StaticPathConfig(CARD_URL, path, False)])
+    path = Path(__file__).parent / CARD_FILE
+    # The query string changes with the file, so browsers fetch a new card
+    # after every update instead of keeping a cached one.
+    content = await hass.async_add_executor_job(path.read_bytes)
+    tag = hashlib.sha256(content).hexdigest()[:12]
+    await hass.http.async_register_static_paths([StaticPathConfig(CARD_URL, str(path), False)])
     if DATA_EXTRA_MODULE_URL in hass.data:
-        add_extra_js_url(hass, f"{CARD_URL}?v={version}")
+        add_extra_js_url(hass, f"{CARD_URL}?v={tag}")
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: FortuneConfigEntry) -> bool:
