@@ -44,6 +44,7 @@
           "data": {
             "name": "Nome",
             "databases": "Database",
+            "offensive_databases": "Database offensivi",
             "sources": "Fonti",
             "lists": "Elenchi (-a / -o)",
             "equal": "File di uguale dimensione (-e)",
@@ -57,7 +58,8 @@
           },
           "data_description": {
             "name": "Nome del profilo e del suo dispositivo.",
-            "databases": "Database da cui estrarre, ponderati per dimensione (o in parti uguali con -e). Combinati con Fonti; se entrambi sono vuoti, si usano tutti i database standard. I database in off/ sono offensivi.",
+            "databases": "Database da cui estrarre, ponderati per dimensione (o in parti uguali con -e). Combinati con Fonti; se entrambi gli elenchi e Fonti sono vuoti, si usano tutti i database standard.",
+            "offensive_databases": "Database offensivi (da off/) da cui estrarre, insieme ai database sopra. Vengono usati indipendentemente da Elenchi.",
             "sources": "Facoltativo, per le percentuali: file, cartelle o «all», ciascuno eventualmente preceduto da una percentuale, ad es. «90% startrek». I database selezionati sopra si dividono il resto.",
             "lists": "Standard estrae solo citazioni innocue; Tutti gli elenchi (-a) include quelle offensive; Solo offensive (-o) estrae solo da off/.",
             "equal": "Considera tutti i file di uguale dimensione invece di ponderarli per il numero di citazioni.",
@@ -76,6 +78,7 @@
           "data": {
             "name": "Nome",
             "databases": "Database",
+            "offensive_databases": "Database offensivi",
             "sources": "Fonti",
             "lists": "Elenchi (-a / -o)",
             "equal": "File di uguale dimensione (-e)",
@@ -89,7 +92,8 @@
           },
           "data_description": {
             "name": "Nome del profilo e del suo dispositivo.",
-            "databases": "Database da cui estrarre, ponderati per dimensione (o in parti uguali con -e). Combinati con Fonti; se entrambi sono vuoti, si usano tutti i database standard. I database in off/ sono offensivi.",
+            "databases": "Database da cui estrarre, ponderati per dimensione (o in parti uguali con -e). Combinati con Fonti; se entrambi gli elenchi e Fonti sono vuoti, si usano tutti i database standard.",
+            "offensive_databases": "Database offensivi (da off/) da cui estrarre, insieme ai database sopra. Vengono usati indipendentemente da Elenchi.",
             "sources": "Facoltativo, per le percentuali: file, cartelle o «all», ciascuno eventualmente preceduto da una percentuale, ad es. «90% startrek». I database selezionati sopra si dividono il resto.",
             "lists": "Standard estrae solo citazioni innocue; Tutti gli elenchi (-a) include quelle offensive; Solo offensive (-o) estrae solo da off/.",
             "equal": "Considera tutti i file di uguale dimensione invece di ponderarli per il numero di citazioni.",

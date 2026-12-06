@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/).
 
+## 1.5.2 - 2026-12-06
+
+### Changed
+- The profile settings list the databases in two selections: the inoffensive
+  ones and the offensive ones from `off/`, each with its number of fortunes.
+  Existing profiles keep their selection.
+
 ## 1.5.1 - 2026-12-06
 
 ### Changed

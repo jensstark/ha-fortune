@@ -86,7 +86,8 @@ my.home-assistant.io; il tuo indirizzo resta nel browser). Scegli
 | Campo | fortune | Significato |
 |---|---|---|
 | Nome | | nome del profilo e del suo dispositivo |
-| Database | `file …` | selezione multipla di tutti i database disponibili con il numero di citazioni, compresi `off/…` e i tuoi; ponderati per dimensione (in parti uguali con `-e`) |
+| Database | `file …` | selezione multipla dei database innocui con il numero di citazioni, compresi i tuoi; ponderati per dimensione (in parti uguali con `-e`) |
+| Database offensivi | `off/file …` | selezione multipla dei database offensivi in `off/`; insieme all'elenco sopra e usati indipendentemente da *Elenchi* |
 | Fonti | `[n%] file/cartella/all …` | facoltativo, per percentuali come `90% startrek`; i database selezionati sopra si dividono il resto. Se entrambi sono vuoti, si usano tutti i database standard. |
 | Elenchi | `-a` / `-o` | menu a tendina: *Standard* (solo innocue), *Tutti gli elenchi* (`-a`: innocue e offensive; un nome semplice come `art` usa `art` e `off/art` insieme) o *Solo offensive* (`-o`: solo `off/`) |
 | File di uguale dimensione | `-e` | ogni file ha la stessa probabilità invece di essere ponderato per numero di citazioni |

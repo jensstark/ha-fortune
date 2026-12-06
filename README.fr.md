@@ -87,7 +87,8 @@ my.home-assistant.io ; votre adresse reste dans votre navigateur). Choisissez
 | Champ | fortune | Signification |
 |---|---|---|
 | Nom | | nom du profil et de son appareil |
-| Bases de données | `fichier …` | sélection multiple de toutes les bases disponibles avec leur nombre de citations, y compris `off/…` et les vôtres ; pondérées par leur taille (à parts égales avec `-e`) |
+| Bases de données | `fichier …` | sélection multiple des bases inoffensives avec leur nombre de citations, y compris les vôtres ; pondérées par leur taille (à parts égales avec `-e`) |
+| Bases de données choquantes | `off/fichier …` | sélection multiple des bases choquantes de `off/` ; combinées avec la liste ci-dessus et utilisées quel que soit *Listes* |
 | Sources | `[n%] fichier/dossier/all …` | facultatif, pour des pourcentages comme `90% startrek` ; les bases sélectionnées ci-dessus se partagent le reste. Si les deux sont vides, toutes les bases standard sont utilisées. |
 | Listes | `-a` / `-o` | liste déroulante : *Standard* (inoffensives uniquement), *Toutes les listes* (`-a` : inoffensives et choquantes ; un nom simple comme `art` utilise `art` et `off/art` ensemble) ou *Choquantes uniquement* (`-o` : seulement `off/`) |
 | Fichiers de taille égale | `-e` | chaque fichier a la même probabilité au lieu d'être pondéré par son nombre de citations |

@@ -44,6 +44,7 @@
           "data": {
             "name": "Name",
             "databases": "Datenbanken",
+            "offensive_databases": "Anstößige Datenbanken",
             "sources": "Quellen",
             "lists": "Listen (-a / -o)",
             "equal": "Gleich große Dateien (-e)",
@@ -57,7 +58,8 @@
           },
           "data_description": {
             "name": "Name des Profils und seines Geräts.",
-            "databases": "Datenbanken, aus denen gezogen wird, gewichtet nach ihrer Größe (mit -e gleichmäßig). Wird mit „Quellen“ kombiniert; sind beide leer, werden alle Standard-Datenbanken verwendet. Datenbanken in off/ sind anstößig.",
+            "databases": "Datenbanken, aus denen gezogen wird, gewichtet nach ihrer Größe (mit -e gleichmäßig). Wird mit „Quellen“ kombiniert; sind beide Listen und „Quellen“ leer, werden alle Standard-Datenbanken verwendet.",
+            "offensive_databases": "Anstößige Datenbanken (aus off/), aus denen gezogen wird, zusammen mit den Datenbanken oben. Sie werden unabhängig von „Listen“ verwendet.",
             "sources": "Optional, für Prozentangaben: Dateien, Verzeichnisse oder „all“, jeweils mit vorangestellter Prozentangabe, z. B. „90% startrek“. Oben ausgewählte Datenbanken teilen sich den restlichen Anteil.",
             "lists": "Standard zieht nur harmlose Sprüche; Alle Listen (-a) nimmt die anstößigen dazu; Nur anstößige (-o) zieht allein aus off/.",
             "equal": "Alle Spruchdateien als gleich groß betrachten, statt sie nach der Zahl ihrer Sprüche zu gewichten.",
@@ -76,6 +78,7 @@
           "data": {
             "name": "Name",
             "databases": "Datenbanken",
+            "offensive_databases": "Anstößige Datenbanken",
             "sources": "Quellen",
             "lists": "Listen (-a / -o)",
             "equal": "Gleich große Dateien (-e)",
@@ -89,7 +92,8 @@
           },
           "data_description": {
             "name": "Name des Profils und seines Geräts.",
-            "databases": "Datenbanken, aus denen gezogen wird, gewichtet nach ihrer Größe (mit -e gleichmäßig). Wird mit „Quellen“ kombiniert; sind beide leer, werden alle Standard-Datenbanken verwendet. Datenbanken in off/ sind anstößig.",
+            "databases": "Datenbanken, aus denen gezogen wird, gewichtet nach ihrer Größe (mit -e gleichmäßig). Wird mit „Quellen“ kombiniert; sind beide Listen und „Quellen“ leer, werden alle Standard-Datenbanken verwendet.",
+            "offensive_databases": "Anstößige Datenbanken (aus off/), aus denen gezogen wird, zusammen mit den Datenbanken oben. Sie werden unabhängig von „Listen“ verwendet.",
             "sources": "Optional, für Prozentangaben: Dateien, Verzeichnisse oder „all“, jeweils mit vorangestellter Prozentangabe, z. B. „90% startrek“. Oben ausgewählte Datenbanken teilen sich den restlichen Anteil.",
             "lists": "Standard zieht nur harmlose Sprüche; Alle Listen (-a) nimmt die anstößigen dazu; Nur anstößige (-o) zieht allein aus off/.",
             "equal": "Alle Spruchdateien als gleich groß betrachten, statt sie nach der Zahl ihrer Sprüche zu gewichten.",

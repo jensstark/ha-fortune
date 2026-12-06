@@ -16,6 +16,7 @@ SUBENTRY_PROFILE: Final = "profile"
 CONF_USER_DIR: Final = "user_dir"
 CONF_SOURCES: Final = "sources"
 CONF_DATABASES: Final = "databases"
+CONF_OFFENSIVE_DATABASES: Final = "offensive_databases"  # form only, merged into databases
 CONF_ALL: Final = "all"
 CONF_OFFENSIVE: Final = "offensive"
 CONF_LISTS: Final = "lists"  # UI choice that sets CONF_ALL / CONF_OFFENSIVE

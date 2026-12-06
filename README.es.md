@@ -86,7 +86,8 @@ de my.home-assistant.io; tu dirección se queda en tu navegador). Elige
 | Campo | fortune | Significado |
 |---|---|---|
 | Nombre | | nombre del perfil y de su dispositivo |
-| Bases de datos | `archivo …` | selección múltiple de todas las bases disponibles con su número de citas, incluidas `off/…` y las tuyas; ponderadas por tamaño (por igual con `-e`) |
+| Bases de datos | `archivo …` | selección múltiple de las bases inofensivas con su número de citas, incluidas las tuyas; ponderadas por tamaño (por igual con `-e`) |
+| Bases de datos ofensivas | `off/archivo …` | selección múltiple de las bases ofensivas de `off/`; junto con la lista de arriba y usadas sea cual sea *Listas* |
 | Fuentes | `[n%] archivo/carpeta/all …` | opcional, para porcentajes como `90% startrek`; las bases seleccionadas arriba se reparten el resto. Si ambas están vacías, se usan todas las bases estándar. |
 | Listas | `-a` / `-o` | desplegable: *Estándar* (solo inofensivas), *Todas las listas* (`-a`: inofensivas y ofensivas; un nombre simple como `art` usa `art` y `off/art` juntas) o *Solo ofensivas* (`-o`: solo `off/`) |
 | Archivos de igual tamaño | `-e` | cada archivo tiene la misma probabilidad en lugar de ponderarse por su número de citas |

@@ -41,6 +41,7 @@ from .const import (
     CONF_LISTS,
     CONF_NO_REPEAT,
     CONF_OFFENSIVE,
+    CONF_OFFENSIVE_DATABASES,
     CONF_SHOW_FILE,
     CONF_SOURCES,
     CONF_USER_DIR,
@@ -56,7 +57,7 @@ from .const import (
     SUBENTRY_PROFILE,
 )
 from .coordinator import create_library, lists_data, lists_from, options_from, user_dir_path
-from .engine import FortuneError, FortuneLibrary
+from .engine import OFFENSIVE_DIR, FortuneError, FortuneLibrary
 
 LENGTH_ERRORS = {"no_matching_fortunes", "short_and_long", "bad_length"}
 
@@ -65,24 +66,38 @@ def _user_dir_schema(default: str) -> vol.Schema:
     return vol.Schema({vol.Required(CONF_USER_DIR, default=default): TextSelector()})
 
 
+def _database_selector(databases: list[tuple[str, int]], strip: str) -> SelectSelector:
+    """Multi-select of databases, labelled with their number of fortunes."""
+    return SelectSelector(
+        SelectSelectorConfig(
+            options=[
+                SelectOptionDict(value=name, label=f"{name.removeprefix(strip)} ({count})")
+                for name, count in databases
+            ],
+            multiple=True,
+            mode=SelectSelectorMode.DROPDOWN,
+        )
+    )
+
+
 def _profile_schema(
     defaults: Mapping[str, Any], catalog: list[tuple[str, int, bool]]
 ) -> vol.Schema:
-    known = {name for name, _, _ in catalog}
-    selected = [d for d in defaults.get(CONF_DATABASES) or [] if d in known]
+    normal = [(name, count) for name, count, offensive in catalog if not offensive]
+    rude = [(name, count) for name, count, offensive in catalog if offensive]
+    chosen = [
+        *(defaults.get(CONF_DATABASES) or []),
+        *(defaults.get(CONF_OFFENSIVE_DATABASES) or []),
+    ]
     return vol.Schema(
         {
             vol.Required(CONF_NAME, default=defaults.get(CONF_NAME, "Fortune")): TextSelector(),
-            vol.Optional(CONF_DATABASES, default=selected): SelectSelector(
-                SelectSelectorConfig(
-                    options=[
-                        SelectOptionDict(value=name, label=f"{name} ({count})")
-                        for name, count, _ in catalog
-                    ],
-                    multiple=True,
-                    mode=SelectSelectorMode.DROPDOWN,
-                )
-            ),
+            vol.Optional(
+                CONF_DATABASES, default=[n for n, _ in normal if n in chosen]
+            ): _database_selector(normal, strip=""),
+            vol.Optional(
+                CONF_OFFENSIVE_DATABASES, default=[n for n, _ in rude if n in chosen]
+            ): _database_selector(rude, strip=f"{OFFENSIVE_DIR}/"),
             vol.Optional(CONF_SOURCES, default=defaults.get(CONF_SOURCES, "")): TextSelector(),
             vol.Required(CONF_LISTS, default=lists_from(defaults)): SelectSelector(
                 SelectSelectorConfig(
@@ -140,7 +155,13 @@ def _clean_profile(user_input: dict[str, Any]) -> dict[str, Any]:
     data = dict(user_input)
     data.update(lists_data(str(data.pop(CONF_LISTS, lists_from(data)))))
     data[CONF_SOURCES] = " ".join(str(data.get(CONF_SOURCES) or "").split())
-    data[CONF_DATABASES] = [str(d) for d in data.get(CONF_DATABASES) or []]
+    data[CONF_DATABASES] = [
+        str(d)
+        for d in [
+            *(data.get(CONF_DATABASES) or []),
+            *(data.pop(CONF_OFFENSIVE_DATABASES, None) or []),
+        ]
+    ]
     data[CONF_LENGTH] = int(data[CONF_LENGTH])
     data[CONF_INTERVAL] = int(data[CONF_INTERVAL])
     data[CONF_NO_REPEAT] = int(data.get(CONF_NO_REPEAT, DEFAULT_NO_REPEAT))

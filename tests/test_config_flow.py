@@ -30,11 +30,11 @@ def _form(profile_data: dict[str, Any]) -> dict[str, Any]:
     return {**data, "lists": "standard"}
 
 
-def _database_options(result: Any) -> list[dict[str, str]]:
+def _database_options(result: Any, field: str = CONF_DATABASES) -> list[dict[str, str]]:
     for key, selector in result["data_schema"].schema.items():
-        if key == CONF_DATABASES:
+        if key == field:
             return list(selector.config["options"])
-    raise AssertionError("no databases field")
+    raise AssertionError(f"no {field} field")
 
 
 @pytest.mark.usefixtures("mock_setup_entry")
@@ -112,9 +112,11 @@ async def test_add_profile(
         (mock_config_entry.entry_id, SUBENTRY_PROFILE), context={"source": SOURCE_USER}
     )
     assert result["type"] is FlowResultType.FORM
-    options = _database_options(result)
-    assert {"value": "off/racism", "label": "off/racism (4)"} in options
-    assert len(options) == 71
+    normal = _database_options(result)
+    rude = _database_options(result, "offensive_databases")
+    assert {"value": "zippy", "label": "zippy (546)"} in normal
+    assert {"value": "off/racism", "label": "racism (4)"} in rude
+    assert (len(normal), len(rude)) == (45, 26)
 
     bad = {**_form(profile_data), "name": "Pratchett", CONF_SOURCES: "nope"}
     result = await hass.config_entries.subentries.async_configure(result["flow_id"], bad)
@@ -130,13 +132,15 @@ async def test_add_profile(
         "name": "Pratchett",
         "lists": "all",
         CONF_SOURCES: " 80%  pratchett ",
-        CONF_DATABASES: ["off/art", "zippy"],
+        CONF_DATABASES: ["zippy"],
+        "offensive_databases": ["off/art"],
     }
     result = await hass.config_entries.subentries.async_configure(result["flow_id"], good)
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["title"] == "Pratchett"
     assert result["data"][CONF_SOURCES] == "80% pratchett"
-    assert result["data"][CONF_DATABASES] == ["off/art", "zippy"]
+    assert result["data"][CONF_DATABASES] == ["zippy", "off/art"]
+    assert "offensive_databases" not in result["data"]
     assert (result["data"][CONF_ALL], result["data"][CONF_OFFENSIVE]) == (True, False)
     assert "lists" not in result["data"]
     await hass.async_block_till_done()
@@ -183,7 +187,7 @@ async def test_reconfigure_profile(
     hass.config_entries.async_update_subentry(
         entry,
         entry.subentries["profile1"],
-        data={**profile_data, CONF_DATABASES: ["zippy", "vanished"]},
+        data={**profile_data, CONF_DATABASES: ["zippy", "vanished", "off/art"]},
     )
     await hass.async_block_till_done()
     result = await entry.start_subentry_reconfigure_flow(hass, "profile1")
@@ -194,6 +198,7 @@ async def test_reconfigure_profile(
         if callable(getattr(k, "default", None))
     }
     assert defaults[CONF_DATABASES] == ["zippy"]  # unknown names are dropped from the form
+    assert defaults["offensive_databases"] == ["off/art"]  # stored off/ names, second list
     assert defaults["lists"] == "standard"
     result = await hass.config_entries.subentries.async_configure(
         result["flow_id"], {**_form(profile_data), CONF_SOURCES: "50% x"}

@@ -44,6 +44,7 @@
           "data": {
             "name": "Name",
             "databases": "Databases",
+            "offensive_databases": "Offensive databases",
             "sources": "Sources",
             "lists": "Lists (-a / -o)",
             "equal": "Equal file sizes (-e)",
@@ -57,7 +58,8 @@
           },
           "data_description": {
             "name": "Name of the profile and its device.",
-            "databases": "Databases to draw from, weighted by their size (or equally with -e). Combined with Sources; if both are empty, all standard databases are used. Databases in off/ are offensive.",
+            "databases": "Databases to draw from, weighted by their size (or equally with -e). Combined with Sources; if both lists and Sources are empty, all standard databases are used.",
+            "offensive_databases": "Offensive databases (from off/) to draw from, combined with the databases above. They are used whatever Lists says.",
             "sources": "Optional, for percentages: files, directories or 'all', each optionally preceded by a percentage, e.g. '90% startrek'. Databases selected above share the remaining percentage.",
             "lists": "Standard draws only inoffensive fortunes; All lists (-a) includes the offensive ones; Offensive only (-o) draws from off/ alone.",
             "equal": "Consider all fortune files to be of equal size instead of weighting them by their number of fortunes.",
@@ -76,6 +78,7 @@
           "data": {
             "name": "Name",
             "databases": "Databases",
+            "offensive_databases": "Offensive databases",
             "sources": "Sources",
             "lists": "Lists (-a / -o)",
             "equal": "Equal file sizes (-e)",
@@ -89,7 +92,8 @@
           },
           "data_description": {
             "name": "Name of the profile and its device.",
-            "databases": "Databases to draw from, weighted by their size (or equally with -e). Combined with Sources; if both are empty, all standard databases are used. Databases in off/ are offensive.",
+            "databases": "Databases to draw from, weighted by their size (or equally with -e). Combined with Sources; if both lists and Sources are empty, all standard databases are used.",
+            "offensive_databases": "Offensive databases (from off/) to draw from, combined with the databases above. They are used whatever Lists says.",
             "sources": "Optional, for percentages: files, directories or 'all', each optionally preceded by a percentage, e.g. '90% startrek'. Databases selected above share the remaining percentage.",
             "lists": "Standard draws only inoffensive fortunes; All lists (-a) includes the offensive ones; Offensive only (-o) draws from off/ alone.",
             "equal": "Consider all fortune files to be of equal size instead of weighting them by their number of fortunes.",

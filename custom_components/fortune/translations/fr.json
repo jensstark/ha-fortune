@@ -44,6 +44,7 @@
           "data": {
             "name": "Nom",
             "databases": "Bases de données",
+            "offensive_databases": "Bases de données choquantes",
             "sources": "Sources",
             "lists": "Listes (-a / -o)",
             "equal": "Fichiers de taille égale (-e)",
@@ -57,7 +58,8 @@
           },
           "data_description": {
             "name": "Nom du profil et de son appareil.",
-            "databases": "Bases de données à utiliser, pondérées par leur taille (ou à parts égales avec -e). Combinées avec Sources ; si les deux sont vides, toutes les bases standard sont utilisées. Les bases dans off/ sont choquantes.",
+            "databases": "Bases de données à utiliser, pondérées par leur taille (ou à parts égales avec -e). Combinées avec Sources ; si les deux listes et Sources sont vides, toutes les bases standard sont utilisées.",
+            "offensive_databases": "Bases choquantes (de off/) à utiliser, combinées avec les bases ci-dessus. Elles sont utilisées quel que soit le réglage Listes.",
             "sources": "Facultatif, pour des pourcentages : fichiers, dossiers ou « all », chacun éventuellement précédé d'un pourcentage, p. ex. « 90% startrek ». Les bases sélectionnées ci-dessus se partagent le reste.",
             "lists": "Standard ne tire que des citations inoffensives ; Toutes les listes (-a) inclut les choquantes ; Choquantes uniquement (-o) tire seulement de off/.",
             "equal": "Considérer tous les fichiers comme de taille égale au lieu de les pondérer par leur nombre de citations.",
@@ -76,6 +78,7 @@
           "data": {
             "name": "Nom",
             "databases": "Bases de données",
+            "offensive_databases": "Bases de données choquantes",
             "sources": "Sources",
             "lists": "Listes (-a / -o)",
             "equal": "Fichiers de taille égale (-e)",
@@ -89,7 +92,8 @@
           },
           "data_description": {
             "name": "Nom du profil et de son appareil.",
-            "databases": "Bases de données à utiliser, pondérées par leur taille (ou à parts égales avec -e). Combinées avec Sources ; si les deux sont vides, toutes les bases standard sont utilisées. Les bases dans off/ sont choquantes.",
+            "databases": "Bases de données à utiliser, pondérées par leur taille (ou à parts égales avec -e). Combinées avec Sources ; si les deux listes et Sources sont vides, toutes les bases standard sont utilisées.",
+            "offensive_databases": "Bases choquantes (de off/) à utiliser, combinées avec les bases ci-dessus. Elles sont utilisées quel que soit le réglage Listes.",
             "sources": "Facultatif, pour des pourcentages : fichiers, dossiers ou « all », chacun éventuellement précédé d'un pourcentage, p. ex. « 90% startrek ». Les bases sélectionnées ci-dessus se partagent le reste.",
             "lists": "Standard ne tire que des citations inoffensives ; Toutes les listes (-a) inclut les choquantes ; Choquantes uniquement (-o) tire seulement de off/.",
             "equal": "Considérer tous les fichiers comme de taille égale au lieu de les pondérer par leur nombre de citations.",

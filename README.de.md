@@ -79,7 +79,8 @@ wählen, danach Home Assistant neu starten. Ohne Knopf:
 | Feld | fortune | Bedeutung |
 |---|---|---|
 | Name | | Name von Profil und Gerät |
-| Datenbanken | `datei …` | Mehrfachauswahl aller vorhandenen Datenbanken mit Spruchzahl, auch `off/…` und eigene; gewichtet nach Größe (mit `-e` gleich) |
+| Datenbanken | `datei …` | Mehrfachauswahl der harmlosen Datenbanken mit Spruchzahl, auch eigene; gewichtet nach Größe (mit `-e` gleich) |
+| Anstößige Datenbanken | `off/datei …` | Mehrfachauswahl der anstößigen Datenbanken aus `off/`; zusammen mit der Liste oben und unabhängig von „Listen“ verwendet |
 | Quellen | `[n%] datei/verz/all …` | optional, für Prozentangaben wie `90% startrek`; die oben gewählten Datenbanken teilen sich den Rest. Sind beide leer, gelten alle Standard-Datenbanken. |
 | Listen | `-a` / `-o` | Auswahlliste: *Standard* (nur harmlose), *Alle Listen* (`-a`: harmlose und anstößige; ein Name wie `art` nimmt `art` und `off/art` zusammen) oder *Nur anstößige* (`-o`: nur `off/`) |
 | Gleich große Dateien | `-e` | jede Datei gleich wahrscheinlich statt nach Spruchzahl |

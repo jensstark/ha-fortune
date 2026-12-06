@@ -82,7 +82,8 @@ my.home-assistant.io; your address stays in your browser). Choose
 | Field | fortune | Meaning |
 |---|---|---|
 | Name | | name of the profile and its device |
-| Databases | `file …` | multi-select of every available database with its number of fortunes, including `off/…` and your own; weighted by size (equally with `-e`) |
+| Databases | `file …` | multi-select of the inoffensive databases with their number of fortunes, your own included; weighted by size (equally with `-e`) |
+| Offensive databases | `off/file …` | multi-select of the offensive databases in `off/`; combined with the list above and used whatever *Lists* says |
 | Sources | `[n%] file/dir/all …` | optional, for percentages such as `90% startrek`; the databases selected above share the rest. If databases and sources are both empty, all standard databases are used. |
 | Lists | `-a` / `-o` | dropdown: *Standard* (inoffensive only), *All lists* (`-a`: inoffensive and offensive; a plain name such as `art` uses `art` and `off/art` together) or *Offensive only* (`-o`: only `off/`) |
 | Equal file sizes | `-e` | every file equally likely instead of weighted by its number of fortunes |

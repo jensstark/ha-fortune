@@ -44,6 +44,7 @@
           "data": {
             "name": "Nombre",
             "databases": "Bases de datos",
+            "offensive_databases": "Bases de datos ofensivas",
             "sources": "Fuentes",
             "lists": "Listas (-a / -o)",
             "equal": "Archivos de igual tamaño (-e)",
@@ -57,7 +58,8 @@
           },
           "data_description": {
             "name": "Nombre del perfil y de su dispositivo.",
-            "databases": "Bases de datos de las que sacar, ponderadas por su tamaño (o por igual con -e). Se combinan con Fuentes; si ambas están vacías, se usan todas las bases estándar. Las bases en off/ son ofensivas.",
+            "databases": "Bases de datos de las que sacar, ponderadas por su tamaño (o por igual con -e). Se combinan con Fuentes; si ambas listas y Fuentes están vacías, se usan todas las bases estándar.",
+            "offensive_databases": "Bases ofensivas (de off/) de las que sacar, junto con las bases de arriba. Se usan sea cual sea el ajuste de Listas.",
             "sources": "Opcional, para porcentajes: archivos, carpetas o «all», cada uno precedido opcionalmente por un porcentaje, p. ej. «90% startrek». Las bases seleccionadas arriba se reparten el resto.",
             "lists": "Estándar solo saca citas inofensivas; Todas las listas (-a) incluye las ofensivas; Solo ofensivas (-o) saca únicamente de off/.",
             "equal": "Considerar todos los archivos de igual tamaño en lugar de ponderarlos por su número de citas.",
@@ -76,6 +78,7 @@
           "data": {
             "name": "Nombre",
             "databases": "Bases de datos",
+            "offensive_databases": "Bases de datos ofensivas",
             "sources": "Fuentes",
             "lists": "Listas (-a / -o)",
             "equal": "Archivos de igual tamaño (-e)",
@@ -89,7 +92,8 @@
           },
           "data_description": {
             "name": "Nombre del perfil y de su dispositivo.",
-            "databases": "Bases de datos de las que sacar, ponderadas por su tamaño (o por igual con -e). Se combinan con Fuentes; si ambas están vacías, se usan todas las bases estándar. Las bases en off/ son ofensivas.",
+            "databases": "Bases de datos de las que sacar, ponderadas por su tamaño (o por igual con -e). Se combinan con Fuentes; si ambas listas y Fuentes están vacías, se usan todas las bases estándar.",
+            "offensive_databases": "Bases ofensivas (de off/) de las que sacar, junto con las bases de arriba. Se usan sea cual sea el ajuste de Listas.",
             "sources": "Opcional, para porcentajes: archivos, carpetas o «all», cada uno precedido opcionalmente por un porcentaje, p. ej. «90% startrek». Las bases seleccionadas arriba se reparten el resto.",
             "lists": "Estándar solo saca citas inofensivas; Todas las listas (-a) incluye las ofensivas; Solo ofensivas (-o) saca únicamente de off/.",
             "equal": "Considerar todos los archivos de igual tamaño en lugar de ponderarlos por su número de citas.",
