@@ -109,6 +109,27 @@ dividono il resto in base alla dimensione (in parti uguali con `-e`). Un totale
 oltre il 100 %, un totale sotto il 100 % senza fonte per il resto, oppure
 100 % più fonti senza percentuale vengono rifiutati.
 
+### Scheda del profilo
+
+Più comoda della finestra di dialogo: aggiungi la scheda **Fortune profile** a
+una dashboard (modifica dashboard → aggiungi scheda → *Fortune profile*, oppure
+in YAML):
+
+```yaml
+type: custom:fortune-profile-card
+profile: Star Trek   # facoltativo: nome o id; senza, il primo profilo
+```
+
+Mostra ogni database come casella di spunta, in due gruppi (innocui e offensivi)
+con i pulsanti *Tutti* e *Nessuno* e il numero di citazioni, e accanto a ciascuno
+un campo percentuale. Sotto: liste, lunghezza, niente ripetizioni, intervallo,
+orario giornaliero, fonti libere e le opzioni. Ogni modifica viene verificata
+con un'estrazione di prova e salvata subito (*Salvato* in alto a destra);
+un'impostazione non valida appare in rosso e non viene salvata. La scheda fa
+parte dell'integrazione e si carica da sola; dopo un aggiornamento ricarica una
+volta il browser. Solo gli amministratori possono usarla. La finestra delle
+impostazioni continua a funzionare; entrambe modificano lo stesso profilo.
+
 ## Azioni
 
 Tutte le azioni restituiscono il risultato come risposta

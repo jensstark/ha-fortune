@@ -109,6 +109,26 @@ reparten el resto según su tamaño (por igual con `-e`). Se rechaza un total
 superior al 100 %, un total inferior al 100 % sin fuente para el resto, o el
 100 % junto con fuentes sin porcentaje.
 
+### Tarjeta de perfil
+
+Más cómoda que el diálogo: añade la tarjeta **Fortune profile** a un panel
+(editar panel → añadir tarjeta → *Fortune profile*, o en YAML):
+
+```yaml
+type: custom:fortune-profile-card
+profile: Star Trek   # opcional: nombre o id; sin él, el primer perfil
+```
+
+Muestra cada base de datos como casilla, en dos grupos (inofensivas y ofensivas)
+con los botones *Todas* y *Ninguna* y su número de citas, y junto a cada una un
+campo de porcentaje. Debajo: listas, longitud, sin repeticiones, intervalo, hora
+diaria, fuentes libres y las opciones. Cada cambio se comprueba con una tirada
+de prueba y se guarda al momento (*Guardado* arriba a la derecha); un ajuste no
+válido aparece en rojo y no se guarda. La tarjeta viene con la integración y se
+carga sola; tras una actualización, recarga el navegador una vez. Solo los
+administradores pueden usarla. El diálogo de ajustes sigue funcionando; ambos
+cambian el mismo perfil.
+
 ## Acciones
 
 Todas las acciones devuelven su resultado como respuesta

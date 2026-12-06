@@ -110,6 +110,28 @@ partagent le reste selon leur taille (à parts égales avec `-e`). Un total
 supérieur à 100 %, un total inférieur à 100 % sans source pour le reste, ou
 100 % avec des sources sans pourcentage sont refusés.
 
+### Carte de profil
+
+Plus simple que la boîte de dialogue : ajoutez la carte **Fortune profile** à un
+tableau de bord (modifier le tableau de bord → ajouter une carte → *Fortune
+profile*, ou en YAML) :
+
+```yaml
+type: custom:fortune-profile-card
+profile: Star Trek   # facultatif : nom ou id ; sinon le premier profil
+```
+
+Elle affiche chaque base de données sous forme de case à cocher, en deux groupes
+(inoffensives et offensantes) avec les boutons *Toutes* et *Aucune* et le nombre
+de citations, et un champ de pourcentage à côté de chacune. En dessous : listes,
+longueur, pas de répétition, intervalle, heure quotidienne, sources libres et les
+options. Chaque modification est vérifiée par un tirage d'essai et enregistrée
+aussitôt (*Enregistré* en haut à droite) ; un réglage invalide s'affiche en rouge
+et n'est pas enregistré. La carte est fournie avec l'intégration et se charge
+toute seule ; après une mise à jour, rechargez une fois le navigateur. Seuls les
+administrateurs peuvent l'utiliser. La boîte de dialogue reste disponible ; les
+deux modifient le même profil.
+
 ## Actions
 
 Toutes les actions renvoient leur résultat comme réponse

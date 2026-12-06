@@ -102,6 +102,26 @@ Die Prozentregeln entsprechen der Manpage: Angaben ohne Prozent teilen sich den
 Rest nach Größe (mit `-e` gleichmäßig). Eine Summe über 100 %, unter 100 % ohne
 Quelle für den Rest oder 100 % mit weiteren Quellen ohne Prozent wird abgelehnt.
 
+### Profil-Karte
+
+Bequemer als der Dialog: die Karte **Fortune profile** auf ein Dashboard legen
+(Dashboard bearbeiten → Karte hinzufügen → *Fortune profile*, oder in YAML):
+
+```yaml
+type: custom:fortune-profile-card
+profile: Star Trek   # optional: Name oder ID; ohne das erste Profil
+```
+
+Sie zeigt jede Datenbank als Häkchen, in zwei Gruppen (harmlos und anstößig)
+mit den Knöpfen *Alle* und *Keine* und der Zahl ihrer Sprüche, daneben jeweils
+ein Prozentfeld. Darunter Listen, Länge, keine Wiederholungen, Intervall,
+tägliche Zeit, freie Quellen und die Schalter. Jede Änderung wird mit einem
+Probezug geprüft und sofort gespeichert (*Gespeichert* oben rechts); eine
+ungültige Einstellung erscheint rot und wird nicht gespeichert. Die Karte
+gehört zur Integration und lädt sich selbst; nach einem Update den Browser
+einmal neu laden. Nur Administratoren können sie benutzen. Der Einstellungsdialog
+funktioniert weiterhin; beide ändern dasselbe Profil.
+
 ## Aktionen
 
 Alle Aktionen liefern ihr Ergebnis als Antwort (`response_variable`).

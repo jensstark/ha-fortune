@@ -106,6 +106,25 @@ remainder by size (equally with `-e`). A total above 100 %, a total below 100 %
 with no source to take the rest, or 100 % plus sources without a percentage is
 rejected.
 
+### Profile card
+
+Easier than the dialog: put the **Fortune profile** card on a dashboard (edit
+dashboard → add card → *Fortune profile*, or in YAML):
+
+```yaml
+type: custom:fortune-profile-card
+profile: Star Trek   # optional: name or id; without it the first profile
+```
+
+It lists every database as a tick box, in two groups (inoffensive and
+offensive) with *All* and *None* buttons and its number of fortunes, and a
+percentage field next to each. Below are lists, length, no repeats, interval,
+daily draw time, free sources and the switches. Every change is checked by
+drawing once and saved at once (*Saved* in the corner); an invalid setting is
+shown in red and not saved. The card ships with the integration and loads by
+itself; after an update reload the browser once. Only administrators can use
+it. The settings dialog still works too; both change the same profile.
+
 ## Actions
 
 All actions return their result as a response (`response_variable`).
