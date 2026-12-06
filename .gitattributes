@@ -1,0 +1,6 @@
+# Keep LF everywhere: the .dat index files store byte offsets into the
+# database text files, so a CRLF conversion (git on Windows) breaks them.
+* text=auto eol=lf
+custom_components/fortune/databases/** -text linguist-vendored
+*.dat binary
+*.png binary

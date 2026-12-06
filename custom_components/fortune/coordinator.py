@@ -1,0 +1,154 @@
+"""Data model and coordinator for the Fortune integration."""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from datetime import timedelta
+import logging
+import os
+from typing import Any
+
+from homeassistant.config_entries import ConfigEntry, ConfigSubentry
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers import issue_registry as ir
+from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+
+from .const import (
+    BUNDLED_DIR,
+    CONF_ALL,
+    CONF_DATABASES,
+    CONF_EQUAL,
+    CONF_INTERVAL,
+    CONF_LENGTH,
+    CONF_LENGTH_FILTER,
+    CONF_OFFENSIVE,
+    CONF_SOURCES,
+    CONF_USER_DIR,
+    DEFAULT_LENGTH,
+    DEFAULT_USER_DIR,
+    DOMAIN,
+    LENGTH_LONG,
+    LENGTH_SHORT,
+)
+from .engine import OFFENSIVE_DIR, Fortune, FortuneError, FortuneLibrary, Options
+
+_LOGGER = logging.getLogger(__name__)
+
+# Problems the user has to fix in the profile; anything else is an I/O hiccup.
+CONFIG_ERRORS = frozenset(
+    {
+        "unknown_source",
+        "bad_percent",
+        "percent_over",
+        "percent_under",
+        "percent_no_room",
+        "no_matching_fortunes",
+        "short_and_long",
+        "bad_length",
+    }
+)
+
+
+@dataclass
+class FortuneData:
+    """Runtime data of the config entry."""
+
+    library: FortuneLibrary
+    user_dir: str
+    coordinators: dict[str, FortuneCoordinator] = field(default_factory=dict)
+
+
+type FortuneConfigEntry = ConfigEntry[FortuneData]
+
+
+def options_from(data: Mapping[str, Any]) -> Options:
+    """Translate profile or action data into fortune options."""
+    length_filter = data.get(CONF_LENGTH_FILTER)
+    return Options(
+        all_forts=bool(data.get(CONF_ALL, False)),
+        offensive=bool(data.get(CONF_OFFENSIVE, False)),
+        equal=bool(data.get(CONF_EQUAL, False)),
+        short_only=length_filter == LENGTH_SHORT,
+        long_only=length_filter == LENGTH_LONG,
+        length=int(data.get(CONF_LENGTH, DEFAULT_LENGTH)),
+        sources=[
+            *str(data.get(CONF_SOURCES) or "").split(),
+            *(str(name) for name in data.get(CONF_DATABASES) or []),
+        ],
+    )
+
+
+def user_dir_path(hass: HomeAssistant, value: str | None) -> str:
+    """Absolute path of the folder for the user's own databases."""
+    return hass.config.path(value or DEFAULT_USER_DIR)
+
+
+def create_library(user_dir: str) -> FortuneLibrary:
+    """Create the user folder and load the library (runs in the executor)."""
+    os.makedirs(os.path.join(user_dir, OFFENSIVE_DIR), exist_ok=True)
+    bundled = os.path.join(os.path.dirname(__file__), BUNDLED_DIR)
+    library = FortuneLibrary([user_dir, bundled])
+    library.build(Options(all_forts=True))  # raises FortuneError if nothing is usable
+    return library
+
+
+def library_from_entry(hass: HomeAssistant, entry: ConfigEntry) -> FortuneLibrary:
+    """Executor helper used during setup."""
+    return create_library(user_dir_path(hass, entry.data.get(CONF_USER_DIR)))
+
+
+class FortuneCoordinator(DataUpdateCoordinator[Fortune]):
+    """Draws a new fortune for one profile, on a timer or on demand."""
+
+    config_entry: FortuneConfigEntry
+
+    def __init__(
+        self,
+        hass: HomeAssistant,
+        entry: FortuneConfigEntry,
+        subentry: ConfigSubentry,
+        library: FortuneLibrary,
+    ) -> None:
+        """Initialize the coordinator."""
+        minutes = int(subentry.data.get(CONF_INTERVAL, 0))
+        super().__init__(
+            hass,
+            _LOGGER,
+            config_entry=entry,
+            name=f"{DOMAIN} {subentry.title}",
+            update_interval=timedelta(minutes=minutes) if minutes else None,
+        )
+        self.subentry = subentry
+        self.library = library
+        self.issue_id = f"profile_invalid_{subentry.subentry_id}"
+
+    async def _async_update_data(self) -> Fortune:
+        """Draw a fortune."""
+        options = options_from(self.subentry.data)
+        try:
+            fortune = await self.hass.async_add_executor_job(self.library.get, options)
+        except FortuneError as err:
+            if err.key in CONFIG_ERRORS:
+                ir.async_create_issue(
+                    self.hass,
+                    DOMAIN,
+                    self.issue_id,
+                    is_fixable=False,
+                    severity=ir.IssueSeverity.ERROR,
+                    translation_key="profile_invalid",
+                    translation_placeholders={"profile": self.subentry.title},
+                )
+            raise UpdateFailed(
+                translation_domain=DOMAIN,
+                translation_key=err.key,
+                translation_placeholders=err.placeholders,
+            ) from err
+        except OSError as err:
+            raise UpdateFailed(
+                translation_domain=DOMAIN,
+                translation_key="read_error",
+                translation_placeholders={"error": str(err)},
+            ) from err
+        ir.async_delete_issue(self.hass, DOMAIN, self.issue_id)
+        return fortune

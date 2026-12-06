@@ -1,0 +1,96 @@
+rules:
+  # Bronze
+  action-setup: done
+  appropriate-polling:
+    status: done
+    comment: No polling; a new fortune is drawn on the interval chosen per profile (0 = only on demand).
+  brands:
+    status: done
+    comment: Local brand images in brand/ (Home Assistant 2026.3+).
+  common-modules: done
+  config-flow-test-coverage: done
+  config-flow: done
+  dependency-transparency:
+    status: done
+    comment: No external requirements; databases from fortune-mod are bundled with their license.
+  docs-actions: done
+  docs-triggers:
+    status: exempt
+    comment: The integration provides no triggers.
+  docs-conditions:
+    status: exempt
+    comment: The integration provides no conditions.
+  docs-high-level-description: done
+  docs-installation-instructions: done
+  docs-removal-instructions: done
+  entity-event-setup:
+    status: done
+    comment: CoordinatorEntity subscribes in async_added_to_hass.
+  entity-unique-id: done
+  has-entity-name: done
+  runtime-data: done
+  test-before-configure: done
+  test-before-setup: done
+  unique-config-entry: done
+
+  # Silver
+  action-exceptions: done
+  config-entry-unloading: done
+  docs-configuration-parameters: done
+  docs-installation-parameters: done
+  entity-unavailable: done
+  integration-owner:
+    status: done
+    comment: codeowners is set by tools/set_owner.py before publishing.
+  log-when-unavailable:
+    status: done
+    comment: Handled by DataUpdateCoordinator.
+  parallel-updates: done
+  reauthentication-flow:
+    status: exempt
+    comment: No authentication.
+  test-coverage:
+    status: done
+    comment: 100 % of the integration modules.
+
+  # Gold
+  devices: done
+  diagnostics: done
+  discovery-update-info:
+    status: exempt
+    comment: Nothing on the network to discover.
+  discovery:
+    status: exempt
+    comment: Nothing on the network to discover.
+  docs-data-update: done
+  docs-examples: done
+  docs-known-limitations: done
+  docs-supported-devices:
+    status: exempt
+    comment: A service integration without hardware.
+  docs-supported-functions: done
+  docs-troubleshooting: done
+  docs-use-cases: done
+  dynamic-devices:
+    status: done
+    comment: Every profile (config subentry) is a device; profiles can be added at any time.
+  entity-category: done
+  entity-device-class:
+    status: exempt
+    comment: Text and count sensors have no matching device class.
+  entity-disabled-by-default: done
+  entity-translations: done
+  exception-translations: done
+  icon-translations: done
+  reconfiguration-flow: done
+  repair-issues: done
+  stale-devices: done
+
+  # Platinum
+  async-dependency:
+    status: exempt
+    comment: No external dependency; blocking file access runs in the executor.
+  inject-websession:
+    status: exempt
+    comment: No HTTP.
+  strict-typing: done

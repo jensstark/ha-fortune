@@ -1,0 +1,279 @@
+"""Config flow for the Fortune integration."""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any
+
+from homeassistant.config_entries import (
+    ConfigEntry,
+    ConfigEntryState,
+    ConfigFlow,
+    ConfigFlowResult,
+    ConfigSubentryFlow,
+    SubentryFlowResult,
+)
+from homeassistant.const import CONF_NAME
+from homeassistant.core import callback
+from homeassistant.helpers.selector import (
+    BooleanSelector,
+    NumberSelector,
+    NumberSelectorConfig,
+    NumberSelectorMode,
+    SelectOptionDict,
+    SelectSelector,
+    SelectSelectorConfig,
+    SelectSelectorMode,
+    TextSelector,
+)
+import voluptuous as vol
+
+from .const import (
+    CONF_ALL,
+    CONF_DATABASES,
+    CONF_EQUAL,
+    CONF_INTERVAL,
+    CONF_LENGTH,
+    CONF_LENGTH_FILTER,
+    CONF_OFFENSIVE,
+    CONF_SHOW_FILE,
+    CONF_SOURCES,
+    CONF_USER_DIR,
+    DEFAULT_INTERVAL,
+    DEFAULT_LENGTH,
+    DEFAULT_USER_DIR,
+    DOMAIN,
+    LENGTH_ANY,
+    LENGTH_FILTERS,
+    SUBENTRY_PROFILE,
+)
+from .coordinator import create_library, options_from, user_dir_path
+from .engine import FortuneError, FortuneLibrary
+
+LENGTH_ERRORS = {"no_matching_fortunes", "short_and_long", "bad_length"}
+
+
+def _user_dir_schema(default: str) -> vol.Schema:
+    return vol.Schema({vol.Required(CONF_USER_DIR, default=default): TextSelector()})
+
+
+def _profile_schema(
+    defaults: Mapping[str, Any], catalog: list[tuple[str, int, bool]]
+) -> vol.Schema:
+    known = {name for name, _, _ in catalog}
+    selected = [d for d in defaults.get(CONF_DATABASES) or [] if d in known]
+    return vol.Schema(
+        {
+            vol.Required(CONF_NAME, default=defaults.get(CONF_NAME, "Fortune")): TextSelector(),
+            vol.Optional(CONF_DATABASES, default=selected): SelectSelector(
+                SelectSelectorConfig(
+                    options=[
+                        SelectOptionDict(value=name, label=f"{name} ({count})")
+                        for name, count, _ in catalog
+                    ],
+                    multiple=True,
+                    mode=SelectSelectorMode.DROPDOWN,
+                )
+            ),
+            vol.Optional(CONF_SOURCES, default=defaults.get(CONF_SOURCES, "")): TextSelector(),
+            vol.Required(CONF_ALL, default=defaults.get(CONF_ALL, False)): BooleanSelector(),
+            vol.Required(
+                CONF_OFFENSIVE, default=defaults.get(CONF_OFFENSIVE, False)
+            ): BooleanSelector(),
+            vol.Required(CONF_EQUAL, default=defaults.get(CONF_EQUAL, False)): BooleanSelector(),
+            vol.Required(
+                CONF_LENGTH_FILTER, default=defaults.get(CONF_LENGTH_FILTER, LENGTH_ANY)
+            ): SelectSelector(
+                SelectSelectorConfig(
+                    options=LENGTH_FILTERS,
+                    translation_key=CONF_LENGTH_FILTER,
+                    mode=SelectSelectorMode.LIST,
+                )
+            ),
+            vol.Required(
+                CONF_LENGTH, default=defaults.get(CONF_LENGTH, DEFAULT_LENGTH)
+            ): NumberSelector(
+                NumberSelectorConfig(min=1, max=100000, step=1, mode=NumberSelectorMode.BOX)
+            ),
+            vol.Required(
+                CONF_SHOW_FILE, default=defaults.get(CONF_SHOW_FILE, False)
+            ): BooleanSelector(),
+            vol.Required(
+                CONF_INTERVAL, default=defaults.get(CONF_INTERVAL, DEFAULT_INTERVAL)
+            ): NumberSelector(
+                NumberSelectorConfig(
+                    min=0,
+                    max=10080,
+                    step=1,
+                    unit_of_measurement="min",
+                    mode=NumberSelectorMode.BOX,
+                )
+            ),
+        }
+    )
+
+
+def _clean_profile(user_input: dict[str, Any]) -> dict[str, Any]:
+    data = dict(user_input)
+    data[CONF_SOURCES] = " ".join(str(data.get(CONF_SOURCES) or "").split())
+    data[CONF_DATABASES] = [str(d) for d in data.get(CONF_DATABASES) or []]
+    data[CONF_LENGTH] = int(data[CONF_LENGTH])
+    data[CONF_INTERVAL] = int(data[CONF_INTERVAL])
+    return data
+
+
+class FortuneConfigFlow(ConfigFlow, domain=DOMAIN):
+    """Set up the fortune database library."""
+
+    VERSION = 1
+
+    @classmethod
+    @callback
+    def async_get_supported_subentry_types(
+        cls, config_entry: ConfigEntry
+    ) -> dict[str, type[ConfigSubentryFlow]]:
+        """Profiles are subentries."""
+        return {SUBENTRY_PROFILE: ProfileSubentryFlow}
+
+    async def _validate_user_dir(self, value: str) -> dict[str, str]:
+        try:
+            await self.hass.async_add_executor_job(create_library, user_dir_path(self.hass, value))
+        except (FortuneError, OSError):
+            return {CONF_USER_DIR: "cannot_load"}
+        return {}
+
+    async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Ask for the folder for own databases and test it."""
+        await self.async_set_unique_id(DOMAIN)
+        self._abort_if_unique_id_configured()
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            value = user_input[CONF_USER_DIR].strip()
+            errors = await self._validate_user_dir(value)
+            if not errors:
+                return self.async_create_entry(
+                    title="Fortune",
+                    data={CONF_USER_DIR: value},
+                    subentries=[
+                        {
+                            "subentry_type": SUBENTRY_PROFILE,
+                            "title": "Fortune",
+                            "data": _clean_profile(
+                                {
+                                    CONF_NAME: "Fortune",
+                                    CONF_SOURCES: "",
+                                    CONF_DATABASES: [],
+                                    CONF_ALL: False,
+                                    CONF_OFFENSIVE: False,
+                                    CONF_EQUAL: False,
+                                    CONF_LENGTH_FILTER: LENGTH_ANY,
+                                    CONF_LENGTH: DEFAULT_LENGTH,
+                                    CONF_SHOW_FILE: False,
+                                    CONF_INTERVAL: DEFAULT_INTERVAL,
+                                }
+                            ),
+                            "unique_id": None,
+                        }
+                    ],
+                )
+        return self.async_show_form(
+            step_id="user",
+            data_schema=_user_dir_schema(
+                user_input[CONF_USER_DIR] if user_input else DEFAULT_USER_DIR
+            ),
+            errors=errors,
+        )
+
+    async def async_step_reconfigure(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Change the folder for own databases."""
+        entry = self._get_reconfigure_entry()
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            value = user_input[CONF_USER_DIR].strip()
+            errors = await self._validate_user_dir(value)
+            if not errors:
+                return self.async_update_reload_and_abort(
+                    entry, data_updates={CONF_USER_DIR: value}
+                )
+        return self.async_show_form(
+            step_id="reconfigure",
+            data_schema=_user_dir_schema(
+                user_input[CONF_USER_DIR] if user_input else entry.data[CONF_USER_DIR]
+            ),
+            errors=errors,
+        )
+
+
+class ProfileSubentryFlow(ConfigSubentryFlow):
+    """Add or change a fortune profile (one device with sensor and button)."""
+
+    async def _library(self) -> FortuneLibrary:
+        entry = self._get_entry()
+        if entry.state is ConfigEntryState.LOADED:
+            library: FortuneLibrary = entry.runtime_data.library
+            return library
+        return await self.hass.async_add_executor_job(
+            create_library, user_dir_path(self.hass, entry.data.get(CONF_USER_DIR))
+        )
+
+    async def _catalog(self) -> list[tuple[str, int, bool]]:
+        try:
+            library = await self._library()
+            return await self.hass.async_add_executor_job(library.catalog)
+        except (FortuneError, OSError):
+            return []
+
+    async def _validate(self, data: dict[str, Any]) -> tuple[dict[str, str], dict[str, str]]:
+        """Draw one fortune with the profile, like test-before-configure."""
+        try:
+            library = await self._library()
+            await self.hass.async_add_executor_job(library.get, options_from(data))
+        except FortuneError as err:
+            field = CONF_LENGTH if err.key in LENGTH_ERRORS else CONF_SOURCES
+            if err.key in ("no_databases", "bad_dat_file"):
+                field = "base"
+            return {field: err.key}, {"detail": next(iter(err.placeholders.values()), "")}
+        except OSError as err:
+            return {"base": "read_error"}, {"detail": str(err)}
+        return {}, {}
+
+    async def async_step_user(self, user_input: dict[str, Any] | None = None) -> SubentryFlowResult:
+        """Add a profile."""
+        errors: dict[str, str] = {}
+        placeholders: dict[str, str] = {"detail": ""}
+        if user_input is not None:
+            data = _clean_profile(user_input)
+            errors, found = await self._validate(data)
+            placeholders.update(found)
+            if not errors:
+                return self.async_create_entry(title=data[CONF_NAME], data=data)
+        return self.async_show_form(
+            step_id="user",
+            data_schema=_profile_schema(user_input or {}, await self._catalog()),
+            errors=errors,
+            description_placeholders=placeholders,
+        )
+
+    async def async_step_reconfigure(
+        self, user_input: dict[str, Any] | None = None
+    ) -> SubentryFlowResult:
+        """Change a profile."""
+        subentry = self._get_reconfigure_subentry()
+        errors: dict[str, str] = {}
+        placeholders: dict[str, str] = {"detail": ""}
+        if user_input is not None:
+            data = _clean_profile(user_input)
+            errors, found = await self._validate(data)
+            placeholders.update(found)
+            if not errors:
+                return self.async_update_and_abort(
+                    self._get_entry(), subentry, title=data[CONF_NAME], data=data
+                )
+        return self.async_show_form(
+            step_id="reconfigure",
+            data_schema=_profile_schema(user_input or subentry.data, await self._catalog()),
+            errors=errors,
+            description_placeholders=placeholders,
+        )

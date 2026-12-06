@@ -1,0 +1,231 @@
+# Fortune for Home Assistant
+
+[![Validate](https://github.com/jensstark/ha-fortune/actions/workflows/validate.yml/badge.svg)](https://github.com/jensstark/ha-fortune/actions/workflows/validate.yml)
+[![Tests](https://github.com/jensstark/ha-fortune/actions/workflows/tests.yml/badge.svg)](https://github.com/jensstark/ha-fortune/actions/workflows/tests.yml)
+
+*Deutsche Fassung: [README.de.md](README.de.md)*
+
+The classic Unix program **fortune(6)** as a Home Assistant integration, bundled
+with the complete English databases of
+[fortune-mod](https://github.com/shlomif/fortune-mod).
+
+- 45 databases with 16,299 fortunes (art, computers, startrek, pratchett,
+  rules-of-acquisition, zippy …)
+- 26 offensive databases with 6,392 fortunes in `off/`, stored ROT13-encoded as
+  in the original and only used with `-a` or `-o`
+- every option of the man page: `-a -c -e -f -i -l -m -n -s -w` and
+  `[n%] file/dir/all`, plus `-o` from fortune-mod
+- your own databases in the classic strfile format
+- user interface in English and German
+
+## What the integration creates
+
+| Device | Entity | Content |
+|---|---|---|
+| each **profile** | `sensor.<profile>_fortune` | the current fortune (state: first 255 characters) |
+| | attributes | `text` (complete), `file`, `length`, `offensive`, `wait_seconds`, `formatted` (with the file name when `-c` is on) |
+| | `button.<profile>_draw_new_fortune` | draws a new fortune now |
+| | `switch.<profile>_offensive_only_o` | toggles `-o` for the profile (configuration) |
+| | `switch.<profile>_all_lists_a` | toggles `-a` for the profile (configuration) |
+| | `sensor.<profile>_cookie_file` | file of the current fortune (disabled by default) |
+| **Fortune databases** | `sensor.fortune_databases_databases` | number of databases (diagnostic) |
+| | `sensor.fortune_databases_fortunes` | number of fortunes (diagnostic) |
+| | `sensor.fortune_databases_offensive_fortunes` | number of offensive fortunes (diagnostic, disabled by default) |
+
+Entity IDs follow the language of your Home Assistant; in German the fortune
+sensor is `sensor.<profile>_spruch`, for example.
+
+A **profile** is a saved fortune command line such as "Star Trek, short
+fortunes only, every hour". Add as many as you like; each becomes a device.
+
+## Installation
+
+Requires Home Assistant 2026.3 or newer.
+
+### Marketplace (recommended)
+
+1. **Settings → Marketplace → ⋮ → Add from link**, enter
+   `https://github.com/jensstark/ha-fortune`, type *Integration*.
+   (Once the repository is in the default catalog, just search for *Fortune*.)
+2. Install *Fortune* and restart Home Assistant.
+
+### Manual
+
+1. Copy `custom_components/fortune` to `/config/custom_components/fortune`
+   (File editor, Samba, SSH …).
+2. Restart Home Assistant.
+
+### Set up
+
+1. **Settings → Devices & services → Add integration → Fortune**.
+2. Confirm the folder for your own databases. Fortune creates a first profile,
+   "Fortune", that draws from all inoffensive databases every hour.
+
+| Parameter | Meaning |
+|---|---|
+| Folder for your own databases | relative to `/config` or absolute, default `fortune`. Created if missing, together with `off/` inside it. Can be changed later with **Reconfigure**. |
+
+## Profiles
+
+**Fortune → Add fortune profile**; change one with the cog wheel next to it.
+
+| Field | fortune | Meaning |
+|---|---|---|
+| Name | | name of the profile and its device |
+| Databases | `file …` | multi-select of every available database with its number of fortunes, including `off/…` and your own; weighted by size (equally with `-e`) |
+| Sources | `[n%] file/dir/all …` | optional, for percentages such as `90% startrek`; the databases selected above share the rest. If databases and sources are both empty, all standard databases are used. |
+| All lists | `-a` | inoffensive and offensive databases; a plain name such as `art` uses `art` and `off/art` together |
+| Offensive only | `-o` | only `off/` |
+| Equal file sizes | `-e` | every file equally likely instead of weighted by its number of fortunes |
+| Length | `-s` / `-l` | short only, long only or any |
+| Short/long limit | `-n` | default 160 characters |
+| Show cookie file | `-c` | `formatted` starts with `(file)` and `%` |
+| Draw interval | | minutes; 0 = only via the button, `homeassistant.update_entity` or an action |
+
+*All lists* and *Offensive only* are also switches on the profile device.
+Toggling one saves the profile and draws a new fortune right away.
+
+Percentages follow the man page: sources without a percentage share the
+remainder by size (equally with `-e`). A total above 100 %, a total below 100 %
+with no source to take the rest, or 100 % plus sources without a percentage is
+rejected.
+
+## Actions
+
+All actions return their result as a response (`response_variable`).
+`config_entry_id` may be omitted; there is only one Fortune configuration.
+
+| Action | equivalent | Response |
+|---|---|---|
+| `fortune.get` | `fortune [-a] [-o] [-c] [-e] [-s\|-l] [-n] [-w] [sources]` | `text`, `file`, `length`, `offensive`, `wait_seconds`, `formatted`. With `wait: true` the action waits `wait_seconds` (length/20, at least 6 s) before it returns. |
+| `fortune.search` | `fortune -m pattern [-i]` | `total`, `returned`, `truncated`, `matches` (file and text), `database` (a valid fortune file; with `show_file` each match is preceded by its file name in parentheses, as when standard error is redirected) |
+| `fortune.list_files` | `fortune -f` | `files` (name, percent, fortunes, depth, type) and `text` |
+| `fortune.strfile` | `strfile [-x] file` | creates the `.dat` index of one of your own databases |
+
+`fortune.search` takes basic regular expressions as in `grep`: `\(…\)`,
+`\{n,m\}`, `\|`, `\<word\>`, `[[:digit:]]`. It searches the fortunes the other
+options select, so `-s`, `-l`, `-a` and `-o` apply.
+
+## Your own databases
+
+1. Put a text file into the folder for your own databases (default
+   `/config/fortune/`), fortunes separated by lines containing only `%`:
+   ```
+   The best way to predict the future is to invent it.
+   -- Alan Kay
+   %
+   Hello!
+   ```
+2. Call `fortune.strfile` with `file: my-quotes` (in `off/` with
+   `rotated: true` for ROT13-encoded files).
+3. The file is available at once as source `my-quotes`, appears in the
+   database list of the profiles and is part of "all databases". Your own files
+   take precedence over bundled ones of the same name.
+
+As the man page says: **delete the `.dat` file and the database is ignored**,
+while the text stays. Call `fortune.strfile` again after editing a text file.
+
+## Examples
+
+Fortune of the day as a notification:
+
+```yaml
+automation:
+  - alias: Fortune of the day
+    triggers:
+      - trigger: time
+        at: "07:30:00"
+    actions:
+      - action: fortune.get
+        data:
+          sources: "70% pratchett 30% startrek"
+          length_filter: short
+        response_variable: cookie
+      - action: notify.mobile_app_phone
+        data:
+          title: Fortune cookie
+          message: "{{ cookie.text }}"
+```
+
+The full text of a profile on a Markdown card:
+
+```yaml
+type: markdown
+content: >
+  {{ state_attr('sensor.fortune_fortune', 'text') }}
+```
+
+Every Ferengi rule about profit:
+
+```yaml
+action: fortune.search
+data:
+  sources: rules-of-acquisition
+  pattern: profit
+  ignore_case: true
+  max_results: 100
+response_variable: hits
+```
+
+## Use cases
+
+- a fortune of the day as a push message, on an e-paper display or a dashboard
+- a greeting on arrival or a good-night fortune via text-to-speech
+  (`length_filter: short`)
+- `wait: true` in a script that switches screens afterwards, like the classic
+  logout fortune
+- quote search (`fortune.search`) for Assist or scripts
+
+## How data is updated
+
+Fortune polls nothing. A profile draws a new fortune at startup, at its
+interval, when its button is pressed, on `homeassistant.update_entity` and
+after every change to the profile. The actions draw on every call,
+independently of the sensor. A sensor state is a stored value: reading it never
+draws a new fortune; use `fortune.get` when every call needs a fresh one.
+Databases are read when the integration loads and after `fortune.strfile`.
+
+## Known limitations
+
+- A sensor state can hold at most 255 characters. Longer fortunes are complete
+  in the `text` attribute, which is not recorded in the history.
+- Only English databases are bundled; your own can be in any language.
+- Where the real fortune loops forever on impossible length requests (man
+  page, `-n`), the integration reports an error.
+- Lengths are counted in bytes including the final newline, as fortune.c does.
+- `-w` only delays the action itself, never Home Assistant.
+
+## Troubleshooting
+
+- **Repair issue "Fortune profile … does not work"**: a source of the profile
+  no longer exists (for example its `.dat` was deleted) or the length limit
+  excludes everything. Reconfigure the profile; the issue disappears with the
+  next successful draw.
+- **Own file does not show up**: call `fortune.strfile` and check that the file
+  is in the configured folder. `fortune.list_files` shows which files would be
+  used.
+- **Integration does not start**: download the diagnostics (integration → ⋮ →
+  Download diagnostics). They contain folders, databases and profile states,
+  but no fortune texts.
+
+## Removal
+
+1. **Settings → Devices & services → Fortune → ⋮ → Delete**.
+2. Remove the integration in the Marketplace, or delete
+   `/config/custom_components/fortune` if you installed it manually, and
+   restart Home Assistant.
+3. Optionally delete the folder for your own databases (`/config/fortune`).
+
+## Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for tests and checks and
+[PUBLISHING.md](PUBLISHING.md) for releases and the Marketplace catalog.
+
+## Licenses
+
+The integration code is under the [MIT License](LICENSE). The fortune databases
+come from fortune-mod (BSD license, see
+`custom_components/fortune/databases/LICENSE-fortune-mod.txt`); the Ferengi
+rules are generated from fortune-mod's CSV by `tools/build_databases.py`. As in
+the original, the offensive databases contain racist, sexist and otherwise
+insulting jokes.

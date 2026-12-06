@@ -1,0 +1,51 @@
+{
+  "entity": {
+    "sensor": {
+      "fortune": {
+        "default": "mdi:cookie"
+      },
+      "cookie_file": {
+        "default": "mdi:file-document-outline"
+      },
+      "databases": {
+        "default": "mdi:database"
+      },
+      "fortunes": {
+        "default": "mdi:format-quote-close"
+      },
+      "offensive_fortunes": {
+        "default": "mdi:alert-octagon-outline"
+      }
+    },
+    "button": {
+      "draw": {
+        "default": "mdi:cookie-refresh"
+      }
+    },
+    "switch": {
+      "offensive": {
+        "default": "mdi:emoticon-devil-outline",
+        "state": {
+          "off": "mdi:emoticon-happy-outline"
+        }
+      },
+      "all": {
+        "default": "mdi:format-list-checks"
+      }
+    }
+  },
+  "services": {
+    "get": {
+      "service": "mdi:cookie"
+    },
+    "search": {
+      "service": "mdi:text-search"
+    },
+    "list_files": {
+      "service": "mdi:file-tree"
+    },
+    "strfile": {
+      "service": "mdi:database-plus"
+    }
+  }
+}

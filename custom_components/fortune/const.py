@@ -1,0 +1,48 @@
+"""Constants for the Fortune integration."""
+
+from __future__ import annotations
+
+from typing import Final
+
+from homeassistant.const import Platform
+
+DOMAIN: Final = "fortune"
+PLATFORMS: Final = [Platform.BUTTON, Platform.SENSOR, Platform.SWITCH]
+
+DEFAULT_USER_DIR: Final = "fortune"
+BUNDLED_DIR: Final = "databases"
+SUBENTRY_PROFILE: Final = "profile"
+
+CONF_USER_DIR: Final = "user_dir"
+CONF_SOURCES: Final = "sources"
+CONF_DATABASES: Final = "databases"
+CONF_ALL: Final = "all"
+CONF_OFFENSIVE: Final = "offensive"
+CONF_EQUAL: Final = "equal"
+CONF_LENGTH_FILTER: Final = "length_filter"
+CONF_LENGTH: Final = "length"
+CONF_SHOW_FILE: Final = "show_file"
+CONF_INTERVAL: Final = "interval"
+
+ATTR_CONFIG_ENTRY_ID: Final = "config_entry_id"
+ATTR_WAIT: Final = "wait"
+ATTR_PATTERN: Final = "pattern"
+ATTR_IGNORE_CASE: Final = "ignore_case"
+ATTR_MAX_RESULTS: Final = "max_results"
+ATTR_FILE: Final = "file"
+ATTR_ROTATED: Final = "rotated"
+
+LENGTH_ANY: Final = "any"
+LENGTH_SHORT: Final = "short"
+LENGTH_LONG: Final = "long"
+LENGTH_FILTERS: Final = [LENGTH_ANY, LENGTH_SHORT, LENGTH_LONG]
+
+DEFAULT_LENGTH: Final = 160
+DEFAULT_INTERVAL: Final = 60  # minutes, 0 = only on demand
+DEFAULT_MAX_RESULTS: Final = 50
+MAX_STATE_LENGTH: Final = 255
+
+SERVICE_GET: Final = "get"
+SERVICE_SEARCH: Final = "search"
+SERVICE_LIST_FILES: Final = "list_files"
+SERVICE_STRFILE: Final = "strfile"

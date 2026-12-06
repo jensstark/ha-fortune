@@ -1,0 +1,88 @@
+"""The Fortune integration: fortune(6) for Home Assistant."""
+
+from __future__ import annotations
+
+from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ConfigEntryError
+from homeassistant.helpers import (
+    config_validation as cv,
+    device_registry as dr,
+    issue_registry as ir,
+)
+from homeassistant.helpers.typing import ConfigType
+
+from .const import CONF_USER_DIR, DOMAIN, PLATFORMS, SUBENTRY_PROFILE
+from .coordinator import (
+    FortuneConfigEntry,
+    FortuneCoordinator,
+    FortuneData,
+    library_from_entry,
+    user_dir_path,
+)
+from .engine import FortuneError
+from .services import async_setup_services
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    """Register the actions."""
+    async_setup_services(hass)
+    return True
+
+
+async def async_setup_entry(hass: HomeAssistant, entry: FortuneConfigEntry) -> bool:
+    """Load the databases and set up one coordinator per profile."""
+    try:
+        library = await hass.async_add_executor_job(library_from_entry, hass, entry)
+    except (FortuneError, OSError) as err:
+        raise ConfigEntryError(
+            translation_domain=DOMAIN,
+            translation_key="setup_failed",
+            translation_placeholders={"error": str(err)},
+        ) from err
+
+    data = FortuneData(library=library, user_dir=user_dir_path(hass, entry.data.get(CONF_USER_DIR)))
+    for subentry in entry.subentries.values():
+        if subentry.subentry_type != SUBENTRY_PROFILE:
+            continue
+        coordinator = FortuneCoordinator(hass, entry, subentry, library)
+        # A broken profile must not block the others: it shows up unavailable
+        # with a repair issue instead of failing the whole entry.
+        await coordinator.async_refresh()
+        data.coordinators[subentry.subentry_id] = coordinator
+    entry.runtime_data = data
+
+    _remove_stale_devices(hass, entry)
+    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    entry.async_on_unload(entry.add_update_listener(_async_update_listener))
+    return True
+
+
+def _remove_stale_devices(hass: HomeAssistant, entry: FortuneConfigEntry) -> None:
+    """Remove devices of profiles that no longer exist."""
+    registry = dr.async_get(hass)
+    valid = {entry.entry_id, *entry.subentries}
+    for device in dr.async_entries_for_config_entry(registry, entry.entry_id):
+        if not any(i[0] == DOMAIN and i[1] in valid for i in device.identifiers):
+            registry.async_update_device(device.id, remove_config_entry_id=entry.entry_id)
+
+
+async def _async_update_listener(hass: HomeAssistant, entry: FortuneConfigEntry) -> None:
+    """Reload when profiles are added, changed or removed."""
+    await hass.config_entries.async_reload(entry.entry_id)
+
+
+async def async_unload_entry(hass: HomeAssistant, entry: FortuneConfigEntry) -> bool:
+    """Unload a config entry."""
+    for coordinator in entry.runtime_data.coordinators.values():
+        ir.async_delete_issue(hass, DOMAIN, coordinator.issue_id)
+    return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+
+
+async def async_remove_config_entry_device(
+    hass: HomeAssistant, entry: FortuneConfigEntry, device: dr.DeviceEntry
+) -> bool:
+    """Allow removing a profile device only once its profile is gone."""
+    valid = {entry.entry_id, *entry.subentries}
+    return not any(i[0] == DOMAIN and i[1] in valid for i in device.identifiers)

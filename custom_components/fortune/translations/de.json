@@ -1,0 +1,369 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Fortune",
+        "description": "Fortune bringt das klassische Unix-Programm fortune mit den vollständigen englischen fortune-mod-Datenbanken, einschließlich der anstößigen. Eigene Datenbanken kannst du in einen Ordner im Home-Assistant-Konfigurationsverzeichnis legen.",
+        "data": {
+          "user_dir": "Ordner für eigene Datenbanken"
+        },
+        "data_description": {
+          "user_dir": "Relativ zum Konfigurationsverzeichnis oder als absoluter Pfad. Er wird bei Bedarf angelegt; anstößige Datenbanken kommen in den Unterordner „off“."
+        }
+      },
+      "reconfigure": {
+        "title": "Fortune",
+        "description": "Fortune bringt das klassische Unix-Programm fortune mit den vollständigen englischen fortune-mod-Datenbanken, einschließlich der anstößigen. Eigene Datenbanken kannst du in einen Ordner im Home-Assistant-Konfigurationsverzeichnis legen.",
+        "data": {
+          "user_dir": "Ordner für eigene Datenbanken"
+        },
+        "data_description": {
+          "user_dir": "Relativ zum Konfigurationsverzeichnis oder als absoluter Pfad. Er wird bei Bedarf angelegt; anstößige Datenbanken kommen in den Unterordner „off“."
+        }
+      }
+    },
+    "error": {
+      "cannot_load": "Der Ordner konnte nicht angelegt oder die Datenbanken nicht geladen werden."
+    },
+    "abort": {
+      "already_configured": "Fortune ist bereits eingerichtet.",
+      "single_instance_allowed": "Fortune ist bereits eingerichtet.",
+      "reconfigure_successful": "Die Konfiguration wurde geändert."
+    }
+  },
+  "config_subentries": {
+    "profile": {
+      "initiate_flow": {
+        "user": "Fortune-Profil hinzufügen"
+      },
+      "entry_type": "Fortune-Profil",
+      "step": {
+        "user": {
+          "title": "Fortune-Profil hinzufügen",
+          "description": "Ein Profil ist ein Gerät mit einem Sensor für den aktuellen Spruch und einer Taste für einen neuen.",
+          "data": {
+            "name": "Name",
+            "databases": "Datenbanken",
+            "sources": "Quellen",
+            "all": "Alle Listen (-a)",
+            "offensive": "Nur anstößige (-o)",
+            "equal": "Gleich große Dateien (-e)",
+            "length_filter": "Länge (-s / -l)",
+            "length": "Grenze kurz/lang (-n)",
+            "show_file": "Spruchdatei anzeigen (-c)",
+            "interval": "Ziehintervall"
+          },
+          "data_description": {
+            "name": "Name des Profils und seines Geräts.",
+            "databases": "Datenbanken, aus denen gezogen wird, gewichtet nach ihrer Größe (mit -e gleichmäßig). Wird mit „Quellen“ kombiniert; sind beide leer, werden alle Standard-Datenbanken verwendet. Datenbanken in off/ sind anstößig.",
+            "sources": "Optional, für Prozentangaben: Dateien, Verzeichnisse oder „all“, jeweils mit vorangestellter Prozentangabe, z. B. „90% startrek“. Oben ausgewählte Datenbanken teilen sich den restlichen Anteil.",
+            "all": "Aus allen Spruchlisten wählen, einschließlich der anstößigen.",
+            "offensive": "Nur aus den anstößigen Datenbanken wählen (fortune-mod -o).",
+            "equal": "Alle Spruchdateien als gleich groß betrachten, statt sie nach der Zahl ihrer Sprüche zu gewichten.",
+            "length_filter": "Nur kurze Sprüche (-s), nur lange (-l) oder beliebige.",
+            "length": "Größte Länge in Zeichen, die noch als kurz gilt. Standard 160.",
+            "show_file": "Dem Spruch die Spruchdatei voranstellen, aus der er stammt, wie bei fortune -c.",
+            "interval": "Minuten zwischen automatisch gezogenen Sprüchen. Bei 0 wird nur auf Knopfdruck oder per Aktion gezogen."
+          }
+        },
+        "reconfigure": {
+          "title": "Fortune-Profil ändern",
+          "description": "Ein Profil ist ein Gerät mit einem Sensor für den aktuellen Spruch und einer Taste für einen neuen.",
+          "data": {
+            "name": "Name",
+            "databases": "Datenbanken",
+            "sources": "Quellen",
+            "all": "Alle Listen (-a)",
+            "offensive": "Nur anstößige (-o)",
+            "equal": "Gleich große Dateien (-e)",
+            "length_filter": "Länge (-s / -l)",
+            "length": "Grenze kurz/lang (-n)",
+            "show_file": "Spruchdatei anzeigen (-c)",
+            "interval": "Ziehintervall"
+          },
+          "data_description": {
+            "name": "Name des Profils und seines Geräts.",
+            "databases": "Datenbanken, aus denen gezogen wird, gewichtet nach ihrer Größe (mit -e gleichmäßig). Wird mit „Quellen“ kombiniert; sind beide leer, werden alle Standard-Datenbanken verwendet. Datenbanken in off/ sind anstößig.",
+            "sources": "Optional, für Prozentangaben: Dateien, Verzeichnisse oder „all“, jeweils mit vorangestellter Prozentangabe, z. B. „90% startrek“. Oben ausgewählte Datenbanken teilen sich den restlichen Anteil.",
+            "all": "Aus allen Spruchlisten wählen, einschließlich der anstößigen.",
+            "offensive": "Nur aus den anstößigen Datenbanken wählen (fortune-mod -o).",
+            "equal": "Alle Spruchdateien als gleich groß betrachten, statt sie nach der Zahl ihrer Sprüche zu gewichten.",
+            "length_filter": "Nur kurze Sprüche (-s), nur lange (-l) oder beliebige.",
+            "length": "Größte Länge in Zeichen, die noch als kurz gilt. Standard 160.",
+            "show_file": "Dem Spruch die Spruchdatei voranstellen, aus der er stammt, wie bei fortune -c.",
+            "interval": "Minuten zwischen automatisch gezogenen Sprüchen. Bei 0 wird nur auf Knopfdruck oder per Aktion gezogen."
+          }
+        }
+      },
+      "error": {
+        "unknown_source": "Keine Spruchdatei und kein Verzeichnis namens {detail}.",
+        "bad_percent": "Ungültige Prozentangabe {detail}: Vor einer Datei muss eine Zahl zwischen 0 und 100 mit % stehen.",
+        "percent_over": "Die Prozentangaben ergeben zusammen {detail} %, mehr als 100 %.",
+        "percent_under": "Die Prozentangaben ergeben zusammen {detail} %, weniger als 100 %, und es gibt keine Quelle für den Rest.",
+        "percent_no_room": "Die Prozentangaben ergeben schon 100 %, Quellen ohne Prozentangabe kämen nie an die Reihe.",
+        "no_matching_fortunes": "Kein Spruch passt zur Längengrenze von {detail} Zeichen (fortune selbst würde hier endlos suchen).",
+        "short_and_long": "„Nur kurze“ und „nur lange“ lassen sich nicht kombinieren.",
+        "bad_length": "Die Längengrenze muss mindestens 1 sein.",
+        "no_databases": "Keine Spruch-Datenbanken gefunden.",
+        "bad_dat_file": "Die Indexdatei {detail} ist beschädigt; lege sie mit der Aktion strfile neu an.",
+        "read_error": "Die Spruch-Datenbanken konnten nicht gelesen werden: {detail}"
+      },
+      "abort": {
+        "reconfigure_successful": "Die Konfiguration wurde geändert."
+      }
+    }
+  },
+  "device": {
+    "library": {
+      "name": "Fortune-Datenbanken"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "fortune": {
+        "name": "Spruch"
+      },
+      "cookie_file": {
+        "name": "Spruchdatei"
+      },
+      "databases": {
+        "name": "Datenbanken"
+      },
+      "fortunes": {
+        "name": "Sprüche"
+      },
+      "offensive_fortunes": {
+        "name": "Anstößige Sprüche"
+      }
+    },
+    "button": {
+      "draw": {
+        "name": "Neuen Spruch ziehen"
+      }
+    },
+    "switch": {
+      "offensive": {
+        "name": "Nur anstößige (-o)"
+      },
+      "all": {
+        "name": "Alle Listen (-a)"
+      }
+    }
+  },
+  "selector": {
+    "length_filter": {
+      "options": {
+        "any": "Beliebige Länge",
+        "short": "Nur kurze (-s)",
+        "long": "Nur lange (-l)"
+      }
+    }
+  },
+  "issues": {
+    "profile_invalid": {
+      "title": "Fortune-Profil {profile} funktioniert nicht",
+      "description": "Das Fortune-Profil {profile} kann mit seinen Einstellungen keinen Spruch ziehen, etwa weil eine Quelle nicht mehr existiert oder die Längengrenze alles ausschließt. Öffne Einstellungen > Geräte & Dienste > Fortune und ändere das Profil."
+    }
+  },
+  "exceptions": {
+    "unknown_source": {
+      "message": "Keine Spruchdatei und kein Verzeichnis namens {source}."
+    },
+    "bad_percent": {
+      "message": "Ungültige Prozentangabe {value}: Vor einer Datei muss eine Zahl zwischen 0 und 100 mit % stehen."
+    },
+    "percent_over": {
+      "message": "Die Prozentangaben ergeben zusammen {total} %, mehr als 100 %."
+    },
+    "percent_under": {
+      "message": "Die Prozentangaben ergeben zusammen {total} %, weniger als 100 %, und es gibt keine Quelle für den Rest."
+    },
+    "percent_no_room": {
+      "message": "Die Prozentangaben ergeben schon 100 %, Quellen ohne Prozentangabe kämen nie an die Reihe."
+    },
+    "no_matching_fortunes": {
+      "message": "Kein Spruch passt zur Längengrenze von {length} Zeichen (fortune selbst würde hier endlos suchen)."
+    },
+    "short_and_long": {
+      "message": "„Nur kurze“ und „nur lange“ lassen sich nicht kombinieren."
+    },
+    "bad_length": {
+      "message": "Die Längengrenze muss mindestens 1 sein."
+    },
+    "no_databases": {
+      "message": "Keine Spruch-Datenbanken gefunden."
+    },
+    "bad_dat_file": {
+      "message": "Die Indexdatei {file} ist beschädigt; lege sie mit der Aktion strfile neu an."
+    },
+    "read_error": {
+      "message": "Die Spruch-Datenbanken konnten nicht gelesen werden: {error}"
+    },
+    "no_fortunes_in_file": {
+      "message": "Die Datei {file} enthält keine Sprüche."
+    },
+    "bad_pattern": {
+      "message": "Ungültiges Muster {pattern}: {error}"
+    },
+    "entry_not_found": {
+      "message": "Keine Fortune-Konfiguration mit der ID {entry_id}."
+    },
+    "entry_not_loaded": {
+      "message": "Die Fortune-Integration ist nicht geladen."
+    },
+    "setup_failed": {
+      "message": "Die Spruch-Datenbanken konnten nicht geladen werden: {error}"
+    },
+    "draw_failed": {
+      "message": "Für {profile} konnte kein Spruch gezogen werden; siehe Reparaturhinweis oder Protokoll."
+    },
+    "bad_file_name": {
+      "message": "{file} ist kein gültiger Dateiname im Ordner für eigene Datenbanken."
+    },
+    "file_not_found": {
+      "message": "Die Datei {file} gibt es im Ordner für eigene Datenbanken nicht."
+    }
+  },
+  "services": {
+    "get": {
+      "name": "Spruch holen",
+      "description": "Gibt einen zufälligen Spruch aus, wie fortune mit seinen Optionen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Konfiguration",
+          "description": "Die zu verwendende Fortune-Konfiguration. Kann leer bleiben."
+        },
+        "sources": {
+          "name": "Quellen",
+          "description": "Optional: Dateien, Verzeichnisse oder „all“, jeweils mit vorangestellter Prozentangabe möglich, z. B. „90% startrek 10% pratchett“ oder „off/art“. Leer bedeutet alle Standard-Datenbanken."
+        },
+        "all": {
+          "name": "Alle Listen (-a)",
+          "description": "Aus allen Spruchlisten wählen, einschließlich der anstößigen."
+        },
+        "offensive": {
+          "name": "Nur anstößige (-o)",
+          "description": "Nur aus den anstößigen Datenbanken wählen (fortune-mod -o)."
+        },
+        "length_filter": {
+          "name": "Länge (-s / -l)",
+          "description": "Nur kurze Sprüche (-s), nur lange (-l) oder beliebige."
+        },
+        "length": {
+          "name": "Grenze kurz/lang (-n)",
+          "description": "Größte Länge in Zeichen, die noch als kurz gilt. Standard 160."
+        },
+        "equal": {
+          "name": "Gleich große Dateien (-e)",
+          "description": "Alle Spruchdateien als gleich groß betrachten, statt sie nach der Zahl ihrer Sprüche zu gewichten."
+        },
+        "show_file": {
+          "name": "Spruchdatei anzeigen (-c)",
+          "description": "Dem Spruch die Spruchdatei voranstellen, aus der er stammt, wie bei fortune -c."
+        },
+        "wait": {
+          "name": "Warten (-w)",
+          "description": "Vor der Rückgabe eine aus der Spruchlänge berechnete Zeit warten, damit er gelesen werden kann (mindestens 6 Sekunden, 20 Zeichen pro Sekunde)."
+        }
+      }
+    },
+    "search": {
+      "name": "Sprüche suchen",
+      "description": "Liefert alle Sprüche, die zu einem Muster passen, wie fortune -m. Das Feld database ist eine gültige Spruch-Datenbank.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Konfiguration",
+          "description": "Die zu verwendende Fortune-Konfiguration. Kann leer bleiben."
+        },
+        "sources": {
+          "name": "Quellen",
+          "description": "Optional: Dateien, Verzeichnisse oder „all“, jeweils mit vorangestellter Prozentangabe möglich, z. B. „90% startrek 10% pratchett“ oder „off/art“. Leer bedeutet alle Standard-Datenbanken."
+        },
+        "all": {
+          "name": "Alle Listen (-a)",
+          "description": "Aus allen Spruchlisten wählen, einschließlich der anstößigen."
+        },
+        "offensive": {
+          "name": "Nur anstößige (-o)",
+          "description": "Nur aus den anstößigen Datenbanken wählen (fortune-mod -o)."
+        },
+        "length_filter": {
+          "name": "Länge (-s / -l)",
+          "description": "Nur kurze Sprüche (-s), nur lange (-l) oder beliebige."
+        },
+        "length": {
+          "name": "Grenze kurz/lang (-n)",
+          "description": "Größte Länge in Zeichen, die noch als kurz gilt. Standard 160."
+        },
+        "show_file": {
+          "name": "Spruchdatei anzeigen (-c)",
+          "description": "Im Datenbanktext vor jedem Treffer den Namen der Spruchdatei in Klammern ausgeben, wie fortune -m mit umgeleiteter Fehlerausgabe."
+        },
+        "pattern": {
+          "name": "Muster (-m)",
+          "description": "Einfacher regulärer Ausdruck wie bei grep, z. B. „Rincewind“ oder „\\<cat\\>“."
+        },
+        "ignore_case": {
+          "name": "Groß-/Kleinschreibung ignorieren (-i)",
+          "description": "Beim Muster nicht zwischen Groß- und Kleinbuchstaben unterscheiden."
+        },
+        "max_results": {
+          "name": "Maximale Treffer",
+          "description": "Höchstens so viele Treffer zurückgeben; die Gesamtzahl wird immer gemeldet."
+        }
+      }
+    },
+    "list_files": {
+      "name": "Spruchdateien auflisten",
+      "description": "Liefert die Dateien, die durchsucht würden, mit ihren Wahrscheinlichkeiten, wie fortune -f.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Konfiguration",
+          "description": "Die zu verwendende Fortune-Konfiguration. Kann leer bleiben."
+        },
+        "sources": {
+          "name": "Quellen",
+          "description": "Optional: Dateien, Verzeichnisse oder „all“, jeweils mit vorangestellter Prozentangabe möglich, z. B. „90% startrek 10% pratchett“ oder „off/art“. Leer bedeutet alle Standard-Datenbanken."
+        },
+        "all": {
+          "name": "Alle Listen (-a)",
+          "description": "Aus allen Spruchlisten wählen, einschließlich der anstößigen."
+        },
+        "offensive": {
+          "name": "Nur anstößige (-o)",
+          "description": "Nur aus den anstößigen Datenbanken wählen (fortune-mod -o)."
+        },
+        "length_filter": {
+          "name": "Länge (-s / -l)",
+          "description": "Nur kurze Sprüche (-s), nur lange (-l) oder beliebige."
+        },
+        "length": {
+          "name": "Grenze kurz/lang (-n)",
+          "description": "Größte Länge in Zeichen, die noch als kurz gilt. Standard 160."
+        },
+        "equal": {
+          "name": "Gleich große Dateien (-e)",
+          "description": "Alle Spruchdateien als gleich groß betrachten, statt sie nach der Zahl ihrer Sprüche zu gewichten."
+        }
+      }
+    },
+    "strfile": {
+      "name": "Index anlegen (strfile)",
+      "description": "Legt den .dat-Index für eine Textdatei im Ordner für eigene Datenbanken an, damit fortune sie verwendet. Sprüche werden durch Zeilen getrennt, die nur % enthalten.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Konfiguration",
+          "description": "Die zu verwendende Fortune-Konfiguration. Kann leer bleiben."
+        },
+        "file": {
+          "name": "Datei",
+          "description": "Dateiname relativ zum Ordner für eigene Datenbanken, z. B. „meine-sprueche“ oder „off/meine-witze“."
+        },
+        "rotated": {
+          "name": "ROT13-kodiert",
+          "description": "Die Textdatei ist ROT13-kodiert, wie es bei anstößigen Datenbanken üblich ist."
+        }
+      }
+    }
+  }
+}

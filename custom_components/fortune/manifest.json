@@ -1,0 +1,15 @@
+{
+  "domain": "fortune",
+  "name": "Fortune",
+  "codeowners": [
+    "@jensstark"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/jensstark/ha-fortune",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/jensstark/ha-fortune/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.1.0"
+}

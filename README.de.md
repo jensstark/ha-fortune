@@ -1,0 +1,224 @@
+# Fortune für Home Assistant
+
+*English version: [README.md](README.md)*
+
+Das klassische Unix-Programm **fortune(6)** als Home-Assistant-Integration, mit
+den vollständigen englischen Spruch-Datenbanken von
+[fortune-mod](https://github.com/shlomif/fortune-mod).
+
+- 45 Datenbanken mit 16.299 Sprüchen (art, computers, startrek, pratchett,
+  rules-of-acquisition, zippy …)
+- 26 anstößige Datenbanken mit 6.392 Sprüchen in `off/`, wie im Original
+  ROT13-kodiert gespeichert und nur mit `-a` oder `-o` im Spiel
+- alle Optionen der Manpage: `-a -c -e -f -i -l -m -n -s -w` und
+  `[n%] datei/verzeichnis/all`, dazu `-o` aus fortune-mod
+- eigene Datenbanken im klassischen strfile-Format
+- Benutzeroberfläche auf Deutsch und Englisch
+
+## Was die Integration anlegt
+
+| Gerät | Entität | Inhalt |
+|---|---|---|
+| je **Profil** | `sensor.<profil>_spruch` | der aktuelle Spruch (Zustand: die ersten 255 Zeichen) |
+| | Attribute | `text` (vollständig), `file`, `length`, `offensive`, `wait_seconds`, `formatted` (mit `-c` samt Dateiname) |
+| | `button.<profil>_neuen_spruch_ziehen` | zieht sofort einen neuen Spruch |
+| | `switch.<profil>_nur_anstossige_o` | schaltet `-o` des Profils um (Konfiguration) |
+| | `switch.<profil>_alle_listen_a` | schaltet `-a` des Profils um (Konfiguration) |
+| | `sensor.<profil>_spruchdatei` | Datei des aktuellen Spruchs (standardmäßig deaktiviert) |
+| **Fortune-Datenbanken** | `sensor.fortune_datenbanken_datenbanken` | Zahl der Datenbanken (Diagnose) |
+| | `sensor.fortune_datenbanken_spruche` | Zahl aller Sprüche (Diagnose) |
+| | `sensor.fortune_datenbanken_anstossige_spruche` | Zahl der anstößigen Sprüche (Diagnose, standardmäßig deaktiviert) |
+
+Die Entitäts-IDs richten sich nach der Sprache deines Home Assistant.
+
+Ein **Profil** ist eine gespeicherte fortune-Kommandozeile, zum Beispiel
+„Star Trek, nur kurze Sprüche, stündlich“. Du kannst beliebig viele anlegen;
+jedes wird ein eigenes Gerät.
+
+## Installation
+
+Voraussetzung: Home Assistant 2026.3 oder neuer.
+
+### Marketplace (empfohlen)
+
+1. **Einstellungen → Marketplace → ⋮ → Aus Link hinzufügen**,
+   `https://github.com/jensstark/ha-fortune` eingeben, Typ *Integration*.
+   (Sobald das Repository im Standardkatalog ist, einfach nach *Fortune* suchen.)
+2. *Fortune* installieren und Home Assistant neu starten.
+
+### Von Hand
+
+1. `custom_components/fortune` nach `/config/custom_components/fortune`
+   kopieren (File-Editor, Samba, SSH …).
+2. Home Assistant neu starten.
+
+### Einrichten
+
+1. **Einstellungen → Geräte & Dienste → Integration hinzufügen → Fortune**.
+2. Den Ordner für eigene Datenbanken bestätigen. Fortune legt ein erstes Profil
+   „Fortune“ an, das stündlich aus allen harmlosen Datenbanken zieht.
+
+| Parameter | Bedeutung |
+|---|---|
+| Ordner für eigene Datenbanken | relativ zu `/config` oder absolut, Standard `fortune`. Wird angelegt, ebenso `off/` darin. Später über **Neu konfigurieren** änderbar. |
+
+## Profile
+
+**Fortune → Fortune-Profil hinzufügen**, ändern über das Zahnrad am Profil.
+
+| Feld | fortune | Bedeutung |
+|---|---|---|
+| Name | | Name von Profil und Gerät |
+| Datenbanken | `datei …` | Mehrfachauswahl aller vorhandenen Datenbanken mit Spruchzahl, auch `off/…` und eigene; gewichtet nach Größe (mit `-e` gleich) |
+| Quellen | `[n%] datei/verz/all …` | optional, für Prozentangaben wie `90% startrek`; die oben gewählten Datenbanken teilen sich den Rest. Sind beide leer, gelten alle Standard-Datenbanken. |
+| Alle Listen | `-a` | harmlose und anstößige Datenbanken; ein Name wie `art` nimmt `art` und `off/art` zusammen |
+| Nur anstößige | `-o` | nur `off/` |
+| Gleich große Dateien | `-e` | jede Datei gleich wahrscheinlich statt nach Spruchzahl |
+| Länge | `-s` / `-l` | nur kurze, nur lange oder beliebige |
+| Grenze kurz/lang | `-n` | Standard 160 Zeichen |
+| Spruchdatei anzeigen | `-c` | `formatted` beginnt mit `(datei)` und `%` |
+| Ziehintervall | | Minuten; 0 = nur per Taste, `homeassistant.update_entity` oder Aktion |
+
+„Alle Listen“ und „Nur anstößige“ gibt es zusätzlich als Schalter am
+Profil-Gerät. Umschalten speichert das Profil und zieht sofort neu.
+
+Die Prozentregeln entsprechen der Manpage: Angaben ohne Prozent teilen sich den
+Rest nach Größe (mit `-e` gleichmäßig). Eine Summe über 100 %, unter 100 % ohne
+Quelle für den Rest oder 100 % mit weiteren Quellen ohne Prozent wird abgelehnt.
+
+## Aktionen
+
+Alle Aktionen liefern ihr Ergebnis als Antwort (`response_variable`).
+`config_entry_id` darf fehlen; es gibt nur eine Fortune-Konfiguration.
+
+| Aktion | entspricht | Antwort |
+|---|---|---|
+| `fortune.get` | `fortune [-a] [-o] [-c] [-e] [-s\|-l] [-n] [-w] [quellen]` | `text`, `file`, `length`, `offensive`, `wait_seconds`, `formatted`. Mit `wait: true` wartet die Aktion vor der Rückgabe `wait_seconds` (Länge/20, mindestens 6 s). |
+| `fortune.search` | `fortune -m muster [-i]` | `total`, `returned`, `truncated`, `matches` (Datei und Text), `database` (gültige fortune-Datei; mit `show_file` stehen die Dateinamen in Klammern davor, wie bei umgeleitetem stderr) |
+| `fortune.list_files` | `fortune -f` | `files` (Name, Prozent, Sprüche, Tiefe, Typ) und `text` |
+| `fortune.strfile` | `strfile [-x] datei` | legt die `.dat` einer eigenen Datenbank an |
+
+`fortune.search` nimmt einfache reguläre Ausdrücke wie `grep`: `\(…\)`,
+`\{n,m\}`, `\|`, `\<wort\>`, `[[:digit:]]`. Gesucht wird in den Sprüchen, die die
+übrigen Optionen auswählen, also mit `-s`, `-l`, `-a` und `-o`.
+
+## Eigene Datenbanken
+
+1. Eine Textdatei in den Ordner für eigene Datenbanken legen (Standard
+   `/config/fortune/`), Sprüche durch Zeilen trennen, die nur `%` enthalten:
+   ```
+   Wer A sagt, muss nicht B sagen. Er kann auch erkennen, dass A falsch war.
+   -- Bertolt Brecht
+   %
+   Moin!
+   ```
+2. `fortune.strfile` mit `file: meine-sprueche` aufrufen (in `off/` mit
+   `rotated: true` für ROT13-kodierte Dateien).
+3. Die Datei steht sofort als Quelle `meine-sprueche` bereit, erscheint in der
+   Datenbankliste der Profile und gehört zu „allen Datenbanken“. Eigene Dateien
+   haben Vorrang vor gleichnamigen mitgelieferten.
+
+Wie in der Manpage: **Löschst du die `.dat`, wird die Datenbank ignoriert**,
+der Text bleibt. Nach Änderungen an der Textdatei `fortune.strfile` erneut
+aufrufen.
+
+## Beispiele
+
+Spruch des Tages als Benachrichtigung:
+
+```yaml
+automation:
+  - alias: Spruch des Tages
+    triggers:
+      - trigger: time
+        at: "07:30:00"
+    actions:
+      - action: fortune.get
+        data:
+          sources: "70% pratchett 30% startrek"
+          length_filter: short
+        response_variable: keks
+      - action: notify.mobile_app_handy
+        data:
+          title: Glückskeks
+          message: "{{ keks.text }}"
+```
+
+Der vollständige Text eines Profils auf einer Markdown-Karte:
+
+```yaml
+type: markdown
+content: >
+  {{ state_attr('sensor.fortune_spruch', 'text') }}
+```
+
+Alle Ferengi-Regeln über Profit:
+
+```yaml
+action: fortune.search
+data:
+  sources: rules-of-acquisition
+  pattern: profit
+  ignore_case: true
+  max_results: 100
+response_variable: treffer
+```
+
+## Einsatzideen
+
+- Spruch des Tages per Push, auf einem E-Paper-Display oder dem Dashboard
+- Begrüßung bei Ankunft oder Gute-Nacht-Spruch per Sprachausgabe
+  (`length_filter: short`)
+- `wait: true` in einem Skript, das danach den Bildschirm wechselt, wie früher
+  beim Logout
+- Zitatesuche (`fortune.search`) für Assist oder Skripte
+
+## Datenaktualisierung
+
+Fortune fragt nichts ab. Ein Profil zieht beim Start, im eingestellten
+Intervall, auf Knopfdruck, bei `homeassistant.update_entity` und nach jeder
+Profiländerung neu. Die Aktionen ziehen bei jedem Aufruf, unabhängig vom
+Sensor. Ein Sensorzustand ist ein gespeicherter Wert: Lesen zieht keinen neuen
+Spruch; wenn jeder Aufruf frisch sein soll, `fortune.get` verwenden. Die
+Datenbanken werden beim Laden der Integration und nach `fortune.strfile` gelesen.
+
+## Bekannte Einschränkungen
+
+- Ein Sensorzustand fasst höchstens 255 Zeichen. Längere Sprüche stehen
+  vollständig im Attribut `text`; dieses wird nicht im Verlauf gespeichert.
+- Mitgeliefert werden nur englische Datenbanken; eigene in jeder Sprache sind
+  möglich.
+- Wo das echte fortune bei unerfüllbaren Längenwünschen endlos sucht (Manpage,
+  `-n`), meldet die Integration einen Fehler.
+- Längen werden wie in fortune.c in Bytes gezählt, inklusive des letzten
+  Zeilenumbruchs.
+- `-w` verzögert nur die Aktion selbst, nie Home Assistant.
+
+## Fehlerbehebung
+
+- **Reparaturhinweis „Fortune-Profil … funktioniert nicht“**: Eine Quelle des
+  Profils existiert nicht mehr (etwa `.dat` gelöscht) oder die Längengrenze
+  schließt alles aus. Profil neu konfigurieren; der Hinweis verschwindet beim
+  nächsten erfolgreichen Zug.
+- **Eigene Datei taucht nicht auf**: `fortune.strfile` aufrufen und prüfen, dass
+  die Datei im eingestellten Ordner liegt. `fortune.list_files` zeigt, welche
+  Dateien verwendet würden.
+- **Integration startet nicht**: Diagnose herunterladen (Integration → ⋮ →
+  Diagnose herunterladen). Sie enthält Ordner, Datenbanken und Profilzustände,
+  aber keine Spruchtexte.
+
+## Entfernen
+
+1. **Einstellungen → Geräte & Dienste → Fortune → ⋮ → Löschen**.
+2. Die Integration im Marketplace entfernen oder, bei Installation von Hand,
+   `/config/custom_components/fortune` löschen und Home Assistant neu starten.
+3. Optional den Ordner für eigene Datenbanken (`/config/fortune`) löschen.
+
+## Lizenzen
+
+Der Code steht unter der [MIT-Lizenz](LICENSE). Die Spruch-Datenbanken stammen
+aus fortune-mod (BSD-Lizenz, siehe
+`custom_components/fortune/databases/LICENSE-fortune-mod.txt`); die
+Ferengi-Regeln erzeugt `tools/build_databases.py` aus fortune-mods CSV. Wie im
+Original enthalten die anstößigen Datenbanken rassistische, sexistische und
+andere beleidigende Witze.

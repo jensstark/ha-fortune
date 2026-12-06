@@ -1,0 +1,144 @@
+get:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: fortune
+    sources:
+      example: "90% startrek 10% pratchett"
+      selector:
+        text:
+    all:
+      default: false
+      selector:
+        boolean:
+    offensive:
+      default: false
+      selector:
+        boolean:
+    length_filter:
+      default: any
+      selector:
+        select:
+          options: [any, short, long]
+          translation_key: length_filter
+    length:
+      default: 160
+      selector:
+        number:
+          min: 1
+          max: 100000
+          mode: box
+    equal:
+      default: false
+      selector:
+        boolean:
+    show_file:
+      default: false
+      selector:
+        boolean:
+    wait:
+      default: false
+      selector:
+        boolean:
+search:
+  fields:
+    pattern:
+      required: true
+      example: "Rincewind"
+      selector:
+        text:
+    ignore_case:
+      default: false
+      selector:
+        boolean:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: fortune
+    sources:
+      example: "90% startrek 10% pratchett"
+      selector:
+        text:
+    all:
+      default: false
+      selector:
+        boolean:
+    offensive:
+      default: false
+      selector:
+        boolean:
+    length_filter:
+      default: any
+      selector:
+        select:
+          options: [any, short, long]
+          translation_key: length_filter
+    length:
+      default: 160
+      selector:
+        number:
+          min: 1
+          max: 100000
+          mode: box
+    show_file:
+      default: false
+      selector:
+        boolean:
+    max_results:
+      default: 50
+      selector:
+        number:
+          min: 1
+          max: 1000
+          mode: box
+list_files:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: fortune
+    sources:
+      example: "90% startrek 10% pratchett"
+      selector:
+        text:
+    all:
+      default: false
+      selector:
+        boolean:
+    offensive:
+      default: false
+      selector:
+        boolean:
+    length_filter:
+      default: any
+      selector:
+        select:
+          options: [any, short, long]
+          translation_key: length_filter
+    length:
+      default: 160
+      selector:
+        number:
+          min: 1
+          max: 100000
+          mode: box
+    equal:
+      default: false
+      selector:
+        boolean:
+strfile:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: fortune
+    file:
+      required: true
+      example: "my-quotes"
+      selector:
+        text:
+    rotated:
+      default: false
+      selector:
+        boolean:

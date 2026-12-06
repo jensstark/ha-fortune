@@ -1,0 +1,369 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Fortune",
+        "description": "Fortune brings the classic Unix fortune program with the complete English fortune-mod databases, including the offensive ones. You can also put your own databases into a folder in the Home Assistant configuration directory.",
+        "data": {
+          "user_dir": "Folder for your own databases"
+        },
+        "data_description": {
+          "user_dir": "Relative to the configuration directory, or an absolute path. It is created if missing; offensive databases go into its 'off' subfolder."
+        }
+      },
+      "reconfigure": {
+        "title": "Fortune",
+        "description": "Fortune brings the classic Unix fortune program with the complete English fortune-mod databases, including the offensive ones. You can also put your own databases into a folder in the Home Assistant configuration directory.",
+        "data": {
+          "user_dir": "Folder for your own databases"
+        },
+        "data_description": {
+          "user_dir": "Relative to the configuration directory, or an absolute path. It is created if missing; offensive databases go into its 'off' subfolder."
+        }
+      }
+    },
+    "error": {
+      "cannot_load": "The folder could not be created or the databases could not be loaded."
+    },
+    "abort": {
+      "already_configured": "Fortune is already set up.",
+      "single_instance_allowed": "Fortune is already set up.",
+      "reconfigure_successful": "The configuration was changed."
+    }
+  },
+  "config_subentries": {
+    "profile": {
+      "initiate_flow": {
+        "user": "Add fortune profile"
+      },
+      "entry_type": "Fortune profile",
+      "step": {
+        "user": {
+          "title": "Add fortune profile",
+          "description": "A profile is a device with a sensor showing the current fortune and a button to draw a new one.",
+          "data": {
+            "name": "Name",
+            "databases": "Databases",
+            "sources": "Sources",
+            "all": "All lists (-a)",
+            "offensive": "Offensive only (-o)",
+            "equal": "Equal file sizes (-e)",
+            "length_filter": "Length (-s / -l)",
+            "length": "Short/long limit (-n)",
+            "show_file": "Show cookie file (-c)",
+            "interval": "Draw interval"
+          },
+          "data_description": {
+            "name": "Name of the profile and its device.",
+            "databases": "Databases to draw from, weighted by their size (or equally with -e). Combined with Sources; if both are empty, all standard databases are used. Databases in off/ are offensive.",
+            "sources": "Optional, for percentages: files, directories or 'all', each optionally preceded by a percentage, e.g. '90% startrek'. Databases selected above share the remaining percentage.",
+            "all": "Choose from all lists of maxims, including the offensive ones.",
+            "offensive": "Choose only from the offensive databases (fortune-mod -o).",
+            "equal": "Consider all fortune files to be of equal size instead of weighting them by their number of fortunes.",
+            "length_filter": "Only short fortunes (-s), only long ones (-l), or any.",
+            "length": "Longest fortune length in characters still considered short. Default 160.",
+            "show_file": "Prefix the fortune with the cookie file it came from, as fortune -c does.",
+            "interval": "Minutes between automatically drawn fortunes. 0 draws only when the button or an action asks for it."
+          }
+        },
+        "reconfigure": {
+          "title": "Change fortune profile",
+          "description": "A profile is a device with a sensor showing the current fortune and a button to draw a new one.",
+          "data": {
+            "name": "Name",
+            "databases": "Databases",
+            "sources": "Sources",
+            "all": "All lists (-a)",
+            "offensive": "Offensive only (-o)",
+            "equal": "Equal file sizes (-e)",
+            "length_filter": "Length (-s / -l)",
+            "length": "Short/long limit (-n)",
+            "show_file": "Show cookie file (-c)",
+            "interval": "Draw interval"
+          },
+          "data_description": {
+            "name": "Name of the profile and its device.",
+            "databases": "Databases to draw from, weighted by their size (or equally with -e). Combined with Sources; if both are empty, all standard databases are used. Databases in off/ are offensive.",
+            "sources": "Optional, for percentages: files, directories or 'all', each optionally preceded by a percentage, e.g. '90% startrek'. Databases selected above share the remaining percentage.",
+            "all": "Choose from all lists of maxims, including the offensive ones.",
+            "offensive": "Choose only from the offensive databases (fortune-mod -o).",
+            "equal": "Consider all fortune files to be of equal size instead of weighting them by their number of fortunes.",
+            "length_filter": "Only short fortunes (-s), only long ones (-l), or any.",
+            "length": "Longest fortune length in characters still considered short. Default 160.",
+            "show_file": "Prefix the fortune with the cookie file it came from, as fortune -c does.",
+            "interval": "Minutes between automatically drawn fortunes. 0 draws only when the button or an action asks for it."
+          }
+        }
+      },
+      "error": {
+        "unknown_source": "No fortune file or directory named {detail}.",
+        "bad_percent": "Invalid percentage {detail}: a number between 0 and 100 followed by % must come before a file.",
+        "percent_over": "The percentages add up to {detail}%, more than 100%.",
+        "percent_under": "The percentages add up to {detail}%, less than 100%, and no source is left to take the rest.",
+        "percent_no_room": "The percentages already add up to 100%, so sources without a percentage would never be chosen.",
+        "no_matching_fortunes": "No fortune matches the length limit of {detail} characters (fortune itself would loop forever here).",
+        "short_and_long": "Short only and long only cannot be combined.",
+        "bad_length": "The length limit must be at least 1.",
+        "no_databases": "No fortune databases found.",
+        "bad_dat_file": "The index file {detail} is damaged; recreate it with the strfile action.",
+        "read_error": "The fortune databases could not be read: {detail}"
+      },
+      "abort": {
+        "reconfigure_successful": "The configuration was changed."
+      }
+    }
+  },
+  "device": {
+    "library": {
+      "name": "Fortune databases"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "fortune": {
+        "name": "Fortune"
+      },
+      "cookie_file": {
+        "name": "Cookie file"
+      },
+      "databases": {
+        "name": "Databases"
+      },
+      "fortunes": {
+        "name": "Fortunes"
+      },
+      "offensive_fortunes": {
+        "name": "Offensive fortunes"
+      }
+    },
+    "button": {
+      "draw": {
+        "name": "Draw new fortune"
+      }
+    },
+    "switch": {
+      "offensive": {
+        "name": "Offensive only (-o)"
+      },
+      "all": {
+        "name": "All lists (-a)"
+      }
+    }
+  },
+  "selector": {
+    "length_filter": {
+      "options": {
+        "any": "Any length",
+        "short": "Short only (-s)",
+        "long": "Long only (-l)"
+      }
+    }
+  },
+  "issues": {
+    "profile_invalid": {
+      "title": "Fortune profile {profile} does not work",
+      "description": "The fortune profile {profile} cannot draw a fortune with its settings, for example because a source no longer exists or the length limit excludes everything. Open Settings > Devices & services > Fortune and reconfigure the profile."
+    }
+  },
+  "exceptions": {
+    "unknown_source": {
+      "message": "No fortune file or directory named {source}."
+    },
+    "bad_percent": {
+      "message": "Invalid percentage {value}: a number between 0 and 100 followed by % must come before a file."
+    },
+    "percent_over": {
+      "message": "The percentages add up to {total}%, more than 100%."
+    },
+    "percent_under": {
+      "message": "The percentages add up to {total}%, less than 100%, and no source is left to take the rest."
+    },
+    "percent_no_room": {
+      "message": "The percentages already add up to 100%, so sources without a percentage would never be chosen."
+    },
+    "no_matching_fortunes": {
+      "message": "No fortune matches the length limit of {length} characters (fortune itself would loop forever here)."
+    },
+    "short_and_long": {
+      "message": "Short only and long only cannot be combined."
+    },
+    "bad_length": {
+      "message": "The length limit must be at least 1."
+    },
+    "no_databases": {
+      "message": "No fortune databases found."
+    },
+    "bad_dat_file": {
+      "message": "The index file {file} is damaged; recreate it with the strfile action."
+    },
+    "read_error": {
+      "message": "The fortune databases could not be read: {error}"
+    },
+    "no_fortunes_in_file": {
+      "message": "The file {file} contains no fortunes."
+    },
+    "bad_pattern": {
+      "message": "Invalid pattern {pattern}: {error}"
+    },
+    "entry_not_found": {
+      "message": "No Fortune configuration with ID {entry_id}."
+    },
+    "entry_not_loaded": {
+      "message": "The Fortune integration is not loaded."
+    },
+    "setup_failed": {
+      "message": "The fortune databases could not be loaded: {error}"
+    },
+    "draw_failed": {
+      "message": "No fortune could be drawn for {profile}; see the repair issue or the log."
+    },
+    "bad_file_name": {
+      "message": "{file} is not a valid file name inside the folder for your own databases."
+    },
+    "file_not_found": {
+      "message": "The file {file} does not exist in the folder for your own databases."
+    }
+  },
+  "services": {
+    "get": {
+      "name": "Get fortune",
+      "description": "Prints out a random adage, like fortune with its options.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Configuration",
+          "description": "The Fortune configuration to use. Can be left empty."
+        },
+        "sources": {
+          "name": "Sources",
+          "description": "Optional: files, directories or 'all', each optionally preceded by a percentage, e.g. '90% startrek 10% pratchett' or 'off/art'. Empty means all standard databases."
+        },
+        "all": {
+          "name": "All lists (-a)",
+          "description": "Choose from all lists of maxims, including the offensive ones."
+        },
+        "offensive": {
+          "name": "Offensive only (-o)",
+          "description": "Choose only from the offensive databases (fortune-mod -o)."
+        },
+        "length_filter": {
+          "name": "Length (-s / -l)",
+          "description": "Only short fortunes (-s), only long ones (-l), or any."
+        },
+        "length": {
+          "name": "Short/long limit (-n)",
+          "description": "Longest fortune length in characters still considered short. Default 160."
+        },
+        "equal": {
+          "name": "Equal file sizes (-e)",
+          "description": "Consider all fortune files to be of equal size instead of weighting them by their number of fortunes."
+        },
+        "show_file": {
+          "name": "Show cookie file (-c)",
+          "description": "Prefix the fortune with the cookie file it came from, as fortune -c does."
+        },
+        "wait": {
+          "name": "Wait (-w)",
+          "description": "Wait before returning for a time calculated from the length of the fortune, so it can be read (at least 6 seconds, 20 characters per second)."
+        }
+      }
+    },
+    "search": {
+      "name": "Search fortunes",
+      "description": "Returns all fortunes matching a pattern, like fortune -m. The database field is a valid fortune database.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Configuration",
+          "description": "The Fortune configuration to use. Can be left empty."
+        },
+        "sources": {
+          "name": "Sources",
+          "description": "Optional: files, directories or 'all', each optionally preceded by a percentage, e.g. '90% startrek 10% pratchett' or 'off/art'. Empty means all standard databases."
+        },
+        "all": {
+          "name": "All lists (-a)",
+          "description": "Choose from all lists of maxims, including the offensive ones."
+        },
+        "offensive": {
+          "name": "Offensive only (-o)",
+          "description": "Choose only from the offensive databases (fortune-mod -o)."
+        },
+        "length_filter": {
+          "name": "Length (-s / -l)",
+          "description": "Only short fortunes (-s), only long ones (-l), or any."
+        },
+        "length": {
+          "name": "Short/long limit (-n)",
+          "description": "Longest fortune length in characters still considered short. Default 160."
+        },
+        "show_file": {
+          "name": "Show cookie file (-c)",
+          "description": "Put the cookie file name in parentheses before each match in the database text, like fortune -m with standard error redirected into the file."
+        },
+        "pattern": {
+          "name": "Pattern (-m)",
+          "description": "Basic regular expression as in grep, e.g. 'Rincewind' or '\\<cat\\>'."
+        },
+        "ignore_case": {
+          "name": "Ignore case (-i)",
+          "description": "Ignore upper and lower case for the pattern."
+        },
+        "max_results": {
+          "name": "Maximum results",
+          "description": "Return at most this many matches; the total number is always reported."
+        }
+      }
+    },
+    "list_files": {
+      "name": "List fortune files",
+      "description": "Returns the files that would be searched and their probabilities, like fortune -f.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Configuration",
+          "description": "The Fortune configuration to use. Can be left empty."
+        },
+        "sources": {
+          "name": "Sources",
+          "description": "Optional: files, directories or 'all', each optionally preceded by a percentage, e.g. '90% startrek 10% pratchett' or 'off/art'. Empty means all standard databases."
+        },
+        "all": {
+          "name": "All lists (-a)",
+          "description": "Choose from all lists of maxims, including the offensive ones."
+        },
+        "offensive": {
+          "name": "Offensive only (-o)",
+          "description": "Choose only from the offensive databases (fortune-mod -o)."
+        },
+        "length_filter": {
+          "name": "Length (-s / -l)",
+          "description": "Only short fortunes (-s), only long ones (-l), or any."
+        },
+        "length": {
+          "name": "Short/long limit (-n)",
+          "description": "Longest fortune length in characters still considered short. Default 160."
+        },
+        "equal": {
+          "name": "Equal file sizes (-e)",
+          "description": "Consider all fortune files to be of equal size instead of weighting them by their number of fortunes."
+        }
+      }
+    },
+    "strfile": {
+      "name": "Create index (strfile)",
+      "description": "Creates the .dat index for a text file in the folder for your own databases so fortune uses it. Fortunes are separated by lines containing only %.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Configuration",
+          "description": "The Fortune configuration to use. Can be left empty."
+        },
+        "file": {
+          "name": "File",
+          "description": "File name relative to the folder for your own databases, e.g. 'my-quotes' or 'off/my-jokes'."
+        },
+        "rotated": {
+          "name": "ROT13-encoded",
+          "description": "The text file is ROT13-encoded, as offensive databases traditionally are."
+        }
+      }
+    }
+  }
+}
