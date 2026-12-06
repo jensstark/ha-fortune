@@ -75,3 +75,8 @@ SERVICE_GET: Final = "get"
 SERVICE_SEARCH: Final = "search"
 SERVICE_LIST_FILES: Final = "list_files"
 SERVICE_STRFILE: Final = "strfile"
+
+CARD_URL: Final = "/fortune_static/fortune-profile-card.js"
+CARD_FILE: Final = "www/fortune-profile-card.js"
+WS_PROFILES: Final = "fortune/profiles"
+WS_UPDATE_PROFILE: Final = "fortune/update_profile"

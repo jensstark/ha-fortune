@@ -29,7 +29,10 @@ from .const import (
     CONF_LISTS,
     CONF_NO_REPEAT,
     CONF_OFFENSIVE,
+    CONF_OFFENSIVE_DATABASES,
     CONF_PERCENTAGES,
+    CONF_QUICK,
+    CONF_SET_PERCENTAGES,
     CONF_SOURCES,
     CONF_USER_DIR,
     DEFAULT_LENGTH,
@@ -136,6 +139,44 @@ def split_sources(sources: str, known: set[str]) -> tuple[list[str], dict[str, f
             rest.append(token)
         i += 1
     return databases, percentages, " ".join(rest)
+
+
+def normalized_profile(stored: Mapping[str, Any], known: set[str]) -> dict[str, Any]:
+    """Return stored profile data with known databases moved out of the free sources."""
+    data = dict(stored)
+    databases, percentages, rest = split_sources(str(data.get(CONF_SOURCES) or ""), known)
+    data[CONF_DATABASES] = list(dict.fromkeys([*(data.get(CONF_DATABASES) or []), *databases]))
+    data[CONF_PERCENTAGES] = {**(data.get(CONF_PERCENTAGES) or {}), **percentages}
+    data[CONF_SOURCES] = rest
+    return data
+
+
+def clean_profile(user_input: Mapping[str, Any]) -> dict[str, Any]:
+    """Return profile data as stored: form-only keys removed, numbers as numbers."""
+    data = dict(user_input)
+    data.pop(CONF_QUICK, None)
+    data.pop(CONF_SET_PERCENTAGES, None)
+    data.update(lists_data(str(data.pop(CONF_LISTS, lists_from(data)))))
+    data[CONF_SOURCES] = " ".join(str(data.get(CONF_SOURCES) or "").split())
+    data[CONF_DATABASES] = [
+        str(d)
+        for d in [
+            *(data.get(CONF_DATABASES) or []),
+            *(data.pop(CONF_OFFENSIVE_DATABASES, None) or []),
+        ]
+    ]
+    data[CONF_LENGTH] = int(data[CONF_LENGTH])
+    data[CONF_INTERVAL] = int(data[CONF_INTERVAL])
+    data[CONF_NO_REPEAT] = int(data.get(CONF_NO_REPEAT, DEFAULT_NO_REPEAT))
+    if not data.get(CONF_DRAW_TIME):
+        data.pop(CONF_DRAW_TIME, None)
+    percentages = data.get(CONF_PERCENTAGES) or {}
+    data[CONF_PERCENTAGES] = {
+        name: float(percentages[name])
+        for name in data[CONF_DATABASES]
+        if percentages.get(name) is not None
+    }
+    return data
 
 
 def options_from(data: Mapping[str, Any]) -> Options:

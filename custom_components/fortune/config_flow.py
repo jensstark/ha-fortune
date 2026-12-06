@@ -67,11 +67,11 @@ from .const import (
     SUBENTRY_PROFILE,
 )
 from .coordinator import (
+    clean_profile,
     create_library,
-    lists_data,
     lists_from,
+    normalized_profile,
     options_from,
-    split_sources,
     user_dir_path,
 )
 from .engine import OFFENSIVE_DIR, FortuneError, FortuneLibrary
@@ -217,43 +217,6 @@ def _apply_quick(
     return {**user_input, CONF_DATABASES: picked[0], CONF_OFFENSIVE_DATABASES: picked[1]}
 
 
-def _normalized(stored: Mapping[str, Any], known: set[str]) -> dict[str, Any]:
-    """Return stored profile data with known databases moved out of the free sources."""
-    data = dict(stored)
-    databases, percentages, rest = split_sources(str(data.get(CONF_SOURCES) or ""), known)
-    data[CONF_DATABASES] = list(dict.fromkeys([*(data.get(CONF_DATABASES) or []), *databases]))
-    data[CONF_PERCENTAGES] = {**(data.get(CONF_PERCENTAGES) or {}), **percentages}
-    data[CONF_SOURCES] = rest
-    return data
-
-
-def _clean_profile(user_input: dict[str, Any]) -> dict[str, Any]:
-    data = dict(user_input)
-    data.pop(CONF_QUICK, None)
-    data.pop(CONF_SET_PERCENTAGES, None)
-    data.update(lists_data(str(data.pop(CONF_LISTS, lists_from(data)))))
-    data[CONF_SOURCES] = " ".join(str(data.get(CONF_SOURCES) or "").split())
-    data[CONF_DATABASES] = [
-        str(d)
-        for d in [
-            *(data.get(CONF_DATABASES) or []),
-            *(data.pop(CONF_OFFENSIVE_DATABASES, None) or []),
-        ]
-    ]
-    data[CONF_LENGTH] = int(data[CONF_LENGTH])
-    data[CONF_INTERVAL] = int(data[CONF_INTERVAL])
-    data[CONF_NO_REPEAT] = int(data.get(CONF_NO_REPEAT, DEFAULT_NO_REPEAT))
-    if not data.get(CONF_DRAW_TIME):
-        data.pop(CONF_DRAW_TIME, None)
-    percentages = data.get(CONF_PERCENTAGES) or {}
-    data[CONF_PERCENTAGES] = {
-        name: float(percentages[name])
-        for name in data[CONF_DATABASES]
-        if percentages.get(name) is not None
-    }
-    return data
-
-
 class FortuneConfigFlow(ConfigFlow, domain=DOMAIN):
     """Set up the fortune database library."""
 
@@ -290,7 +253,7 @@ class FortuneConfigFlow(ConfigFlow, domain=DOMAIN):
                         {
                             "subentry_type": SUBENTRY_PROFILE,
                             "title": "Fortune",
-                            "data": _clean_profile(
+                            "data": clean_profile(
                                 {
                                     CONF_NAME: "Fortune",
                                     CONF_SOURCES: "",
@@ -388,7 +351,7 @@ class ProfileSubentryFlow(ConfigSubentryFlow):
         """Change a profile."""
         if user_input is None:
             known = {name for name, _, _ in await self._catalog()}
-            self._stored = _normalized(self._get_reconfigure_subentry().data, known)
+            self._stored = normalized_profile(self._get_reconfigure_subentry().data, known)
         return await self._async_main("reconfigure", user_input)
 
     async def _async_main(
@@ -410,7 +373,7 @@ class ProfileSubentryFlow(ConfigSubentryFlow):
                     for k in (CONF_SOURCES, CONF_PERCENTAGES)
                     if k in self._stored
                 }
-                data = _clean_profile({**keep, **user_input})
+                data = clean_profile({**keep, **user_input})
                 if user_input.get(CONF_SET_PERCENTAGES):
                     self._draft = data
                     return await self.async_step_percentages()
@@ -437,7 +400,7 @@ class ProfileSubentryFlow(ConfigSubentryFlow):
         errors: dict[str, str] = {}
         placeholders: dict[str, str] = {"detail": ""}
         if user_input is not None:
-            data = _clean_profile(
+            data = clean_profile(
                 {
                     **self._draft,
                     CONF_SOURCES: user_input.get(CONF_SOURCES, ""),

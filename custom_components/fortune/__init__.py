@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
+from homeassistant.components.frontend import DATA_EXTRA_MODULE_URL, add_extra_js_url
+from homeassistant.components.http import StaticPathConfig
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryError
 from homeassistant.helpers import (
@@ -11,8 +15,11 @@ from homeassistant.helpers import (
     issue_registry as ir,
 )
 from homeassistant.helpers.typing import ConfigType
+from homeassistant.loader import async_get_integration
 
 from .const import (
+    CARD_FILE,
+    CARD_URL,
     CONF_ALL,
     CONF_FIT_STATE,
     CONF_OFFENSIVE,
@@ -30,14 +37,28 @@ from .coordinator import (
 )
 from .engine import FortuneError
 from .services import async_setup_services
+from .websocket import async_setup_websocket
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
-    """Register the actions."""
+    """Register the actions, the websocket commands and the profile card."""
     async_setup_services(hass)
+    async_setup_websocket(hass)
+    await _async_register_card(hass)
     return True
+
+
+async def _async_register_card(hass: HomeAssistant) -> None:
+    """Serve the profile card and load it in the frontend."""
+    if getattr(hass, "http", None) is None:
+        return
+    version = (await async_get_integration(hass, DOMAIN)).version
+    path = str(Path(__file__).parent / CARD_FILE)
+    await hass.http.async_register_static_paths([StaticPathConfig(CARD_URL, path, False)])
+    if DATA_EXTRA_MODULE_URL in hass.data:
+        add_extra_js_url(hass, f"{CARD_URL}?v={version}")
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: FortuneConfigEntry) -> bool:
