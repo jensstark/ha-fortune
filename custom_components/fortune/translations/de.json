@@ -301,7 +301,7 @@
         },
         "pattern": {
           "name": "Muster (-m)",
-          "description": "Einfacher regulärer Ausdruck wie bei grep, z. B. „Rincewind“ oder „\\<cat\\>“."
+          "description": "Einfacher regulärer Ausdruck wie bei grep, z. B. „Rincewind“ oder „Ferengi.*profit“."
         },
         "ignore_case": {
           "name": "Groß-/Kleinschreibung ignorieren (-i)",

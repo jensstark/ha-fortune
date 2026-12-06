@@ -1,0 +1,6 @@
+Fortune for Home Assistant
+Copyright (c) 2026 Jens Stark, MIT License (see LICENSE).
+
+The fortune databases in custom_components/fortune/databases come from
+fortune-mod (https://github.com/shlomif/fortune-mod) and keep their own
+license: custom_components/fortune/databases/LICENSE-fortune-mod.txt.

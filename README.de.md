@@ -216,7 +216,7 @@ Datenbanken werden beim Laden der Integration und nach `fortune.strfile` gelesen
 
 ## Lizenzen
 
-Der Code steht unter der [MIT-Lizenz](LICENSE). Die Spruch-Datenbanken stammen
+Der Code steht unter der [MIT-Lizenz](LICENSE) (siehe auch [NOTICE](NOTICE)). Die Spruch-Datenbanken stammen
 aus fortune-mod (BSD-Lizenz, siehe
 `custom_components/fortune/databases/LICENSE-fortune-mod.txt`); die
 Ferengi-Regeln erzeugt `tools/build_databases.py` aus fortune-mods CSV. Wie im

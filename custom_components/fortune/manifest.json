@@ -1,6 +1,9 @@
 {
   "domain": "fortune",
   "name": "Fortune",
+  "categories": [
+    "media_entertainment"
+  ],
   "codeowners": [
     "@jensstark"
   ],

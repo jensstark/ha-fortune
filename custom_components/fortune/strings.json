@@ -301,7 +301,7 @@
         },
         "pattern": {
           "name": "Pattern (-m)",
-          "description": "Basic regular expression as in grep, e.g. 'Rincewind' or '\\<cat\\>'."
+          "description": "Basic regular expression as in grep, e.g. 'Rincewind' or 'Ferengi.*profit'."
         },
         "ignore_case": {
           "name": "Ignore case (-i)",

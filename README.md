@@ -223,7 +223,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for tests and checks and
 
 ## Licenses
 
-The integration code is under the [MIT License](LICENSE). The fortune databases
+The integration code is under the [MIT License](LICENSE) (see also [NOTICE](NOTICE)). The fortune databases
 come from fortune-mod (BSD license, see
 `custom_components/fortune/databases/LICENSE-fortune-mod.txt`); the Ferengi
 rules are generated from fortune-mod's CSV by `tools/build_databases.py`. As in

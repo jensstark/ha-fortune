@@ -19,7 +19,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Tag matches manifest version
         run: |
           version=$(python -c "import json;print(json.load(open('custom_components/fortune/manifest.json'))['version'])")
