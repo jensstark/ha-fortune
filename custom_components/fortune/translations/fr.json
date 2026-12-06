@@ -59,7 +59,7 @@
           },
           "data_description": {
             "name": "Nom du profil et de son appareil.",
-            "quick": "Remplit les deux listes ci-dessous. Choisissez une entrée et sélectionnez Suivant : le formulaire revient avec les listes remplies, prêtes à être ajustées.",
+            "quick": "Remplit les deux listes ci-dessous. Choisissez une entrée et validez le formulaire : il revient avec les listes remplies, prêtes à être ajustées.",
             "databases": "Bases de données à utiliser, pondérées par leur taille (à parts égales avec -e, ou selon les pourcentages de la page suivante). Si les deux listes sont vides, toutes les bases standard sont utilisées.",
             "offensive_databases": "Bases choquantes (de off/) à utiliser, combinées avec les bases ci-dessus. Elles sont utilisées quel que soit le réglage Listes.",
             "set_percentages": "À la page suivante, attribuer aux bases sélectionnées une part en pourcentage (n% de fortune). Les bases sans pourcentage se partagent le reste.",
@@ -95,7 +95,7 @@
           },
           "data_description": {
             "name": "Nom du profil et de son appareil.",
-            "quick": "Remplit les deux listes ci-dessous. Choisissez une entrée et sélectionnez Suivant : le formulaire revient avec les listes remplies, prêtes à être ajustées.",
+            "quick": "Remplit les deux listes ci-dessous. Choisissez une entrée et validez le formulaire : il revient avec les listes remplies, prêtes à être ajustées.",
             "databases": "Bases de données à utiliser, pondérées par leur taille (à parts égales avec -e, ou selon les pourcentages de la page suivante). Si les deux listes sont vides, toutes les bases standard sont utilisées.",
             "offensive_databases": "Bases choquantes (de off/) à utiliser, combinées avec les bases ci-dessus. Elles sont utilisées quel que soit le réglage Listes.",
             "set_percentages": "À la page suivante, attribuer aux bases sélectionnées une part en pourcentage (n% de fortune). Les bases sans pourcentage se partagent le reste.",

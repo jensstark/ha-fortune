@@ -59,7 +59,7 @@
           },
           "data_description": {
             "name": "Nombre del perfil y de su dispositivo.",
-            "quick": "Rellena las dos listas de abajo. Elige una entrada y selecciona Siguiente: el formulario vuelve con las listas rellenas, listas para ajustar.",
+            "quick": "Rellena las dos listas de abajo. Elige una entrada y confirma el formulario: vuelve con las listas rellenas, listas para ajustar.",
             "databases": "Bases de datos de las que sacar, ponderadas por su tamaño (por igual con -e, o según los porcentajes de la página siguiente). Si ambas listas están vacías, se usan todas las bases estándar.",
             "offensive_databases": "Bases ofensivas (de off/) de las que sacar, junto con las bases de arriba. Se usan sea cual sea el ajuste de Listas.",
             "set_percentages": "En la página siguiente, da a las bases seleccionadas una parte en porcentaje (n% de fortune). Las bases sin porcentaje se reparten el resto.",
@@ -95,7 +95,7 @@
           },
           "data_description": {
             "name": "Nombre del perfil y de su dispositivo.",
-            "quick": "Rellena las dos listas de abajo. Elige una entrada y selecciona Siguiente: el formulario vuelve con las listas rellenas, listas para ajustar.",
+            "quick": "Rellena las dos listas de abajo. Elige una entrada y confirma el formulario: vuelve con las listas rellenas, listas para ajustar.",
             "databases": "Bases de datos de las que sacar, ponderadas por su tamaño (por igual con -e, o según los porcentajes de la página siguiente). Si ambas listas están vacías, se usan todas las bases estándar.",
             "offensive_databases": "Bases ofensivas (de off/) de las que sacar, junto con las bases de arriba. Se usan sea cual sea el ajuste de Listas.",
             "set_percentages": "En la página siguiente, da a las bases seleccionadas una parte en porcentaje (n% de fortune). Las bases sin porcentaje se reparten el resto.",

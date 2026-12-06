@@ -89,7 +89,7 @@ my.home-assistant.io ; votre adresse reste dans votre navigateur). Choisissez
 | Nom | | nom du profil et de son appareil |
 | Bases de données | `fichier …` | sélection multiple des bases inoffensives avec leur nombre de citations, y compris les vôtres ; pondérées par leur taille (à parts égales avec `-e`) |
 | Bases de données choquantes | `off/fichier …` | sélection multiple des bases choquantes de `off/` ; combinées avec la liste ci-dessus et utilisées quel que soit *Listes* |
-| Sélection rapide | | *Tout sélectionner (inoffensives)*, *(choquantes)*, *Tout sélectionner* ou *Ne rien sélectionner* ; après **Suivant**, le formulaire revient avec les listes remplies, prêtes à être ajustées |
+| Sélection rapide | | *Tout sélectionner (inoffensives)*, *(choquantes)*, *Tout sélectionner* ou *Ne rien sélectionner* ; une fois validé, le formulaire revient avec les listes remplies, prêtes à être ajustées |
 | Définir des pourcentages | `[n%] fichier …` | ouvre une seconde page avec un champ de pourcentage par base sélectionnée ; les champs vides se partagent le reste. La page propose aussi *Autres sources* pour des dossiers ou `all`, comme en ligne de commande. Sans pourcentages, les bases sélectionnées sont pondérées par leur taille ; si les deux listes sont vides, toutes les bases standard sont utilisées. |
 | Listes | `-a` / `-o` | liste déroulante : *Standard* (inoffensives uniquement), *Toutes les listes* (`-a` : inoffensives et choquantes ; un nom simple comme `art` utilise `art` et `off/art` ensemble) ou *Choquantes uniquement* (`-o` : seulement `off/`) |
 | Fichiers de taille égale | `-e` | chaque fichier a la même probabilité au lieu d'être pondéré par son nombre de citations |

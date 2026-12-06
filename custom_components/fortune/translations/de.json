@@ -59,7 +59,7 @@
           },
           "data_description": {
             "name": "Name des Profils und seines Geräts.",
-            "quick": "Füllt die beiden Listen darunter. Eintrag wählen und „Weiter“ klicken: Das Formular erscheint wieder mit gefüllten Listen, die du noch anpassen kannst.",
+            "quick": "Füllt die beiden Listen darunter. Eintrag wählen und das Formular bestätigen: Es erscheint wieder mit gefüllten Listen, die du noch anpassen kannst.",
             "databases": "Datenbanken, aus denen gezogen wird, gewichtet nach ihrer Größe (mit -e gleichmäßig, oder nach den Prozenten auf der nächsten Seite). Sind beide Listen leer, werden alle Standard-Datenbanken verwendet.",
             "offensive_databases": "Anstößige Datenbanken (aus off/), aus denen gezogen wird, zusammen mit den Datenbanken oben. Sie werden unabhängig von „Listen“ verwendet.",
             "set_percentages": "Auf der nächsten Seite ausgewählten Datenbanken einen Anteil in Prozent geben (wie fortunes n%). Datenbanken ohne Prozentangabe teilen sich den Rest.",
@@ -95,7 +95,7 @@
           },
           "data_description": {
             "name": "Name des Profils und seines Geräts.",
-            "quick": "Füllt die beiden Listen darunter. Eintrag wählen und „Weiter“ klicken: Das Formular erscheint wieder mit gefüllten Listen, die du noch anpassen kannst.",
+            "quick": "Füllt die beiden Listen darunter. Eintrag wählen und das Formular bestätigen: Es erscheint wieder mit gefüllten Listen, die du noch anpassen kannst.",
             "databases": "Datenbanken, aus denen gezogen wird, gewichtet nach ihrer Größe (mit -e gleichmäßig, oder nach den Prozenten auf der nächsten Seite). Sind beide Listen leer, werden alle Standard-Datenbanken verwendet.",
             "offensive_databases": "Anstößige Datenbanken (aus off/), aus denen gezogen wird, zusammen mit den Datenbanken oben. Sie werden unabhängig von „Listen“ verwendet.",
             "set_percentages": "Auf der nächsten Seite ausgewählten Datenbanken einen Anteil in Prozent geben (wie fortunes n%). Datenbanken ohne Prozentangabe teilen sich den Rest.",

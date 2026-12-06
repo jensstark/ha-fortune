@@ -84,7 +84,7 @@ my.home-assistant.io; your address stays in your browser). Choose
 | Name | | name of the profile and its device |
 | Databases | `file …` | multi-select of the inoffensive databases with their number of fortunes, your own included; weighted by size (equally with `-e`) |
 | Offensive databases | `off/file …` | multi-select of the offensive databases in `off/`; combined with the list above and used whatever *Lists* says |
-| Quick selection | | *Select all inoffensive*, *Select all offensive*, *Select all* or *Select none*; after **Next** the form comes back with the lists filled, ready to adjust |
+| Quick selection | | *Select all inoffensive*, *Select all offensive*, *Select all* or *Select none*; after confirming, the form comes back with the lists filled, ready to adjust |
 | Set percentages | `[n%] file …` | opens a second page with a percentage field for every selected database; empty fields share the rest. The page also has *Further sources* for directories or `all`, as on the command line. Without percentages, all selected databases are weighted by size; if both lists are empty, all standard databases are used. |
 | Lists | `-a` / `-o` | dropdown: *Standard* (inoffensive only), *All lists* (`-a`: inoffensive and offensive; a plain name such as `art` uses `art` and `off/art` together) or *Offensive only* (`-o`: only `off/`) |
 | Equal file sizes | `-e` | every file equally likely instead of weighted by its number of fortunes |

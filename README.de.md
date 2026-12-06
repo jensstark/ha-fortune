@@ -81,7 +81,7 @@ wählen, danach Home Assistant neu starten. Ohne Knopf:
 | Name | | Name von Profil und Gerät |
 | Datenbanken | `datei …` | Mehrfachauswahl der harmlosen Datenbanken mit Spruchzahl, auch eigene; gewichtet nach Größe (mit `-e` gleich) |
 | Anstößige Datenbanken | `off/datei …` | Mehrfachauswahl der anstößigen Datenbanken aus `off/`; zusammen mit der Liste oben und unabhängig von „Listen“ verwendet |
-| Schnellauswahl | | *Alle harmlosen*, *Alle anstößigen*, *Alle* oder *Keine auswählen*; nach **Weiter** erscheint das Formular wieder mit gefüllten Listen, die du anpassen kannst |
+| Schnellauswahl | | *Alle harmlosen*, *Alle anstößigen*, *Alle* oder *Keine auswählen*; nach dem Bestätigen erscheint das Formular wieder mit gefüllten Listen, die du anpassen kannst |
 | Prozente festlegen | `[n%] datei …` | öffnet eine zweite Seite mit einem Prozentfeld je ausgewählter Datenbank; leere Felder teilen sich den Rest. Dort gibt es auch „Weitere Quellen“ für Verzeichnisse oder `all` wie auf der Kommandozeile. Ohne Prozente werden alle ausgewählten Datenbanken nach Größe gewichtet; sind beide Listen leer, gelten alle Standard-Datenbanken. |
 | Listen | `-a` / `-o` | Auswahlliste: *Standard* (nur harmlose), *Alle Listen* (`-a`: harmlose und anstößige; ein Name wie `art` nimmt `art` und `off/art` zusammen) oder *Nur anstößige* (`-o`: nur `off/`) |
 | Gleich große Dateien | `-e` | jede Datei gleich wahrscheinlich statt nach Spruchzahl |

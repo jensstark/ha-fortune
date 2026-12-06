@@ -59,7 +59,7 @@
           },
           "data_description": {
             "name": "Nome del profilo e del suo dispositivo.",
-            "quick": "Riempie i due elenchi qui sotto. Scegli una voce e seleziona Avanti: il modulo ricompare con gli elenchi riempiti, pronti da modificare.",
+            "quick": "Riempie i due elenchi qui sotto. Scegli una voce e conferma il modulo: ricompare con gli elenchi riempiti, pronti da modificare.",
             "databases": "Database da cui estrarre, ponderati per dimensione (in parti uguali con -e, o secondo le percentuali della pagina successiva). Se entrambi gli elenchi sono vuoti, si usano tutti i database standard.",
             "offensive_databases": "Database offensivi (da off/) da cui estrarre, insieme ai database sopra. Vengono usati indipendentemente da Elenchi.",
             "set_percentages": "Nella pagina successiva assegna ai database selezionati una quota in percentuale (n% di fortune). I database senza percentuale si dividono il resto.",
@@ -95,7 +95,7 @@
           },
           "data_description": {
             "name": "Nome del profilo e del suo dispositivo.",
-            "quick": "Riempie i due elenchi qui sotto. Scegli una voce e seleziona Avanti: il modulo ricompare con gli elenchi riempiti, pronti da modificare.",
+            "quick": "Riempie i due elenchi qui sotto. Scegli una voce e conferma il modulo: ricompare con gli elenchi riempiti, pronti da modificare.",
             "databases": "Database da cui estrarre, ponderati per dimensione (in parti uguali con -e, o secondo le percentuali della pagina successiva). Se entrambi gli elenchi sono vuoti, si usano tutti i database standard.",
             "offensive_databases": "Database offensivi (da off/) da cui estrarre, insieme ai database sopra. Vengono usati indipendentemente da Elenchi.",
             "set_percentages": "Nella pagina successiva assegna ai database selezionati una quota in percentuale (n% di fortune). I database senza percentuale si dividono il resto.",

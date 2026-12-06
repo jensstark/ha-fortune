@@ -59,7 +59,7 @@
           },
           "data_description": {
             "name": "Name of the profile and its device.",
-            "quick": "Fills the two lists below. Choose an entry and select Next: the form comes back with the lists filled, ready to adjust.",
+            "quick": "Fills the two lists below. Choose an entry and confirm the form: it comes back with the lists filled, ready to adjust.",
             "databases": "Databases to draw from, weighted by their size (or equally with -e, or by the percentages on the next page). If both lists are empty, all standard databases are used.",
             "offensive_databases": "Offensive databases (from off/) to draw from, combined with the databases above. They are used whatever Lists says.",
             "set_percentages": "On the next page, give selected databases a share in percent (like fortune's n%). Databases without a percentage share the rest.",
@@ -95,7 +95,7 @@
           },
           "data_description": {
             "name": "Name of the profile and its device.",
-            "quick": "Fills the two lists below. Choose an entry and select Next: the form comes back with the lists filled, ready to adjust.",
+            "quick": "Fills the two lists below. Choose an entry and confirm the form: it comes back with the lists filled, ready to adjust.",
             "databases": "Databases to draw from, weighted by their size (or equally with -e, or by the percentages on the next page). If both lists are empty, all standard databases are used.",
             "offensive_databases": "Offensive databases (from off/) to draw from, combined with the databases above. They are used whatever Lists says.",
             "set_percentages": "On the next page, give selected databases a share in percent (like fortune's n%). Databases without a percentage share the rest.",
