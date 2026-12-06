@@ -117,10 +117,10 @@ in YAML):
 
 ```yaml
 type: custom:fortune-profile-card
-profile: Star Trek   # facoltativo: nome o id; senza, il primo profilo
+profile: Star Trek   # facoltativo: solo questo profilo (nome o id)
 ```
 
-Mostra ogni database come casella di spunta, in due gruppi (innocui e offensivi)
+In alto gestisce i profili: cambiare con i chip, *+ Nuovo profilo*, rinominare nel campo *Nome*, *Copia* ed *Elimina profilo* (due clic). Sotto mostra ogni database come casella di spunta, in due gruppi (innocui e offensivi)
 con i pulsanti *Tutti* e *Nessuno* e il numero di citazioni, e accanto a ciascuno
 un campo percentuale. Sotto: liste, lunghezza, niente ripetizioni, intervallo,
 orario giornaliero, fonti libere e le opzioni. Ogni modifica viene verificata

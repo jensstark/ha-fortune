@@ -118,10 +118,10 @@ profile*, ou en YAML) :
 
 ```yaml
 type: custom:fortune-profile-card
-profile: Star Trek   # facultatif : nom ou id ; sinon le premier profil
+profile: Star Trek   # facultatif : uniquement ce profil (nom ou id)
 ```
 
-Elle affiche chaque base de données sous forme de case à cocher, en deux groupes
+En haut, elle gère les profils : changer avec les puces, *+ Nouveau profil*, renommer dans le champ *Nom*, *Copier* et *Supprimer le profil* (deux clics). En dessous, elle affiche chaque base de données sous forme de case à cocher, en deux groupes
 (inoffensives et offensantes) avec les boutons *Toutes* et *Aucune* et le nombre
 de citations, et un champ de pourcentage à côté de chacune. En dessous : listes,
 longueur, pas de répétition, intervalle, heure quotidienne, sources libres et les

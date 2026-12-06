@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from types import MappingProxyType
 from typing import Any
 
 from homeassistant.components.websocket_api import async_register_command
@@ -11,7 +12,8 @@ from homeassistant.components.websocket_api.decorators import (
     require_admin,
     websocket_command,
 )
-from homeassistant.config_entries import ConfigEntryState
+from homeassistant.config_entries import ConfigEntryState, ConfigSubentry
+from homeassistant.const import CONF_NAME
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.translation import (
     async_get_exception_message,
@@ -20,6 +22,7 @@ from homeassistant.helpers.translation import (
 import voluptuous as vol
 
 from .const import (
+    CONF_ALL,
     CONF_DATABASES,
     CONF_DRAW_TIME,
     CONF_EQUAL,
@@ -29,14 +32,21 @@ from .const import (
     CONF_LENGTH_FILTER,
     CONF_LISTS,
     CONF_NO_REPEAT,
+    CONF_OFFENSIVE,
     CONF_PERCENTAGES,
     CONF_SHOW_FILE,
     CONF_SOURCES,
+    DEFAULT_INTERVAL,
+    DEFAULT_LENGTH,
+    DEFAULT_NO_REPEAT,
     DOMAIN,
+    LENGTH_ANY,
     LENGTH_FILTERS,
     LISTS_OPTIONS,
     MAX_NO_REPEAT,
     SUBENTRY_PROFILE,
+    WS_CREATE_PROFILE,
+    WS_DELETE_PROFILE,
     WS_PROFILES,
     WS_UPDATE_PROFILE,
 )
@@ -52,9 +62,25 @@ from .engine import FortuneError
 ATTR_PROFILE = "profile_id"
 ATTR_DATA = "data"
 
-# What the card may change; the name stays in the settings dialog.
+NEW_PROFILE: dict[str, Any] = {
+    CONF_DATABASES: [],
+    CONF_PERCENTAGES: {},
+    CONF_SOURCES: "",
+    CONF_ALL: False,
+    CONF_OFFENSIVE: False,
+    CONF_EQUAL: False,
+    CONF_LENGTH_FILTER: LENGTH_ANY,
+    CONF_LENGTH: DEFAULT_LENGTH,
+    CONF_FIT_STATE: False,
+    CONF_NO_REPEAT: DEFAULT_NO_REPEAT,
+    CONF_SHOW_FILE: False,
+    CONF_INTERVAL: DEFAULT_INTERVAL,
+}
+
+# What the card may change.
 CARD_SCHEMA = vol.Schema(
     {
+        vol.Optional(CONF_NAME): vol.All(str, vol.Strip, vol.Length(min=1, max=100)),
         vol.Optional(CONF_DATABASES): [str],
         vol.Optional(CONF_PERCENTAGES): {str: vol.All(vol.Coerce(float), vol.Range(0, 100))},
         vol.Optional(CONF_SOURCES): str,
@@ -76,6 +102,8 @@ def async_setup_websocket(hass: HomeAssistant) -> None:
     """Register the websocket commands."""
     async_register_command(hass, ws_profiles)
     async_register_command(hass, ws_update_profile)
+    async_register_command(hass, ws_create_profile)
+    async_register_command(hass, ws_delete_profile)
 
 
 def _loaded_entry(hass: HomeAssistant) -> FortuneConfigEntry | None:
@@ -179,5 +207,63 @@ async def ws_update_profile(
         )
         return
     if data != dict(subentry.data):
-        hass.config_entries.async_update_subentry(entry, subentry, data=data)
+        hass.config_entries.async_update_subentry(
+            entry, subentry, title=data.get(CONF_NAME, subentry.title), data=data
+        )
     connection.send_result(msg["id"], {"data": {**data, CONF_LISTS: lists_from(data)}})
+
+
+def _unique_title(entry: FortuneConfigEntry, wanted: str) -> str:
+    titles = {sub.title for sub in entry.subentries.values()}
+    if wanted not in titles:
+        return wanted
+    number = 2
+    while f"{wanted} {number}" in titles:
+        number += 1
+    return f"{wanted} {number}"
+
+
+@websocket_command(
+    {
+        vol.Required("type"): WS_CREATE_PROFILE,
+        vol.Optional(CONF_NAME, default="Fortune"): vol.All(str, vol.Strip, vol.Length(min=1)),
+        vol.Optional("copy_from"): str,
+    }
+)
+@require_admin
+@async_response
+async def ws_create_profile(
+    hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Add a profile, empty or as a copy of another one."""
+    entry = _loaded_entry(hass)
+    if entry is None:
+        connection.send_error(
+            msg["id"], "not_loaded", async_get_exception_message(DOMAIN, "entry_not_loaded")
+        )
+        return
+    source = entry.subentries.get(msg.get("copy_from", ""))
+    title = _unique_title(entry, msg[CONF_NAME])
+    data = {**(dict(source.data) if source else NEW_PROFILE), CONF_NAME: title}
+    subentry = ConfigSubentry(
+        data=MappingProxyType(data), subentry_type=SUBENTRY_PROFILE, title=title, unique_id=None
+    )
+    hass.config_entries.async_add_subentry(entry, subentry)
+    connection.send_result(msg["id"], {"id": subentry.subentry_id, "title": title})
+
+
+@websocket_command({vol.Required("type"): WS_DELETE_PROFILE, vol.Required(ATTR_PROFILE): str})
+@require_admin
+@async_response
+async def ws_delete_profile(
+    hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Remove a profile with its device and entities."""
+    entry = _loaded_entry(hass)
+    if entry is None or msg[ATTR_PROFILE] not in entry.subentries:
+        connection.send_error(
+            msg["id"], "not_loaded", async_get_exception_message(DOMAIN, "entry_not_loaded")
+        )
+        return
+    hass.config_entries.async_remove_subentry(entry, msg[ATTR_PROFILE])
+    connection.send_result(msg["id"], {})

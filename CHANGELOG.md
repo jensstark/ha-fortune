@@ -14,6 +14,9 @@ All notable changes to this project are documented here. The format follows
   no repeats, interval, daily draw time, free sources and the switches.
   Changes are checked by drawing once and saved at once. Administrators only.
   The settings dialog stays as it is; both change the same profile.
+- Profile management in the card: switch between profiles, add a new one,
+  copy, rename and delete (with a confirmation click). With `profile:` in the
+  card configuration the card stays on that one profile.
 
 ## 1.5.3 - 2026-12-06
 

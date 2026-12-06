@@ -6,6 +6,7 @@
 
 const TEXTS = {
   en: {
+    profiles: "Profiles", newProfile: "New profile", copy: "Copy", remove: "Delete profile", confirmRemove: "Really delete?", name: "Name", newName: "Fortune", copyName: "{name} copy",
     title: "Fortune profile", standard: "Inoffensive", offensive: "Offensive",
     all: "All", none: "None", settings: "Settings", shares: "Shares",
     sharesHelp: "Optional: a share in percent for selected databases; the others share the rest.",
@@ -15,6 +16,7 @@ const TEXTS = {
     sum: "total {sum} %", emptyHint: "Nothing selected: all standard databases are used.",
   },
   de: {
+    profiles: "Profile", newProfile: "Neues Profil", copy: "Kopieren", remove: "Profil löschen", confirmRemove: "Wirklich löschen?", name: "Name", newName: "Fortune", copyName: "{name} Kopie",
     title: "Fortune-Profil", standard: "Harmlos", offensive: "Anstößig",
     all: "Alle", none: "Keine", settings: "Einstellungen", shares: "Anteile",
     sharesHelp: "Optional: ein Anteil in Prozent für ausgewählte Datenbanken; die übrigen teilen sich den Rest.",
@@ -24,6 +26,7 @@ const TEXTS = {
     sum: "Summe {sum} %", emptyHint: "Nichts ausgewählt: Es werden alle harmlosen Datenbanken verwendet.",
   },
   fr: {
+    profiles: "Profils", newProfile: "Nouveau profil", copy: "Copier", remove: "Supprimer le profil", confirmRemove: "Vraiment supprimer ?", name: "Nom", newName: "Fortune", copyName: "{name} copie",
     title: "Profil Fortune", standard: "Inoffensives", offensive: "Offensantes",
     all: "Toutes", none: "Aucune", settings: "Paramètres", shares: "Parts",
     sharesHelp: "Facultatif : une part en pour cent pour les bases sélectionnées ; les autres se partagent le reste.",
@@ -33,6 +36,7 @@ const TEXTS = {
     sum: "total {sum} %", emptyHint: "Rien de sélectionné : toutes les bases standard sont utilisées.",
   },
   it: {
+    profiles: "Profili", newProfile: "Nuovo profilo", copy: "Copia", remove: "Elimina profilo", confirmRemove: "Eliminare davvero?", name: "Nome", newName: "Fortune", copyName: "{name} copia",
     title: "Profilo Fortune", standard: "Innocui", offensive: "Offensivi",
     all: "Tutti", none: "Nessuno", settings: "Impostazioni", shares: "Quote",
     sharesHelp: "Facoltativo: una quota in percentuale per i database selezionati; gli altri si dividono il resto.",
@@ -42,6 +46,7 @@ const TEXTS = {
     sum: "totale {sum}%", emptyHint: "Nessuna selezione: si usano tutti i database standard.",
   },
   es: {
+    profiles: "Perfiles", newProfile: "Nuevo perfil", copy: "Copiar", remove: "Eliminar perfil", confirmRemove: "¿Eliminar de verdad?", name: "Nombre", newName: "Fortune", copyName: "{name} copia",
     title: "Perfil de Fortune", standard: "Inofensivas", offensive: "Ofensivas",
     all: "Todas", none: "Ninguna", settings: "Ajustes", shares: "Cuotas",
     sharesHelp: "Opcional: una cuota en porcentaje para las bases seleccionadas; las demás se reparten el resto.",
@@ -117,20 +122,83 @@ class FortuneProfileCard extends HTMLElement {
       ]);
       this._catalog = result.databases;
       this._texts = result.texts;
+      this._profiles = result.profiles;
       const wanted = this._config.profile;
-      const profile = result.profiles.find((p) => p.id === wanted || p.title === wanted) || result.profiles[0];
-      if (!profile) return this._message(this._t("noProfile"));
-      this._select(profile);
+      this._select(result.profiles.find((p) => p.id === wanted || p.title === wanted) || result.profiles[0]);
     } catch (err) {
       this._message(err.message || String(err));
     }
   }
 
+  // Reload the profile list after the integration reloaded; select ``id``.
+  async _reloadProfiles(id) {
+    for (let i = 0; i < 15; i++) {
+      await new Promise((r) => setTimeout(r, 700));
+      try {
+        const result = await this._hass.callWS({ type: "fortune/profiles" });
+        if (id && !result.profiles.some((p) => p.id === id)) continue;
+        this._profiles = result.profiles;
+        this._select(result.profiles.find((p) => p.id === id) || result.profiles[0]);
+        return;
+      } catch (err) {
+        if (err.code !== "not_loaded") throw err;
+      }
+    }
+  }
+
+  async _flush() {
+    if (this._timer) {
+      clearTimeout(this._timer);
+      this._timer = undefined;
+      await this._save();
+    }
+  }
+
+  async _create(copy) {
+    await this._flush();
+    const msg = { type: "fortune/create_profile" };
+    if (copy) {
+      msg.copy_from = this._profile.id;
+      msg.name = this._t("copyName", { name: this._profile.title });
+    } else msg.name = this._t("newName");
+    try {
+      const result = await this._hass.callWS(msg);
+      this._status(this._t("saving"));
+      await this._reloadProfiles(result.id);
+    } catch (err) {
+      this._error(err);
+    }
+  }
+
+  async _remove(button) {
+    if (!button.dataset.armed) {
+      button.dataset.armed = "1";
+      button.textContent = this._t("confirmRemove");
+      button.setAttribute("variant", "danger");
+      setTimeout(() => {
+        delete button.dataset.armed;
+        button.textContent = this._t("remove");
+        button.removeAttribute("variant");
+      }, 4000);
+      return;
+    }
+    clearTimeout(this._timer);
+    this._timer = undefined;
+    try {
+      await this._hass.callWS({ type: "fortune/delete_profile", profile_id: this._profile.id });
+      await this._reloadProfiles();
+    } catch (err) {
+      this._error(err);
+    }
+  }
+
   _select(profile) {
     this._profile = profile;
+    if (!profile) return this._renderEmpty();
     const d = profile.data;
     this._chosen = new Set(d.databases || []);
     this._percentages = { ...(d.percentages || {}) };
+    this._name = profile.title;
     this._settings = {
       lists: d.lists || "standard",
       length_filter: d.length_filter || "any",
@@ -182,10 +250,23 @@ class FortuneProfileCard extends HTMLElement {
       <style>${STYLE}</style>
       <ha-card>
         <div class="header">
-          <div class="title">${esc(this._t("title"))}<span class="name">${esc(this._profile.title)}</span></div>
+          <div class="title">${esc(this._t("title"))}${this._config.profile ? `<span class="name">${esc(this._profile.title)}</span>` : ""}</div>
           <span class="status"></span>
         </div>
         <div class="card-content">
+          ${this._config.profile ? "" : `
+          <div class="manage">
+            <div class="chips profile-chips">
+              ${this._profiles.map((p) => `<ha-filter-chip class="profile" data-id="${esc(p.id)}" label="${esc(p.title)}"
+                ${p.id === this._profile.id ? "selected" : ""}></ha-filter-chip>`).join("")}
+              <ha-button appearance="plain" size="small" class="new">+ ${esc(this._t("newProfile"))}</ha-button>
+            </div>
+            <div class="name-row">
+              <ha-form class="name-form"></ha-form>
+              <ha-button appearance="plain" size="small" class="copy">${esc(this._t("copy"))}</ha-button>
+              <ha-button appearance="plain" size="small" class="remove">${esc(this._t("remove"))}</ha-button>
+            </div>
+          </div>`}
           ${groups.map(([group, offensive]) => `
             <div class="group" data-group="${group}">
               <div class="group-head">
@@ -223,7 +304,38 @@ class FortuneProfileCard extends HTMLElement {
 
   _wire() {
     const root = this.shadowRoot;
-    for (const chip of root.querySelectorAll("ha-filter-chip")) {
+    for (const chip of root.querySelectorAll("ha-filter-chip.profile")) {
+      chip.addEventListener("click", async () => {
+        const target = this._profiles.find((p) => p.id === chip.dataset.id);
+        if (target.id === this._profile.id) {
+          chip.selected = true;
+          return;
+        }
+        await this._flush();
+        this._select(target);
+      });
+    }
+    root.querySelector(".new")?.addEventListener("click", () => this._create(false));
+    root.querySelector(".copy")?.addEventListener("click", () => this._create(true));
+    const remove = root.querySelector(".remove");
+    remove?.addEventListener("click", () => this._remove(remove));
+    const nameForm = root.querySelector(".name-form");
+    if (nameForm) {
+      nameForm.hass = this._hass;
+      nameForm.schema = [{ name: "name", required: true, selector: { text: {} } }];
+      nameForm.data = { name: this._name };
+      nameForm.computeLabel = () => this._t("name");
+      nameForm.addEventListener("value-changed", (ev) => {
+        const name = String(ev.detail.value.name || "");
+        nameForm.data = { name };
+        if (!name.trim()) return;
+        this._name = name.trim();
+        const chip = root.querySelector(`ha-filter-chip.profile[data-id="${CSS.escape(this._profile.id)}"]`);
+        if (chip) chip.label = this._name;
+        this._changed(false);
+      });
+    }
+    for (const chip of root.querySelectorAll(".group ha-filter-chip")) {
       chip.addEventListener("click", () => setTimeout(() => {
         this._set(chip.dataset.name, !!chip.selected);
         this._changed(true);
@@ -304,10 +416,12 @@ class FortuneProfileCard extends HTMLElement {
     const percentages = {};
     for (const name of databases) if (this._percentages[name] != null) percentages[name] = this._percentages[name];
     const s = this._settings;
-    const data = { ...s, databases, percentages, sources: s.sources || "", draw_time: s.draw_time || "" };
+    const data = { ...s, name: this._name, databases, percentages, sources: s.sources || "", draw_time: s.draw_time || "" };
     const error = this.shadowRoot.querySelector(".error");
     try {
-      await this._hass.callWS({ type: "fortune/update_profile", profile_id: this._profile.id, data });
+      const result = await this._hass.callWS({ type: "fortune/update_profile", profile_id: this._profile.id, data });
+      this._profile.title = this._name;
+      this._profile.data = result.data;
       error.hidden = true;
       this._status(`✓ ${this._t("saved")}`);
     } catch (err) {
@@ -316,10 +430,30 @@ class FortuneProfileCard extends HTMLElement {
         setTimeout(() => this._save(false), 1500);
         return;
       }
-      this._status("");
-      error.textContent = err.message || String(err);
-      error.hidden = false;
+      this._error(err);
     }
+  }
+
+  _error(err) {
+    this._status("");
+    const error = this.shadowRoot.querySelector(".error");
+    if (!error) return this._message(err.message || String(err));
+    error.textContent = err.message || String(err);
+    error.hidden = false;
+  }
+
+  _renderEmpty() {
+    this.shadowRoot.innerHTML = `
+      <style>${STYLE}</style>
+      <ha-card>
+        <div class="header"><div class="title">${esc(this._t("title"))}</div><span class="status"></span></div>
+        <div class="card-content">
+          <span class="hint">${esc(this._t("noProfile"))}</span>
+          <div><ha-button class="new">+ ${esc(this._t("newProfile"))}</ha-button></div>
+          <ha-alert alert-type="error" class="error" hidden></ha-alert>
+        </div>
+      </ha-card>`;
+    this.shadowRoot.querySelector(".new").addEventListener("click", () => this._create(false));
   }
 
   _status(text) {
@@ -343,7 +477,11 @@ const STYLE = `
   .group-title { font-weight: var(--ha-font-weight-medium, 500); }
   .count { font-size: var(--ha-font-size-s, 12px); color: var(--secondary-text-color); }
   .spacer { flex: 1; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .manage { display: flex; flex-direction: column; gap: 8px; padding-bottom: 16px;
+    border-bottom: 1px solid var(--divider-color); }
+  .name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .name-form { flex: 1; min-width: 180px; }
   .hint { font-size: var(--ha-font-size-s, 12px); color: var(--secondary-text-color); }
   .hint:empty { display: none; }
   .panels { display: flex; flex-direction: column; gap: 8px; }

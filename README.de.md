@@ -109,10 +109,10 @@ Bequemer als der Dialog: die Karte **Fortune profile** auf ein Dashboard legen
 
 ```yaml
 type: custom:fortune-profile-card
-profile: Star Trek   # optional: Name oder ID; ohne das erste Profil
+profile: Star Trek   # optional: nur dieses Profil (Name oder ID)
 ```
 
-Sie zeigt jede Datenbank als Häkchen, in zwei Gruppen (harmlos und anstößig)
+Oben verwaltet sie die Profile: mit den Chips wechseln, *+ Neues Profil*, im Feld *Name* umbenennen, *Kopieren* und *Profil löschen* (zweimal klicken). Darunter zeigt sie jede Datenbank als Häkchen, in zwei Gruppen (harmlos und anstößig)
 mit den Knöpfen *Alle* und *Keine* und der Zahl ihrer Sprüche, daneben jeweils
 ein Prozentfeld. Darunter Listen, Länge, keine Wiederholungen, Intervall,
 tägliche Zeit, freie Quellen und die Schalter. Jede Änderung wird mit einem

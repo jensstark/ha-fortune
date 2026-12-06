@@ -144,3 +144,60 @@ async def test_card_registered(hass: HomeAssistant) -> None:
     add.assert_called_once()
     assert add.call_args.args[1].startswith(f"{CARD_URL}?v=")
     assert (Path(__file__).parent.parent / "custom_components" / DOMAIN / CARD_FILE).is_file()
+
+
+async def test_manage_profiles(
+    hass: HomeAssistant, init_integration: MockConfigEntry, hass_ws_client: WebSocketGenerator
+) -> None:
+    """Profiles can be added, copied, renamed and removed from the card."""
+    client = await _ws(hass, hass_ws_client)
+
+    await client.send_json_auto_id({"type": "fortune/create_profile", "name": "Star Trek"})
+    msg = await client.receive_json()
+    assert msg["success"], msg
+    new_id = msg["result"]["id"]
+    assert msg["result"]["title"] == "Star Trek 2"
+    await hass.async_block_till_done()
+    new = init_integration.subentries[new_id]
+    assert new.data["databases"] == []
+    assert new.data["name"] == "Star Trek 2"
+
+    await client.send_json_auto_id({"type": "fortune/create_profile", "name": "Star Trek"})
+    msg = await client.receive_json()
+    assert msg["result"]["title"] == "Star Trek 3"
+    await hass.async_block_till_done()
+
+    await client.send_json_auto_id(
+        {"type": "fortune/create_profile", "name": "Kopie", "copy_from": "profile1"}
+    )
+    msg = await client.receive_json()
+    await hass.async_block_till_done()
+    copy = init_integration.subentries[msg["result"]["id"]]
+    assert copy.data["sources"] == "startrek"
+    assert copy.title == "Kopie"
+
+    await client.send_json_auto_id(
+        {"type": "fortune/update_profile", "profile_id": new_id, "data": {"name": " Morgen "}}
+    )
+    assert (await client.receive_json())["success"]
+    await hass.async_block_till_done()
+    assert init_integration.subentries[new_id].title == "Morgen"
+    assert init_integration.subentries[new_id].data["name"] == "Morgen"
+
+    await client.send_json_auto_id({"type": "fortune/delete_profile", "profile_id": new_id})
+    assert (await client.receive_json())["success"]
+    await hass.async_block_till_done()
+    assert new_id not in init_integration.subentries
+
+    await client.send_json_auto_id({"type": "fortune/delete_profile", "profile_id": new_id})
+    assert (await client.receive_json())["error"]["code"] == "not_loaded"
+
+
+async def test_create_profile_not_loaded(
+    hass: HomeAssistant, mock_config_entry: MockConfigEntry, hass_ws_client: WebSocketGenerator
+) -> None:
+    """Without a loaded entry no profile can be added."""
+    assert await async_setup_component(hass, DOMAIN, {})
+    client = await _ws(hass, hass_ws_client)
+    await client.send_json_auto_id({"type": "fortune/create_profile"})
+    assert (await client.receive_json())["error"]["code"] == "not_loaded"

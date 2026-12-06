@@ -116,10 +116,10 @@ Más cómoda que el diálogo: añade la tarjeta **Fortune profile** a un panel
 
 ```yaml
 type: custom:fortune-profile-card
-profile: Star Trek   # opcional: nombre o id; sin él, el primer perfil
+profile: Star Trek   # opcional: solo este perfil (nombre o id)
 ```
 
-Muestra cada base de datos como casilla, en dos grupos (inofensivas y ofensivas)
+Arriba gestiona los perfiles: cambiar con las fichas, *+ Nuevo perfil*, renombrar en el campo *Nombre*, *Copiar* y *Eliminar perfil* (dos clics). Debajo muestra cada base de datos como casilla, en dos grupos (inofensivas y ofensivas)
 con los botones *Todas* y *Ninguna* y su número de citas, y junto a cada una un
 campo de porcentaje. Debajo: listas, longitud, sin repeticiones, intervalo, hora
 diaria, fuentes libres y las opciones. Cada cambio se comprueba con una tirada

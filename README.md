@@ -113,10 +113,10 @@ dashboard → add card → *Fortune profile*, or in YAML):
 
 ```yaml
 type: custom:fortune-profile-card
-profile: Star Trek   # optional: name or id; without it the first profile
+profile: Star Trek   # optional: stay on this profile (name or id)
 ```
 
-It lists every database as a tick box, in two groups (inoffensive and
+At the top it manages the profiles: switch between them with the chips, *+ New profile*, rename in the *Name* field, *Copy*, and *Delete profile* (click twice). Below that it lists every database as a tick box, in two groups (inoffensive and
 offensive) with *All* and *None* buttons and its number of fortunes, and a
 percentage field next to each. Below are lists, length, no repeats, interval,
 daily draw time, free sources and the switches. Every change is checked by
