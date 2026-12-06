@@ -51,6 +51,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: FortuneConfigEntry) -> b
         # A broken profile must not block the others: it shows up unavailable
         # with a repair issue instead of failing the whole entry.
         await coordinator.async_refresh()
+        if unsub := coordinator.async_schedule_draw_time():
+            entry.async_on_unload(unsub)
         data.coordinators[subentry.subentry_id] = coordinator
     entry.runtime_data = data
 

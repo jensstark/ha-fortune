@@ -50,8 +50,10 @@
             "length_filter": "Length (-s / -l)",
             "length": "Short/long limit (-n)",
             "fit_state": "At most 255 characters",
+            "no_repeat": "No repeats",
             "show_file": "Show cookie file (-c)",
-            "interval": "Draw interval"
+            "interval": "Draw interval",
+            "draw_time": "Daily draw time"
           },
           "data_description": {
             "name": "Name of the profile and its device.",
@@ -62,8 +64,10 @@
             "length_filter": "Only short fortunes (-s), only long ones (-l), or any.",
             "length": "Longest fortune length in characters still considered short. Default 160.",
             "fit_state": "Only draw fortunes that fit completely into the sensor state (a Home Assistant limit of 255 characters), so nothing is cut. Works like -s with -n 255; a smaller -n still applies. Cannot be combined with long only (-l).",
+            "no_repeat": "Do not draw any of the last fortunes again; this many are remembered (0 = off). Forgotten after a restart. With very few matching fortunes a repeat is still possible.",
             "show_file": "Prefix the fortune with the cookie file it came from, as fortune -c does.",
-            "interval": "Minutes between automatically drawn fortunes. 0 draws only when the button or an action asks for it."
+            "interval": "Minutes between automatically drawn fortunes. 0 draws only when the button or an action asks for it.",
+            "draw_time": "Optional: also draw a new fortune every day at this time, e.g. a fortune of the day at 07:00. Combine with a draw interval of 0 to draw only then."
           }
         },
         "reconfigure": {
@@ -78,8 +82,10 @@
             "length_filter": "Length (-s / -l)",
             "length": "Short/long limit (-n)",
             "fit_state": "At most 255 characters",
+            "no_repeat": "No repeats",
             "show_file": "Show cookie file (-c)",
-            "interval": "Draw interval"
+            "interval": "Draw interval",
+            "draw_time": "Daily draw time"
           },
           "data_description": {
             "name": "Name of the profile and its device.",
@@ -90,8 +96,10 @@
             "length_filter": "Only short fortunes (-s), only long ones (-l), or any.",
             "length": "Longest fortune length in characters still considered short. Default 160.",
             "fit_state": "Only draw fortunes that fit completely into the sensor state (a Home Assistant limit of 255 characters), so nothing is cut. Works like -s with -n 255; a smaller -n still applies. Cannot be combined with long only (-l).",
+            "no_repeat": "Do not draw any of the last fortunes again; this many are remembered (0 = off). Forgotten after a restart. With very few matching fortunes a repeat is still possible.",
             "show_file": "Prefix the fortune with the cookie file it came from, as fortune -c does.",
-            "interval": "Minutes between automatically drawn fortunes. 0 draws only when the button or an action asks for it."
+            "interval": "Minutes between automatically drawn fortunes. 0 draws only when the button or an action asks for it.",
+            "draw_time": "Optional: also draw a new fortune every day at this time, e.g. a fortune of the day at 07:00. Combine with a draw interval of 0 to draw only then."
           }
         }
       },
@@ -149,6 +157,11 @@
           "all": "All lists (-a)",
           "offensive": "Offensive only (-o)"
         }
+      }
+    },
+    "switch": {
+      "fit_state": {
+        "name": "At most 255 characters"
       }
     }
   },

@@ -188,7 +188,11 @@ async def test_reconfigure_profile(
     await hass.async_block_till_done()
     result = await entry.start_subentry_reconfigure_flow(hass, "profile1")
     assert result["type"] is FlowResultType.FORM
-    defaults = {str(k): k.default() for k in result["data_schema"].schema if hasattr(k, "default")}
+    defaults = {
+        str(k): k.default()
+        for k in result["data_schema"].schema
+        if callable(getattr(k, "default", None))
+    }
     assert defaults[CONF_DATABASES] == ["zippy"]  # unknown names are dropped from the form
     assert defaults["lists"] == "standard"
     result = await hass.config_entries.subentries.async_configure(

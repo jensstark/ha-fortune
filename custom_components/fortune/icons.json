@@ -30,6 +30,14 @@
           "offensive": "mdi:emoticon-devil-outline"
         }
       }
+    },
+    "switch": {
+      "fit_state": {
+        "default": "mdi:format-text-wrapping-clip",
+        "state": {
+          "off": "mdi:format-text-wrapping-wrap"
+        }
+      }
     }
   },
   "services": {

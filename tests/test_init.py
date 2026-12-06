@@ -82,7 +82,7 @@ async def test_button_and_timer(
         await hass.services.async_call("button", "press", {"entity_id": BUTTON}, blocking=True)
         assert get.call_count == 1
         async_fire_time_changed(hass, dt_util.utcnow() + timedelta(minutes=6))
-        await hass.async_block_till_done()
+        await hass.async_block_till_done(wait_background_tasks=True)
         assert get.call_count == 2
 
 

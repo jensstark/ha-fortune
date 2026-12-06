@@ -1,6 +1,6 @@
 # Fortune für Home Assistant
 
-*English version: [README.md](README.md)*
+*[English](README.md) · Deutsch · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md)*
 
 Das klassische Unix-Programm **fortune(6)** als Home-Assistant-Integration, mit
 den vollständigen englischen Spruch-Datenbanken von
@@ -23,6 +23,7 @@ den vollständigen englischen Spruch-Datenbanken von
 | je **Profil** | `sensor.<profil>_spruch` | der aktuelle Spruch (Zustand: eine Zeile, höchstens 255 Zeichen, am Wortende mit `…` gekürzt) |
 | | Attribute | `text` (vollständig), `truncated` (Zustand wurde gekürzt), `file`, `length`, `offensive`, `wait_seconds`, `formatted` (mit `-c` samt Dateiname) |
 | | `button.<profil>_neuen_spruch_ziehen` | zieht sofort einen neuen Spruch |
+| | `switch.<profil>_hochstens_255_zeichen` | schaltet „Höchstens 255 Zeichen“ ein und aus (Konfiguration) |
 | | `select.<profil>_listen` | *Standard*, *Alle Listen (-a)* oder *Nur anstößige (-o)* für das Profil (Konfiguration) |
 | | `sensor.<profil>_spruchdatei` | Datei des aktuellen Spruchs (standardmäßig deaktiviert) |
 | **Fortune-Datenbanken** | `sensor.fortune_datenbanken_datenbanken` | Zahl der Datenbanken (Diagnose) |
@@ -88,9 +89,11 @@ wählen, danach Home Assistant neu starten. Ohne Knopf:
 | Höchstens 255 Zeichen | `-s -n 255` | nur Sprüche, die vollständig in den Sensorzustand passen, damit nichts abgeschnitten wird; eine kleinere Grenze oben gilt weiter; nicht zusammen mit „nur lange“ |
 | Spruchdatei anzeigen | `-c` | `formatted` beginnt mit `(datei)` und `%` |
 | Ziehintervall | | Minuten; 0 = nur per Taste, `homeassistant.update_entity` oder Aktion |
+| Tägliche Ziehzeit | | optional: zusätzlich jeden Tag zu dieser Uhrzeit ziehen, z. B. ein Spruch des Tages um 07:00; mit Intervall 0 nur dann |
+| Keine Wiederholungen | | die letzten N Sprüche (Standard 20) werden nicht erneut gezogen; 0 = aus. Nur im Speicher, ein Neustart vergisst sie; bei sehr wenigen passenden Sprüchen ist eine Wiederholung trotzdem möglich |
 
-Die Listenwahl gibt es zusätzlich als Auswahlliste am Profil-Gerät. Ändern
-speichert das Profil und zieht sofort neu. Es kann nur `-a` oder `-o` aktiv
+„Höchstens 255 Zeichen“ gibt es zusätzlich als Schalter am Profil-Gerät, die
+Listenwahl als Auswahlliste. Ändern speichert das Profil und zieht sofort neu. Es kann nur `-a` oder `-o` aktiv
 sein; Profile aus Version 1.1 mit beidem verhalten sich wie `-a`, wie bei
 fortune-mod.
 
@@ -184,6 +187,22 @@ Wie in der Manpage: **Löschst du die `.dat`, wird die Datenbank ignoriert**,
 der Text bleibt. **Nach jeder Änderung an einer Textdatei `fortune.strfile`
 erneut aufrufen**; ein veralteter Index schneidet Sprüche an falschen Stellen.
 
+## Blueprint: Spruch als Benachrichtigung
+
+[![Blueprint in deinen Home Assistant importieren](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fjensstark%2Fha-fortune%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Ffortune%2Ffortune_notification.yaml)
+
+Der Blueprint schickt einen Spruch als Benachrichtigung – standardmäßig jeden
+Morgen um 07:00 oder bei einem beliebigen Auslöser, zum Beispiel wenn jemand
+nach Hause kommt. In der Benachrichtigungs-Aktion ist `{{ fortune }}` der Text
+und `{{ fortune_file }}` seine Datenbank. Eingaben: wann, Benachrichtigungs-
+Aktion, Listen, Quellen und „Short fortunes only“ (standardmäßig an, damit der
+Spruch aufs Handy oder die Uhr passt). Der Blueprint selbst ist englisch
+beschriftet.
+
+Ohne Knopf: **Einstellungen → Automationen & Szenen → Blueprints → Blueprint
+importieren** mit der URL
+`https://github.com/jensstark/ha-fortune/blob/main/blueprints/automation/fortune/fortune_notification.yaml`.
+
 ## Beispiele
 
 Spruch des Tages als Benachrichtigung:
@@ -274,7 +293,7 @@ response_variable: treffer
 ## Datenaktualisierung
 
 Fortune fragt nichts ab. Ein Profil zieht beim Start, im eingestellten
-Intervall, auf Knopfdruck, bei `homeassistant.update_entity` und nach jeder
+Intervall, zur täglichen Ziehzeit, auf Knopfdruck, bei `homeassistant.update_entity` und nach jeder
 Profiländerung neu. Die Aktionen ziehen bei jedem Aufruf, unabhängig vom
 Sensor. Ein Sensorzustand ist ein gespeicherter Wert: Lesen zieht keinen neuen
 Spruch; wenn jeder Aufruf frisch sein soll, `fortune.get` verwenden. Die

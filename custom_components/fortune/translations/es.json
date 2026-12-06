@@ -50,8 +50,10 @@
             "length_filter": "Longitud (-s / -l)",
             "length": "Límite corta/larga (-n)",
             "fit_state": "Como máximo 255 caracteres",
+            "no_repeat": "Sin repeticiones",
             "show_file": "Mostrar el archivo de origen (-c)",
-            "interval": "Intervalo de extracción"
+            "interval": "Intervalo de extracción",
+            "draw_time": "Hora de extracción diaria"
           },
           "data_description": {
             "name": "Nombre del perfil y de su dispositivo.",
@@ -62,8 +64,10 @@
             "length_filter": "Solo citas cortas (-s), solo largas (-l) o cualquiera.",
             "length": "Longitud máxima en caracteres que aún se considera corta. Por defecto 160.",
             "fit_state": "Sacar solo citas que caben completas en el estado del sensor (límite de Home Assistant: 255 caracteres), para que nada se corte. Funciona como -s con -n 255; un -n menor sigue aplicándose. No se puede combinar con «solo largas» (-l).",
+            "no_repeat": "No volver a sacar ninguna de las últimas citas; se recuerdan tantas (0 = desactivado). Se olvidan al reiniciar. Con muy pocas citas que encajen, aún puede haber una repetición.",
             "show_file": "Anteponer a la cita el archivo del que procede, como hace fortune -c.",
-            "interval": "Minutos entre extracciones automáticas. Con 0 solo se saca una cita cuando lo pide el botón o una acción."
+            "interval": "Minutos entre extracciones automáticas. Con 0 solo se saca una cita cuando lo pide el botón o una acción.",
+            "draw_time": "Opcional: sacar también una cita nueva cada día a esta hora, p. ej. una cita del día a las 07:00. Con un intervalo de extracción de 0 solo se saca entonces."
           }
         },
         "reconfigure": {
@@ -78,8 +82,10 @@
             "length_filter": "Longitud (-s / -l)",
             "length": "Límite corta/larga (-n)",
             "fit_state": "Como máximo 255 caracteres",
+            "no_repeat": "Sin repeticiones",
             "show_file": "Mostrar el archivo de origen (-c)",
-            "interval": "Intervalo de extracción"
+            "interval": "Intervalo de extracción",
+            "draw_time": "Hora de extracción diaria"
           },
           "data_description": {
             "name": "Nombre del perfil y de su dispositivo.",
@@ -90,8 +96,10 @@
             "length_filter": "Solo citas cortas (-s), solo largas (-l) o cualquiera.",
             "length": "Longitud máxima en caracteres que aún se considera corta. Por defecto 160.",
             "fit_state": "Sacar solo citas que caben completas en el estado del sensor (límite de Home Assistant: 255 caracteres), para que nada se corte. Funciona como -s con -n 255; un -n menor sigue aplicándose. No se puede combinar con «solo largas» (-l).",
+            "no_repeat": "No volver a sacar ninguna de las últimas citas; se recuerdan tantas (0 = desactivado). Se olvidan al reiniciar. Con muy pocas citas que encajen, aún puede haber una repetición.",
             "show_file": "Anteponer a la cita el archivo del que procede, como hace fortune -c.",
-            "interval": "Minutos entre extracciones automáticas. Con 0 solo se saca una cita cuando lo pide el botón o una acción."
+            "interval": "Minutos entre extracciones automáticas. Con 0 solo se saca una cita cuando lo pide el botón o una acción.",
+            "draw_time": "Opcional: sacar también una cita nueva cada día a esta hora, p. ej. una cita del día a las 07:00. Con un intervalo de extracción de 0 solo se saca entonces."
           }
         }
       },
@@ -149,6 +157,11 @@
           "all": "Todas las listas (-a)",
           "offensive": "Solo ofensivas (-o)"
         }
+      }
+    },
+    "switch": {
+      "fit_state": {
+        "name": "Como máximo 255 caracteres"
       }
     }
   },

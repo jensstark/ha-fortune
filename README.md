@@ -3,7 +3,7 @@
 [![Validate](https://github.com/jensstark/ha-fortune/actions/workflows/validate.yml/badge.svg)](https://github.com/jensstark/ha-fortune/actions/workflows/validate.yml)
 [![Tests](https://github.com/jensstark/ha-fortune/actions/workflows/tests.yml/badge.svg)](https://github.com/jensstark/ha-fortune/actions/workflows/tests.yml)
 
-*Deutsche Fassung: [README.de.md](README.de.md)*
+*English · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md)*
 
 The classic Unix program **fortune(6)** as a Home Assistant integration, bundled
 with the complete English databases of
@@ -27,6 +27,7 @@ with the complete English databases of
 | | attributes | `text` (complete), `truncated` (state was shortened), `file`, `length`, `offensive`, `wait_seconds`, `formatted` (with the file name when `-c` is on) |
 | | `button.<profile>_draw_new_fortune` | draws a new fortune now |
 | | `select.<profile>_lists` | *Standard*, *All lists (-a)* or *Offensive only (-o)* for the profile (configuration) |
+| | `switch.<profile>_at_most_255_characters` | turns *At most 255 characters* on and off (configuration) |
 | | `sensor.<profile>_cookie_file` | file of the current fortune (disabled by default) |
 | **Fortune databases** | `sensor.fortune_databases_databases` | number of databases (diagnostic) |
 | | `sensor.fortune_databases_fortunes` | number of fortunes (diagnostic) |
@@ -89,11 +90,14 @@ my.home-assistant.io; your address stays in your browser). Choose
 | Length | `-s` / `-l` | short only, long only or any |
 | Short/long limit | `-n` | default 160 characters |
 | At most 255 characters | `-s -n 255` | only fortunes that fit completely into the sensor state, so nothing is cut; a smaller limit above still applies; not with *long only* |
+| No repeats | | the last N fortunes (default 20) are not drawn again; 0 = off. Kept in memory, so a restart forgets them; with very few matching fortunes a repeat is still possible |
 | Show cookie file | `-c` | `formatted` starts with `(file)` and `%` |
 | Draw interval | | minutes; 0 = only via the button, `homeassistant.update_entity` or an action |
+| Daily draw time | | optional: also draw every day at this time, e.g. a fortune of the day at 07:00; with interval 0 only then |
 
-The list choice is also a dropdown on the profile device. Changing it saves
-the profile and draws a new fortune right away. Only one of `-a` and `-o` can
+*At most 255 characters* is also a switch on the profile device, and the list
+choice a dropdown. Changing either saves the profile and draws a new fortune
+right away. Only one of `-a` and `-o` can
 be active; profiles from version 1.1 with both set behave as `-a`, as
 fortune-mod does.
 
@@ -188,6 +192,20 @@ As the man page says: **delete the `.dat` file and the database is ignored**,
 while the text stays. **Call `fortune.strfile` again after every change to a
 text file**; an outdated index cuts fortunes in the wrong places.
 
+## Blueprint: fortune as a notification
+
+[![Import the blueprint into your Home Assistant](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fjensstark%2Fha-fortune%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Ffortune%2Ffortune_notification.yaml)
+
+The blueprint sends a fortune as a notification – every morning at 07:00 by
+default, or on any trigger you pick, for example a person arriving home. In
+the notification action, `{{ fortune }}` is the text and `{{ fortune_file }}`
+its database. Inputs: when, notification action, lists, sources and *Short
+fortunes only* (on by default, so fortunes fit on a phone or watch).
+
+Without the button: **Settings → Automations & scenes → Blueprints → Import
+blueprint** with the URL
+`https://github.com/jensstark/ha-fortune/blob/main/blueprints/automation/fortune/fortune_notification.yaml`.
+
 ## Examples
 
 Fortune of the day as a notification:
@@ -278,7 +296,7 @@ response_variable: hits
 ## How data is updated
 
 Fortune polls nothing. A profile draws a new fortune at startup, at its
-interval, when its button is pressed, on `homeassistant.update_entity` and
+interval, at its daily draw time, when its button is pressed, on `homeassistant.update_entity` and
 after every change to the profile. The actions draw on every call,
 independently of the sensor. A sensor state is a stored value: reading it never
 draws a new fortune; use `fortune.get` when every call needs a fresh one.

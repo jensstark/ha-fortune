@@ -25,29 +25,34 @@ from homeassistant.helpers.selector import (
     SelectSelectorConfig,
     SelectSelectorMode,
     TextSelector,
+    TimeSelector,
 )
 import voluptuous as vol
 
 from .const import (
     CONF_ALL,
     CONF_DATABASES,
+    CONF_DRAW_TIME,
     CONF_EQUAL,
     CONF_FIT_STATE,
     CONF_INTERVAL,
     CONF_LENGTH,
     CONF_LENGTH_FILTER,
     CONF_LISTS,
+    CONF_NO_REPEAT,
     CONF_OFFENSIVE,
     CONF_SHOW_FILE,
     CONF_SOURCES,
     CONF_USER_DIR,
     DEFAULT_INTERVAL,
     DEFAULT_LENGTH,
+    DEFAULT_NO_REPEAT,
     DEFAULT_USER_DIR,
     DOMAIN,
     LENGTH_ANY,
     LENGTH_FILTERS,
     LISTS_OPTIONS,
+    MAX_NO_REPEAT,
     SUBENTRY_PROFILE,
 )
 from .coordinator import create_library, lists_data, lists_from, options_from, user_dir_path
@@ -105,6 +110,11 @@ def _profile_schema(
                 CONF_FIT_STATE, default=defaults.get(CONF_FIT_STATE, False)
             ): BooleanSelector(),
             vol.Required(
+                CONF_NO_REPEAT, default=defaults.get(CONF_NO_REPEAT, DEFAULT_NO_REPEAT)
+            ): NumberSelector(
+                NumberSelectorConfig(min=0, max=MAX_NO_REPEAT, step=1, mode=NumberSelectorMode.BOX)
+            ),
+            vol.Required(
                 CONF_SHOW_FILE, default=defaults.get(CONF_SHOW_FILE, False)
             ): BooleanSelector(),
             vol.Required(
@@ -118,6 +128,10 @@ def _profile_schema(
                     mode=NumberSelectorMode.BOX,
                 )
             ),
+            vol.Optional(
+                CONF_DRAW_TIME,
+                description={"suggested_value": defaults.get(CONF_DRAW_TIME)},
+            ): TimeSelector(),
         }
     )
 
@@ -129,6 +143,9 @@ def _clean_profile(user_input: dict[str, Any]) -> dict[str, Any]:
     data[CONF_DATABASES] = [str(d) for d in data.get(CONF_DATABASES) or []]
     data[CONF_LENGTH] = int(data[CONF_LENGTH])
     data[CONF_INTERVAL] = int(data[CONF_INTERVAL])
+    data[CONF_NO_REPEAT] = int(data.get(CONF_NO_REPEAT, DEFAULT_NO_REPEAT))
+    if not data.get(CONF_DRAW_TIME):
+        data.pop(CONF_DRAW_TIME, None)
     return data
 
 
@@ -181,6 +198,7 @@ class FortuneConfigFlow(ConfigFlow, domain=DOMAIN):
                                     CONF_FIT_STATE: False,
                                     CONF_SHOW_FILE: False,
                                     CONF_INTERVAL: DEFAULT_INTERVAL,
+                                    CONF_NO_REPEAT: DEFAULT_NO_REPEAT,
                                 }
                             ),
                             "unique_id": None,

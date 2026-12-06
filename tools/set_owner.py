@@ -18,6 +18,10 @@ FILES = [
     "custom_components/fortune/manifest.json",
     "README.md",
     "README.de.md",
+    "README.fr.md",
+    "README.it.md",
+    "README.es.md",
+    "blueprints/automation/fortune/fortune_notification.yaml",
     "PUBLISHING.md",
     "CONTRIBUTING.md",
 ]

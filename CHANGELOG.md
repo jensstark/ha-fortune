@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/).
 
+## 1.5.0 - 2026-12-06
+
+### Added
+- Profile option *No repeats*: the last N fortunes (default 20) are not drawn
+  again.
+- Profile option *Daily draw time*: also draw a new fortune every day at a
+  fixed time, e.g. a fortune of the day at 07:00.
+- Switch *At most 255 characters* on every profile device.
+- Blueprint *Fortune – send a fortune as a notification* with a one-click
+  import button in the README.
+- README in French, Italian and Spanish.
+
 ## 1.4.0 - 2026-12-06
 
 ### Added

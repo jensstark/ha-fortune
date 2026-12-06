@@ -50,8 +50,10 @@
             "length_filter": "Longueur (-s / -l)",
             "length": "Limite court/long (-n)",
             "fit_state": "255 caractères au maximum",
+            "no_repeat": "Pas de répétitions",
             "show_file": "Afficher le fichier source (-c)",
-            "interval": "Intervalle de tirage"
+            "interval": "Intervalle de tirage",
+            "draw_time": "Heure de tirage quotidienne"
           },
           "data_description": {
             "name": "Nom du profil et de son appareil.",
@@ -62,8 +64,10 @@
             "length_filter": "Uniquement les citations courtes (-s), uniquement les longues (-l), ou toutes.",
             "length": "Longueur maximale en caractères encore considérée comme courte. Par défaut 160.",
             "fit_state": "Ne tirer que des citations qui tiennent entièrement dans l'état du capteur (limite de Home Assistant : 255 caractères), pour que rien ne soit coupé. Fonctionne comme -s avec -n 255 ; un -n plus petit s'applique toujours. Incompatible avec « longues uniquement » (-l).",
+            "no_repeat": "Ne pas tirer à nouveau l’une des dernières citations ; ce nombre est mémorisé (0 = désactivé). Oublié après un redémarrage. Avec très peu de citations correspondantes, une répétition reste possible.",
             "show_file": "Faire précéder la citation du fichier dont elle provient, comme fortune -c.",
-            "interval": "Minutes entre deux tirages automatiques. Avec 0, une citation n'est tirée que sur demande du bouton ou d'une action."
+            "interval": "Minutes entre deux tirages automatiques. Avec 0, une citation n'est tirée que sur demande du bouton ou d'une action.",
+            "draw_time": "Facultatif : tirer aussi une nouvelle citation chaque jour à cette heure, p. ex. une citation du jour à 07:00. Avec un intervalle de tirage de 0, le tirage n’a lieu qu’à ce moment."
           }
         },
         "reconfigure": {
@@ -78,8 +82,10 @@
             "length_filter": "Longueur (-s / -l)",
             "length": "Limite court/long (-n)",
             "fit_state": "255 caractères au maximum",
+            "no_repeat": "Pas de répétitions",
             "show_file": "Afficher le fichier source (-c)",
-            "interval": "Intervalle de tirage"
+            "interval": "Intervalle de tirage",
+            "draw_time": "Heure de tirage quotidienne"
           },
           "data_description": {
             "name": "Nom du profil et de son appareil.",
@@ -90,8 +96,10 @@
             "length_filter": "Uniquement les citations courtes (-s), uniquement les longues (-l), ou toutes.",
             "length": "Longueur maximale en caractères encore considérée comme courte. Par défaut 160.",
             "fit_state": "Ne tirer que des citations qui tiennent entièrement dans l'état du capteur (limite de Home Assistant : 255 caractères), pour que rien ne soit coupé. Fonctionne comme -s avec -n 255 ; un -n plus petit s'applique toujours. Incompatible avec « longues uniquement » (-l).",
+            "no_repeat": "Ne pas tirer à nouveau l’une des dernières citations ; ce nombre est mémorisé (0 = désactivé). Oublié après un redémarrage. Avec très peu de citations correspondantes, une répétition reste possible.",
             "show_file": "Faire précéder la citation du fichier dont elle provient, comme fortune -c.",
-            "interval": "Minutes entre deux tirages automatiques. Avec 0, une citation n'est tirée que sur demande du bouton ou d'une action."
+            "interval": "Minutes entre deux tirages automatiques. Avec 0, une citation n'est tirée que sur demande du bouton ou d'une action.",
+            "draw_time": "Facultatif : tirer aussi une nouvelle citation chaque jour à cette heure, p. ex. une citation du jour à 07:00. Avec un intervalle de tirage de 0, le tirage n’a lieu qu’à ce moment."
           }
         }
       },
@@ -149,6 +157,11 @@
           "all": "Toutes les listes (-a)",
           "offensive": "Choquantes uniquement (-o)"
         }
+      }
+    },
+    "switch": {
+      "fit_state": {
+        "name": "255 caractères au maximum"
       }
     }
   },

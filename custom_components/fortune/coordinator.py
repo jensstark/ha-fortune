@@ -2,32 +2,37 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections import deque
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
-from datetime import timedelta
+from datetime import datetime, time, timedelta
 import logging
 import os
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry, ConfigSubentry
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import issue_registry as ir
+from homeassistant.helpers.event import async_track_time_change
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .const import (
     BUNDLED_DIR,
     CONF_ALL,
     CONF_DATABASES,
+    CONF_DRAW_TIME,
     CONF_EQUAL,
     CONF_FIT_STATE,
     CONF_INTERVAL,
     CONF_LENGTH,
     CONF_LENGTH_FILTER,
     CONF_LISTS,
+    CONF_NO_REPEAT,
     CONF_OFFENSIVE,
     CONF_SOURCES,
     CONF_USER_DIR,
     DEFAULT_LENGTH,
+    DEFAULT_NO_REPEAT,
     DEFAULT_USER_DIR,
     DOMAIN,
     LENGTH_LONG,
@@ -36,6 +41,7 @@ from .const import (
     LISTS_OFFENSIVE,
     LISTS_STANDARD,
     MAX_STATE_LENGTH,
+    REPEAT_TRIES,
 )
 from .engine import OFFENSIVE_DIR, Fortune, FortuneError, FortuneLibrary, Options
 
@@ -106,6 +112,14 @@ def options_from(data: Mapping[str, Any]) -> Options:
     )
 
 
+def draw_time_from(data: Mapping[str, Any]) -> time | None:
+    """Return the daily draw time of a profile, or None."""
+    value = data.get(CONF_DRAW_TIME)
+    if not value:
+        return None
+    return time.fromisoformat(str(value))
+
+
 def user_dir_path(hass: HomeAssistant, value: str | None) -> str:
     """Absolute path of the folder for the user's own databases."""
     return hass.config.path(value or DEFAULT_USER_DIR)
@@ -149,12 +163,42 @@ class FortuneCoordinator(DataUpdateCoordinator[Fortune]):
         self.subentry = subentry
         self.library = library
         self.issue_id = f"profile_invalid_{subentry.subentry_id}"
+        self.no_repeat = int(subentry.data.get(CONF_NO_REPEAT, DEFAULT_NO_REPEAT))
+        self.recent: deque[tuple[str, int]] = deque(maxlen=max(self.no_repeat, 1))
+
+    @callback
+    def async_schedule_draw_time(self) -> Callable[[], None] | None:
+        """Draw every day at the profile's draw time; returns the unsubscribe."""
+        at = draw_time_from(self.subentry.data)
+        if at is None:
+            return None
+
+        @callback
+        def _scheduled(_now: datetime) -> None:
+            self.config_entry.async_create_background_task(
+                self.hass, self.async_refresh(), f"{DOMAIN} draw {self.subentry.title}"
+            )
+
+        return async_track_time_change(
+            self.hass, _scheduled, hour=at.hour, minute=at.minute, second=at.second
+        )
+
+    def _draw(self, options: Options) -> Fortune:
+        """Draw a fortune that was not among the last ``no_repeat`` ones, if possible."""
+        fortune = self.library.get(options)
+        if self.no_repeat:
+            for _ in range(REPEAT_TRIES):
+                if (fortune.path, fortune.index) not in self.recent:
+                    break
+                fortune = self.library.get(options)
+            self.recent.append((fortune.path, fortune.index))
+        return fortune
 
     async def _async_update_data(self) -> Fortune:
         """Draw a fortune."""
         options = options_from(self.subentry.data)
         try:
-            fortune = await self.hass.async_add_executor_job(self.library.get, options)
+            fortune = await self.hass.async_add_executor_job(self._draw, options)
         except FortuneError as err:
             if err.key in CONFIG_ERRORS:
                 ir.async_create_issue(

@@ -50,8 +50,10 @@
             "length_filter": "Länge (-s / -l)",
             "length": "Grenze kurz/lang (-n)",
             "fit_state": "Höchstens 255 Zeichen",
+            "no_repeat": "Keine Wiederholungen",
             "show_file": "Spruchdatei anzeigen (-c)",
-            "interval": "Ziehintervall"
+            "interval": "Ziehintervall",
+            "draw_time": "Tägliche Ziehzeit"
           },
           "data_description": {
             "name": "Name des Profils und seines Geräts.",
@@ -62,8 +64,10 @@
             "length_filter": "Nur kurze Sprüche (-s), nur lange (-l) oder beliebige.",
             "length": "Größte Länge in Zeichen, die noch als kurz gilt. Standard 160.",
             "fit_state": "Nur Sprüche ziehen, die vollständig in den Sensorzustand passen (Grenze von Home Assistant: 255 Zeichen), damit nichts abgeschnitten wird. Wirkt wie -s mit -n 255; ein kleineres -n gilt weiter. Nicht zusammen mit „nur lange“ (-l).",
+            "no_repeat": "So viele zuletzt gezogene Sprüche nicht erneut ziehen (0 = aus). Wird beim Neustart vergessen. Bei sehr wenigen passenden Sprüchen ist eine Wiederholung trotzdem möglich.",
             "show_file": "Dem Spruch die Spruchdatei voranstellen, aus der er stammt, wie bei fortune -c.",
-            "interval": "Minuten zwischen automatisch gezogenen Sprüchen. Bei 0 wird nur auf Knopfdruck oder per Aktion gezogen."
+            "interval": "Minuten zwischen automatisch gezogenen Sprüchen. Bei 0 wird nur auf Knopfdruck oder per Aktion gezogen.",
+            "draw_time": "Optional: zusätzlich jeden Tag zu dieser Uhrzeit einen neuen Spruch ziehen, z. B. einen Spruch des Tages um 07:00. Mit Ziehintervall 0 wird nur dann gezogen."
           }
         },
         "reconfigure": {
@@ -78,8 +82,10 @@
             "length_filter": "Länge (-s / -l)",
             "length": "Grenze kurz/lang (-n)",
             "fit_state": "Höchstens 255 Zeichen",
+            "no_repeat": "Keine Wiederholungen",
             "show_file": "Spruchdatei anzeigen (-c)",
-            "interval": "Ziehintervall"
+            "interval": "Ziehintervall",
+            "draw_time": "Tägliche Ziehzeit"
           },
           "data_description": {
             "name": "Name des Profils und seines Geräts.",
@@ -90,8 +96,10 @@
             "length_filter": "Nur kurze Sprüche (-s), nur lange (-l) oder beliebige.",
             "length": "Größte Länge in Zeichen, die noch als kurz gilt. Standard 160.",
             "fit_state": "Nur Sprüche ziehen, die vollständig in den Sensorzustand passen (Grenze von Home Assistant: 255 Zeichen), damit nichts abgeschnitten wird. Wirkt wie -s mit -n 255; ein kleineres -n gilt weiter. Nicht zusammen mit „nur lange“ (-l).",
+            "no_repeat": "So viele zuletzt gezogene Sprüche nicht erneut ziehen (0 = aus). Wird beim Neustart vergessen. Bei sehr wenigen passenden Sprüchen ist eine Wiederholung trotzdem möglich.",
             "show_file": "Dem Spruch die Spruchdatei voranstellen, aus der er stammt, wie bei fortune -c.",
-            "interval": "Minuten zwischen automatisch gezogenen Sprüchen. Bei 0 wird nur auf Knopfdruck oder per Aktion gezogen."
+            "interval": "Minuten zwischen automatisch gezogenen Sprüchen. Bei 0 wird nur auf Knopfdruck oder per Aktion gezogen.",
+            "draw_time": "Optional: zusätzlich jeden Tag zu dieser Uhrzeit einen neuen Spruch ziehen, z. B. einen Spruch des Tages um 07:00. Mit Ziehintervall 0 wird nur dann gezogen."
           }
         }
       },
@@ -149,6 +157,11 @@
           "all": "Alle Listen (-a)",
           "offensive": "Nur anstößige (-o)"
         }
+      }
+    },
+    "switch": {
+      "fit_state": {
+        "name": "Höchstens 255 Zeichen"
       }
     }
   },

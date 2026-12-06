@@ -50,8 +50,10 @@
             "length_filter": "Lunghezza (-s / -l)",
             "length": "Limite breve/lunga (-n)",
             "fit_state": "Al massimo 255 caratteri",
+            "no_repeat": "Nessuna ripetizione",
             "show_file": "Mostra il file di origine (-c)",
-            "interval": "Intervallo di estrazione"
+            "interval": "Intervallo di estrazione",
+            "draw_time": "Ora di estrazione giornaliera"
           },
           "data_description": {
             "name": "Nome del profilo e del suo dispositivo.",
@@ -62,8 +64,10 @@
             "length_filter": "Solo citazioni brevi (-s), solo lunghe (-l) o qualsiasi.",
             "length": "Lunghezza massima in caratteri ancora considerata breve. Predefinito 160.",
             "fit_state": "Estrai solo citazioni che stanno interamente nello stato del sensore (limite di Home Assistant: 255 caratteri), così niente viene tagliato. Funziona come -s con -n 255; un -n più piccolo resta valido. Non combinabile con «solo lunghe» (-l).",
+            "no_repeat": "Non estrarre di nuovo nessuna delle ultime citazioni; ne vengono ricordate altrettante (0 = disattivato). Si dimenticano al riavvio. Con pochissime citazioni adatte una ripetizione resta possibile.",
             "show_file": "Anteponi alla citazione il file da cui proviene, come fa fortune -c.",
-            "interval": "Minuti tra un'estrazione automatica e l'altra. Con 0 si estrae solo su richiesta del pulsante o di un'azione."
+            "interval": "Minuti tra un'estrazione automatica e l'altra. Con 0 si estrae solo su richiesta del pulsante o di un'azione.",
+            "draw_time": "Facoltativo: estrai anche una nuova citazione ogni giorno a quest’ora, ad es. una citazione del giorno alle 07:00. Con intervallo di estrazione 0 si estrae solo allora."
           }
         },
         "reconfigure": {
@@ -78,8 +82,10 @@
             "length_filter": "Lunghezza (-s / -l)",
             "length": "Limite breve/lunga (-n)",
             "fit_state": "Al massimo 255 caratteri",
+            "no_repeat": "Nessuna ripetizione",
             "show_file": "Mostra il file di origine (-c)",
-            "interval": "Intervallo di estrazione"
+            "interval": "Intervallo di estrazione",
+            "draw_time": "Ora di estrazione giornaliera"
           },
           "data_description": {
             "name": "Nome del profilo e del suo dispositivo.",
@@ -90,8 +96,10 @@
             "length_filter": "Solo citazioni brevi (-s), solo lunghe (-l) o qualsiasi.",
             "length": "Lunghezza massima in caratteri ancora considerata breve. Predefinito 160.",
             "fit_state": "Estrai solo citazioni che stanno interamente nello stato del sensore (limite di Home Assistant: 255 caratteri), così niente viene tagliato. Funziona come -s con -n 255; un -n più piccolo resta valido. Non combinabile con «solo lunghe» (-l).",
+            "no_repeat": "Non estrarre di nuovo nessuna delle ultime citazioni; ne vengono ricordate altrettante (0 = disattivato). Si dimenticano al riavvio. Con pochissime citazioni adatte una ripetizione resta possibile.",
             "show_file": "Anteponi alla citazione il file da cui proviene, come fa fortune -c.",
-            "interval": "Minuti tra un'estrazione automatica e l'altra. Con 0 si estrae solo su richiesta del pulsante o di un'azione."
+            "interval": "Minuti tra un'estrazione automatica e l'altra. Con 0 si estrae solo su richiesta del pulsante o di un'azione.",
+            "draw_time": "Facoltativo: estrai anche una nuova citazione ogni giorno a quest’ora, ad es. una citazione del giorno alle 07:00. Con intervallo di estrazione 0 si estrae solo allora."
           }
         }
       },
@@ -149,6 +157,11 @@
           "all": "Tutti gli elenchi (-a)",
           "offensive": "Solo offensive (-o)"
         }
+      }
+    },
+    "switch": {
+      "fit_state": {
+        "name": "Al massimo 255 caratteri"
       }
     }
   },

@@ -7,7 +7,7 @@ from typing import Final
 from homeassistant.const import Platform
 
 DOMAIN: Final = "fortune"
-PLATFORMS: Final = [Platform.BUTTON, Platform.SELECT, Platform.SENSOR]
+PLATFORMS: Final = [Platform.BUTTON, Platform.SELECT, Platform.SENSOR, Platform.SWITCH]
 
 DEFAULT_USER_DIR: Final = "fortune"
 BUNDLED_DIR: Final = "databases"
@@ -25,6 +25,8 @@ CONF_LENGTH: Final = "length"
 CONF_SHOW_FILE: Final = "show_file"
 CONF_FIT_STATE: Final = "fit_state"  # only fortunes that fit into a state
 CONF_INTERVAL: Final = "interval"
+CONF_DRAW_TIME: Final = "draw_time"  # optional daily draw at HH:MM:SS
+CONF_NO_REPEAT: Final = "no_repeat"  # do not repeat the last N fortunes
 
 ATTR_CONFIG_ENTRY_ID: Final = "config_entry_id"
 ATTR_WAIT: Final = "wait"
@@ -47,6 +49,9 @@ LISTS_OPTIONS: Final = [LISTS_STANDARD, LISTS_ALL, LISTS_OFFENSIVE]
 DEFAULT_LENGTH: Final = 160
 DEFAULT_INTERVAL: Final = 60  # minutes, 0 = only on demand
 DEFAULT_MAX_RESULTS: Final = 50
+DEFAULT_NO_REPEAT: Final = 20
+MAX_NO_REPEAT: Final = 1000
+REPEAT_TRIES: Final = 25  # draws before a repeat is accepted
 MAX_STATE_LENGTH: Final = 255  # Home Assistant limit for a state
 ELLIPSIS: Final = "\u2026"
 

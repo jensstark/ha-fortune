@@ -1,0 +1,88 @@
+blueprint:
+  name: Fortune – send a fortune as a notification
+  description: >-
+    Draws a fortune with the Fortune integration and sends it as a
+    notification: every morning, when someone comes home, or on any other
+    trigger you choose. The fortune is available as `{{ fortune }}` in the
+    notification, its source file as `{{ fortune_file }}`.
+  domain: automation
+  source_url: https://github.com/jensstark/ha-fortune/blob/main/blueprints/automation/fortune/fortune_notification.yaml
+  author: Jens Stark
+  homeassistant:
+    min_version: "2026.3.0"
+  input:
+    when:
+      name: When
+      description: >-
+        When to send a fortune, for example a time of day or a person
+        arriving home. Several triggers are possible.
+      default:
+        - trigger: time
+          at: "07:00:00"
+      selector:
+        trigger: {}
+    notification:
+      name: Notification
+      description: >-
+        What to do with the fortune. Use `{{ fortune }}` for the text,
+        e.g. in the message of a notify action for your phone.
+      default:
+        - action: notify.notify
+          data:
+            title: Fortune
+            message: "{{ fortune }}"
+      selector:
+        action: {}
+    lists:
+      name: Lists
+      description: Standard draws only inoffensive fortunes.
+      default: standard
+      selector:
+        select:
+          options:
+            - label: Standard (inoffensive)
+              value: standard
+            - label: All lists (-a)
+              value: all
+            - label: Offensive only (-o)
+              value: offensive
+    sources:
+      name: Sources
+      description: >-
+        Optional: databases, each optionally preceded by a percentage, e.g.
+        "pratchett" or "90% startrek 10% zippy". Empty means all standard
+        databases.
+      default: ""
+      selector:
+        text: {}
+    short:
+      name: Short fortunes only
+      description: >-
+        Only fortunes of at most 255 characters, which suits notifications
+        on a phone or a watch.
+      default: true
+      selector:
+        boolean: {}
+
+mode: queued
+max_exceeded: silent
+
+triggers: !input when
+
+variables:
+  lists: !input lists
+  short: !input short
+
+actions:
+  - action: fortune.get
+    data:
+      sources: !input sources
+      all: "{{ lists == 'all' }}"
+      offensive: "{{ lists == 'offensive' }}"
+      length_filter: "{{ 'short' if short else 'any' }}"
+      length: "{{ 255 if short else 160 }}"
+    response_variable: cookie
+  - variables:
+      fortune: "{{ cookie.text | trim }}"
+      fortune_file: "{{ cookie.file }}"
+  - sequence: !input notification
