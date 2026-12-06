@@ -30,7 +30,6 @@ possono essere in qualsiasi lingua.
 | | attributi | `text` (completo), `truncated` (lo stato è stato accorciato), `file`, `length`, `offensive`, `wait_seconds`, `formatted` (con il nome del file se `-c` è attivo) |
 | | `button.<profilo>_…` | estrae subito una nuova citazione |
 | | `select.<profilo>_…` | *Standard*, *Tutti gli elenchi (-a)* o *Solo offensive (-o)* per il profilo (configurazione) |
-| | `switch.<profilo>_…` | attiva e disattiva *Al massimo 255 caratteri* (configurazione) |
 | | `sensor.<profilo>_…` | file della citazione attuale (disattivato per impostazione predefinita) |
 | **Database Fortune** | 3 sensori | numero di database, di citazioni e di citazioni offensive (diagnostica) |
 
@@ -99,9 +98,8 @@ my.home-assistant.io; il tuo indirizzo resta nel browser). Scegli
 | Intervallo di estrazione | | minuti; 0 = solo tramite il pulsante, `homeassistant.update_entity` o un'azione |
 | Ora di estrazione giornaliera | | facoltativo: estrai anche ogni giorno a quest'ora, ad es. una citazione del giorno alle 07:00; con intervallo 0 solo allora |
 
-*Al massimo 255 caratteri* esiste anche come interruttore sul dispositivo del
-profilo, e la scelta degli elenchi come menu a tendina. Modificarli salva il
-profilo ed estrae subito una nuova citazione. Può essere attiva una sola tra
+La scelta degli elenchi esiste anche come menu a tendina sul dispositivo del
+profilo. Modificarla salva il profilo ed estrae subito una nuova citazione. Può essere attiva una sola tra
 `-a` e `-o`.
 
 Le percentuali seguono la pagina di manuale: le fonti senza percentuale si

@@ -7,7 +7,7 @@ from typing import Final
 from homeassistant.const import Platform
 
 DOMAIN: Final = "fortune"
-PLATFORMS: Final = [Platform.BUTTON, Platform.SELECT, Platform.SENSOR, Platform.SWITCH]
+PLATFORMS: Final = [Platform.BUTTON, Platform.SELECT, Platform.SENSOR]
 
 DEFAULT_USER_DIR: Final = "fortune"
 BUNDLED_DIR: Final = "databases"

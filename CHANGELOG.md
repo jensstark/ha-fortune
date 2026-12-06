@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/).
 
+## 1.5.1 - 2026-12-06
+
+### Changed
+- *At most 255 characters* is a profile setting only again; the switch on the
+  profile device from 1.5.0 is removed automatically.
+- German: the draw button is called "Neuer Glückskeks".
+
 ## 1.5.0 - 2026-12-06
 
 ### Added

@@ -12,7 +12,15 @@ from homeassistant.helpers import (
 )
 from homeassistant.helpers.typing import ConfigType
 
-from .const import CONF_ALL, CONF_OFFENSIVE, CONF_USER_DIR, DOMAIN, PLATFORMS, SUBENTRY_PROFILE
+from .const import (
+    CONF_ALL,
+    CONF_FIT_STATE,
+    CONF_OFFENSIVE,
+    CONF_USER_DIR,
+    DOMAIN,
+    PLATFORMS,
+    SUBENTRY_PROFILE,
+)
 from .coordinator import (
     FortuneConfigEntry,
     FortuneCoordinator,
@@ -73,9 +81,14 @@ def _remove_stale_devices(hass: HomeAssistant, entry: FortuneConfigEntry) -> Non
 
 
 def _remove_old_switches(hass: HomeAssistant, entry: FortuneConfigEntry) -> None:
-    """Remove the -a / -o switches of version 1.1, replaced by the list select."""
+    """Remove switches of older versions.
+
+    The -a / -o switches of 1.1 became the list select; the switch "At most 255
+    characters" of 1.5.0 is a profile setting only.
+    """
     registry = er.async_get(hass)
-    old = {f"{sub}_{key}" for sub in entry.subentries for key in (CONF_ALL, CONF_OFFENSIVE)}
+    keys = (CONF_ALL, CONF_OFFENSIVE, CONF_FIT_STATE)
+    old = {f"{sub}_{key}" for sub in entry.subentries for key in keys}
     for entity in er.async_entries_for_config_entry(registry, entry.entry_id):
         if entity.domain == "switch" and entity.unique_id in old:
             registry.async_remove(entity.entity_id)

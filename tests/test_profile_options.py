@@ -6,7 +6,6 @@ from datetime import datetime, timedelta
 from typing import Any
 from unittest.mock import AsyncMock, patch
 
-from homeassistant.const import STATE_OFF, STATE_ON
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
@@ -14,7 +13,6 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry, async_
 
 from custom_components.fortune.const import (
     CONF_DRAW_TIME,
-    CONF_FIT_STATE,
     CONF_NO_REPEAT,
     CONF_SOURCES,
 )
@@ -100,17 +98,20 @@ def test_draw_time_from() -> None:
     assert isinstance(dt_util.now(), datetime)
 
 
-async def test_fit_state_switch(hass: HomeAssistant, init_integration: MockConfigEntry) -> None:
-    """The switch saves "At most 255 characters" in the profile."""
-    entry = init_integration
-    assert hass.states.get(FIT).state == STATE_OFF
-    assert er.async_get(hass).async_get(FIT).entity_category == "config"
-    await hass.services.async_call("switch", "turn_on", {"entity_id": FIT}, blocking=True)
+async def test_fit_state_switch_removed(
+    hass: HomeAssistant, mock_config_entry: MockConfigEntry
+) -> None:
+    """The switch "At most 255 characters" of 1.5.0 is removed; the setting stays."""
+    mock_config_entry.add_to_hass(hass)
+    registry = er.async_get(hass)
+    registry.async_get_or_create(
+        "switch",
+        "fortune",
+        "profile1_fit_state",
+        config_entry=mock_config_entry,
+        suggested_object_id="old_fit_state",
+    )
+    await hass.config_entries.async_setup(mock_config_entry.entry_id)
     await hass.async_block_till_done()
-    assert entry.subentries["profile1"].data[CONF_FIT_STATE] is True
-    assert hass.states.get(FIT).state == STATE_ON
-    # switching it on again changes nothing; off restores the setting
-    await hass.services.async_call("switch", "turn_on", {"entity_id": FIT}, blocking=True)
-    await hass.services.async_call("switch", "turn_off", {"entity_id": FIT}, blocking=True)
-    await hass.async_block_till_done()
-    assert entry.subentries["profile1"].data[CONF_FIT_STATE] is False
+    assert registry.async_get("switch.old_fit_state") is None
+    assert hass.states.get(FIT) is None

@@ -146,7 +146,7 @@
     },
     "button": {
       "draw": {
-        "name": "Neuen Spruch ziehen"
+        "name": "Neuer Glückskeks"
       }
     },
     "select": {
@@ -157,11 +157,6 @@
           "all": "Alle Listen (-a)",
           "offensive": "Nur anstößige (-o)"
         }
-      }
-    },
-    "switch": {
-      "fit_state": {
-        "name": "Höchstens 255 Zeichen"
       }
     }
   },

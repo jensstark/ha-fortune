@@ -30,7 +30,6 @@ estar en cualquier idioma.
 | | atributos | `text` (completo), `truncated` (el estado se acortó), `file`, `length`, `offensive`, `wait_seconds`, `formatted` (con el nombre del archivo si `-c` está activo) |
 | | `button.<perfil>_…` | saca ahora una nueva cita |
 | | `select.<perfil>_…` | *Estándar*, *Todas las listas (-a)* o *Solo ofensivas (-o)* para el perfil (configuración) |
-| | `switch.<perfil>_…` | activa y desactiva *Como máximo 255 caracteres* (configuración) |
 | | `sensor.<perfil>_…` | archivo de la cita actual (desactivado por defecto) |
 | **Bases de datos de Fortune** | 3 sensores | número de bases, de citas y de citas ofensivas (diagnóstico) |
 
@@ -99,9 +98,8 @@ de my.home-assistant.io; tu dirección se queda en tu navegador). Elige
 | Intervalo de extracción | | minutos; 0 = solo mediante el botón, `homeassistant.update_entity` o una acción |
 | Hora de extracción diaria | | opcional: sacar también cada día a esta hora, p. ej. una cita del día a las 07:00; con intervalo 0 solo entonces |
 
-*Como máximo 255 caracteres* existe también como interruptor en el dispositivo
-del perfil, y la elección de listas como desplegable. Cambiarlos guarda el
-perfil y saca enseguida una nueva cita. Solo puede estar activa una de `-a` y
+La elección de listas existe también como desplegable en el dispositivo del
+perfil. Cambiarla guarda el perfil y saca enseguida una nueva cita. Solo puede estar activa una de `-a` y
 `-o`.
 
 Los porcentajes siguen la página de manual: las fuentes sin porcentaje se

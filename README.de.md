@@ -22,8 +22,7 @@ den vollständigen englischen Spruch-Datenbanken von
 |---|---|---|
 | je **Profil** | `sensor.<profil>_spruch` | der aktuelle Spruch (Zustand: eine Zeile, höchstens 255 Zeichen, am Wortende mit `…` gekürzt) |
 | | Attribute | `text` (vollständig), `truncated` (Zustand wurde gekürzt), `file`, `length`, `offensive`, `wait_seconds`, `formatted` (mit `-c` samt Dateiname) |
-| | `button.<profil>_neuen_spruch_ziehen` | zieht sofort einen neuen Spruch |
-| | `switch.<profil>_hochstens_255_zeichen` | schaltet „Höchstens 255 Zeichen“ ein und aus (Konfiguration) |
+| | `button.<profil>_neuer_gluckskeks` | zieht sofort einen neuen Spruch |
 | | `select.<profil>_listen` | *Standard*, *Alle Listen (-a)* oder *Nur anstößige (-o)* für das Profil (Konfiguration) |
 | | `sensor.<profil>_spruchdatei` | Datei des aktuellen Spruchs (standardmäßig deaktiviert) |
 | **Fortune-Datenbanken** | `sensor.fortune_datenbanken_datenbanken` | Zahl der Datenbanken (Diagnose) |
@@ -92,8 +91,8 @@ wählen, danach Home Assistant neu starten. Ohne Knopf:
 | Tägliche Ziehzeit | | optional: zusätzlich jeden Tag zu dieser Uhrzeit ziehen, z. B. ein Spruch des Tages um 07:00; mit Intervall 0 nur dann |
 | Keine Wiederholungen | | die letzten N Sprüche (Standard 20) werden nicht erneut gezogen; 0 = aus. Nur im Speicher, ein Neustart vergisst sie; bei sehr wenigen passenden Sprüchen ist eine Wiederholung trotzdem möglich |
 
-„Höchstens 255 Zeichen“ gibt es zusätzlich als Schalter am Profil-Gerät, die
-Listenwahl als Auswahlliste. Ändern speichert das Profil und zieht sofort neu. Es kann nur `-a` oder `-o` aktiv
+Die Listenwahl gibt es zusätzlich als Auswahlliste am Profil-Gerät. Ändern
+speichert das Profil und zieht sofort neu. Es kann nur `-a` oder `-o` aktiv
 sein; Profile aus Version 1.1 mit beidem verhalten sich wie `-a`, wie bei
 fortune-mod.
 
@@ -244,13 +243,13 @@ cards:
       {{ state_attr('sensor.fortune_spruch', 'text') }}
       ```
   - type: button
-    entity: button.fortune_neuen_spruch_ziehen
+    entity: button.fortune_neuer_gluckskeks
     show_state: false
     tap_action:
       action: perform-action
       perform_action: button.press
       target:
-        entity_id: button.fortune_neuen_spruch_ziehen
+        entity_id: button.fortune_neuer_gluckskeks
     hold_action:
       action: none
   - type: tile

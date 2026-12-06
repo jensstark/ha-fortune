@@ -158,11 +158,6 @@
           "offensive": "Solo offensive (-o)"
         }
       }
-    },
-    "switch": {
-      "fit_state": {
-        "name": "Al massimo 255 caratteri"
-      }
     }
   },
   "selector": {

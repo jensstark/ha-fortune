@@ -30,7 +30,6 @@ propres bases peuvent être dans n'importe quelle langue.
 | | attributs | `text` (complet), `truncated` (l'état a été raccourci), `file`, `length`, `offensive`, `wait_seconds`, `formatted` (avec le nom du fichier si `-c` est actif) |
 | | `button.<profil>_…` | tire tout de suite une nouvelle citation |
 | | `select.<profil>_…` | *Standard*, *Toutes les listes (-a)* ou *Choquantes uniquement (-o)* pour le profil (configuration) |
-| | `switch.<profil>_…` | active ou désactive *255 caractères au maximum* (configuration) |
 | | `sensor.<profil>_…` | fichier de la citation actuelle (désactivé par défaut) |
 | **Bases de données Fortune** | 3 capteurs | nombre de bases, de citations et de citations choquantes (diagnostic) |
 
@@ -100,9 +99,8 @@ my.home-assistant.io ; votre adresse reste dans votre navigateur). Choisissez
 | Intervalle de tirage | | minutes ; 0 = seulement via le bouton, `homeassistant.update_entity` ou une action |
 | Heure de tirage quotidienne | | facultatif : tirer aussi chaque jour à cette heure, p. ex. une citation du jour à 07:00 ; avec un intervalle de 0, seulement à ce moment |
 
-*255 caractères au maximum* existe aussi comme interrupteur sur l'appareil du
-profil, et le choix des listes comme liste déroulante. Les modifier enregistre
-le profil et tire aussitôt une nouvelle citation. Une seule des options `-a` et
+Le choix des listes existe aussi comme liste déroulante sur l'appareil du
+profil. Le modifier enregistre le profil et tire aussitôt une nouvelle citation. Une seule des options `-a` et
 `-o` peut être active.
 
 Les pourcentages suivent la page de manuel : les sources sans pourcentage se

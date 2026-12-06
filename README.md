@@ -27,7 +27,6 @@ with the complete English databases of
 | | attributes | `text` (complete), `truncated` (state was shortened), `file`, `length`, `offensive`, `wait_seconds`, `formatted` (with the file name when `-c` is on) |
 | | `button.<profile>_draw_new_fortune` | draws a new fortune now |
 | | `select.<profile>_lists` | *Standard*, *All lists (-a)* or *Offensive only (-o)* for the profile (configuration) |
-| | `switch.<profile>_at_most_255_characters` | turns *At most 255 characters* on and off (configuration) |
 | | `sensor.<profile>_cookie_file` | file of the current fortune (disabled by default) |
 | **Fortune databases** | `sensor.fortune_databases_databases` | number of databases (diagnostic) |
 | | `sensor.fortune_databases_fortunes` | number of fortunes (diagnostic) |
@@ -95,10 +94,9 @@ my.home-assistant.io; your address stays in your browser). Choose
 | Draw interval | | minutes; 0 = only via the button, `homeassistant.update_entity` or an action |
 | Daily draw time | | optional: also draw every day at this time, e.g. a fortune of the day at 07:00; with interval 0 only then |
 
-*At most 255 characters* is also a switch on the profile device, and the list
-choice a dropdown. Changing either saves the profile and draws a new fortune
-right away. Only one of `-a` and `-o` can
-be active; profiles from version 1.1 with both set behave as `-a`, as
+The list choice is also a dropdown on the profile device. Changing it saves the
+profile and draws a new fortune right away. Only one of `-a` and `-o` can be
+active; profiles from version 1.1 with both set behave as `-a`, as
 fortune-mod does.
 
 Percentages follow the man page: sources without a percentage share the
@@ -268,7 +266,7 @@ follow the language of your Home Assistant; only the card title `Fortune` is
 fixed text.
 
 Replace the entity IDs with those of your profile (with a German interface
-they are `sensor.fortune_spruch`, `button.fortune_neuen_spruch_ziehen` and
+they are `sensor.fortune_spruch`, `button.fortune_neuer_gluckskeks` and
 `select.fortune_listen`). If you prefer short fortunes that fit any card,
 turn on *At most 255 characters* in the profile.
 

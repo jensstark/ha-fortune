@@ -158,11 +158,6 @@
           "offensive": "Choquantes uniquement (-o)"
         }
       }
-    },
-    "switch": {
-      "fit_state": {
-        "name": "255 caractères au maximum"
-      }
     }
   },
   "selector": {
