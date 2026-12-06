@@ -1,0 +1,378 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Fortune",
+        "description": "Fortune apporte le programme Unix classique fortune avec les bases de données anglaises complètes de fortune-mod, y compris les choquantes. Vous pouvez aussi placer vos propres bases de données dans un dossier du répertoire de configuration de Home Assistant.",
+        "data": {
+          "user_dir": "Dossier pour vos propres bases de données"
+        },
+        "data_description": {
+          "user_dir": "Relatif au répertoire de configuration, ou chemin absolu. Il est créé s'il n'existe pas ; les bases de données choquantes vont dans son sous-dossier « off »."
+        }
+      },
+      "reconfigure": {
+        "title": "Fortune",
+        "description": "Fortune apporte le programme Unix classique fortune avec les bases de données anglaises complètes de fortune-mod, y compris les choquantes. Vous pouvez aussi placer vos propres bases de données dans un dossier du répertoire de configuration de Home Assistant.",
+        "data": {
+          "user_dir": "Dossier pour vos propres bases de données"
+        },
+        "data_description": {
+          "user_dir": "Relatif au répertoire de configuration, ou chemin absolu. Il est créé s'il n'existe pas ; les bases de données choquantes vont dans son sous-dossier « off »."
+        }
+      }
+    },
+    "error": {
+      "cannot_load": "Impossible de créer le dossier ou de charger les bases de données."
+    },
+    "abort": {
+      "already_configured": "Fortune est déjà configuré.",
+      "single_instance_allowed": "Fortune est déjà configuré.",
+      "reconfigure_successful": "La configuration a été modifiée."
+    }
+  },
+  "config_subentries": {
+    "profile": {
+      "initiate_flow": {
+        "user": "Ajouter un profil fortune"
+      },
+      "entry_type": "Profil fortune",
+      "step": {
+        "user": {
+          "title": "Ajouter un profil fortune",
+          "description": "Un profil est un appareil avec un capteur qui affiche la citation actuelle et un bouton pour en tirer une nouvelle.",
+          "data": {
+            "name": "Nom",
+            "databases": "Bases de données",
+            "sources": "Sources",
+            "lists": "Listes (-a / -o)",
+            "equal": "Fichiers de taille égale (-e)",
+            "length_filter": "Longueur (-s / -l)",
+            "length": "Limite court/long (-n)",
+            "fit_state": "255 caractères au maximum",
+            "show_file": "Afficher le fichier source (-c)",
+            "interval": "Intervalle de tirage"
+          },
+          "data_description": {
+            "name": "Nom du profil et de son appareil.",
+            "databases": "Bases de données à utiliser, pondérées par leur taille (ou à parts égales avec -e). Combinées avec Sources ; si les deux sont vides, toutes les bases standard sont utilisées. Les bases dans off/ sont choquantes.",
+            "sources": "Facultatif, pour des pourcentages : fichiers, dossiers ou « all », chacun éventuellement précédé d'un pourcentage, p. ex. « 90% startrek ». Les bases sélectionnées ci-dessus se partagent le reste.",
+            "lists": "Standard ne tire que des citations inoffensives ; Toutes les listes (-a) inclut les choquantes ; Choquantes uniquement (-o) tire seulement de off/.",
+            "equal": "Considérer tous les fichiers comme de taille égale au lieu de les pondérer par leur nombre de citations.",
+            "length_filter": "Uniquement les citations courtes (-s), uniquement les longues (-l), ou toutes.",
+            "length": "Longueur maximale en caractères encore considérée comme courte. Par défaut 160.",
+            "fit_state": "Ne tirer que des citations qui tiennent entièrement dans l'état du capteur (limite de Home Assistant : 255 caractères), pour que rien ne soit coupé. Fonctionne comme -s avec -n 255 ; un -n plus petit s'applique toujours. Incompatible avec « longues uniquement » (-l).",
+            "show_file": "Faire précéder la citation du fichier dont elle provient, comme fortune -c.",
+            "interval": "Minutes entre deux tirages automatiques. Avec 0, une citation n'est tirée que sur demande du bouton ou d'une action."
+          }
+        },
+        "reconfigure": {
+          "title": "Modifier le profil fortune",
+          "description": "Un profil est un appareil avec un capteur qui affiche la citation actuelle et un bouton pour en tirer une nouvelle.",
+          "data": {
+            "name": "Nom",
+            "databases": "Bases de données",
+            "sources": "Sources",
+            "lists": "Listes (-a / -o)",
+            "equal": "Fichiers de taille égale (-e)",
+            "length_filter": "Longueur (-s / -l)",
+            "length": "Limite court/long (-n)",
+            "fit_state": "255 caractères au maximum",
+            "show_file": "Afficher le fichier source (-c)",
+            "interval": "Intervalle de tirage"
+          },
+          "data_description": {
+            "name": "Nom du profil et de son appareil.",
+            "databases": "Bases de données à utiliser, pondérées par leur taille (ou à parts égales avec -e). Combinées avec Sources ; si les deux sont vides, toutes les bases standard sont utilisées. Les bases dans off/ sont choquantes.",
+            "sources": "Facultatif, pour des pourcentages : fichiers, dossiers ou « all », chacun éventuellement précédé d'un pourcentage, p. ex. « 90% startrek ». Les bases sélectionnées ci-dessus se partagent le reste.",
+            "lists": "Standard ne tire que des citations inoffensives ; Toutes les listes (-a) inclut les choquantes ; Choquantes uniquement (-o) tire seulement de off/.",
+            "equal": "Considérer tous les fichiers comme de taille égale au lieu de les pondérer par leur nombre de citations.",
+            "length_filter": "Uniquement les citations courtes (-s), uniquement les longues (-l), ou toutes.",
+            "length": "Longueur maximale en caractères encore considérée comme courte. Par défaut 160.",
+            "fit_state": "Ne tirer que des citations qui tiennent entièrement dans l'état du capteur (limite de Home Assistant : 255 caractères), pour que rien ne soit coupé. Fonctionne comme -s avec -n 255 ; un -n plus petit s'applique toujours. Incompatible avec « longues uniquement » (-l).",
+            "show_file": "Faire précéder la citation du fichier dont elle provient, comme fortune -c.",
+            "interval": "Minutes entre deux tirages automatiques. Avec 0, une citation n'est tirée que sur demande du bouton ou d'une action."
+          }
+        }
+      },
+      "error": {
+        "unknown_source": "Aucun fichier ou dossier fortune nommé {detail}.",
+        "bad_percent": "Pourcentage non valide {detail} : un nombre entre 0 et 100 suivi de % doit précéder un fichier.",
+        "percent_over": "Les pourcentages totalisent {detail}%, plus de 100%.",
+        "percent_under": "Les pourcentages totalisent {detail}%, moins de 100%, et aucune source ne reste pour prendre le reste.",
+        "percent_no_room": "Les pourcentages totalisent déjà 100%, les sources sans pourcentage ne seraient donc jamais choisies.",
+        "no_matching_fortunes": "Aucune citation ne respecte la limite de {detail} caractères (fortune lui-même tournerait en boucle ici).",
+        "short_and_long": "« Courtes uniquement » (ou « 255 caractères au maximum ») et « longues uniquement » ne peuvent pas être combinés.",
+        "bad_length": "La limite de longueur doit être d'au moins 1.",
+        "no_databases": "Aucune base de données fortune trouvée.",
+        "bad_dat_file": "Le fichier d'index {detail} est endommagé ; recréez-le avec l'action strfile.",
+        "read_error": "Impossible de lire les bases de données fortune : {detail}"
+      },
+      "abort": {
+        "reconfigure_successful": "La configuration a été modifiée."
+      }
+    }
+  },
+  "device": {
+    "library": {
+      "name": "Bases de données Fortune"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "fortune": {
+        "name": "Fortune"
+      },
+      "cookie_file": {
+        "name": "Fichier source"
+      },
+      "databases": {
+        "name": "Bases de données"
+      },
+      "fortunes": {
+        "name": "Citations"
+      },
+      "offensive_fortunes": {
+        "name": "Citations choquantes"
+      }
+    },
+    "button": {
+      "draw": {
+        "name": "Tirer une nouvelle citation"
+      }
+    },
+    "select": {
+      "lists": {
+        "name": "Listes",
+        "state": {
+          "standard": "Standard (inoffensives)",
+          "all": "Toutes les listes (-a)",
+          "offensive": "Choquantes uniquement (-o)"
+        }
+      }
+    }
+  },
+  "selector": {
+    "length_filter": {
+      "options": {
+        "any": "Toute longueur",
+        "short": "Courtes uniquement (-s)",
+        "long": "Longues uniquement (-l)"
+      }
+    },
+    "lists": {
+      "options": {
+        "standard": "Standard (inoffensives)",
+        "all": "Toutes les listes (-a)",
+        "offensive": "Choquantes uniquement (-o)"
+      }
+    }
+  },
+  "issues": {
+    "profile_invalid": {
+      "title": "Le profil fortune {profile} ne fonctionne pas",
+      "description": "Le profil fortune {profile} ne peut tirer aucune citation avec ses paramètres, par exemple parce qu'une source n'existe plus ou que la limite de longueur exclut tout. Ouvrez Paramètres > Appareils et services > Fortune et reconfigurez le profil."
+    }
+  },
+  "exceptions": {
+    "unknown_source": {
+      "message": "Aucun fichier ou dossier fortune nommé {source}."
+    },
+    "bad_percent": {
+      "message": "Pourcentage non valide {value} : un nombre entre 0 et 100 suivi de % doit précéder un fichier."
+    },
+    "percent_over": {
+      "message": "Les pourcentages totalisent {total}%, plus de 100%."
+    },
+    "percent_under": {
+      "message": "Les pourcentages totalisent {total}%, moins de 100%, et aucune source ne reste pour prendre le reste."
+    },
+    "percent_no_room": {
+      "message": "Les pourcentages totalisent déjà 100%, les sources sans pourcentage ne seraient donc jamais choisies."
+    },
+    "no_matching_fortunes": {
+      "message": "Aucune citation ne respecte la limite de {length} caractères (fortune lui-même tournerait en boucle ici)."
+    },
+    "short_and_long": {
+      "message": "« Courtes uniquement » (ou « 255 caractères au maximum ») et « longues uniquement » ne peuvent pas être combinés."
+    },
+    "bad_length": {
+      "message": "La limite de longueur doit être d'au moins 1."
+    },
+    "no_databases": {
+      "message": "Aucune base de données fortune trouvée."
+    },
+    "bad_dat_file": {
+      "message": "Le fichier d'index {file} est endommagé ; recréez-le avec l'action strfile."
+    },
+    "read_error": {
+      "message": "Impossible de lire les bases de données fortune : {error}"
+    },
+    "no_fortunes_in_file": {
+      "message": "Le fichier {file} ne contient aucune citation."
+    },
+    "bad_pattern": {
+      "message": "Motif non valide {pattern} : {error}"
+    },
+    "entry_not_found": {
+      "message": "Aucune configuration Fortune avec l'ID {entry_id}."
+    },
+    "entry_not_loaded": {
+      "message": "L'intégration Fortune n'est pas chargée."
+    },
+    "setup_failed": {
+      "message": "Impossible de charger les bases de données fortune : {error}"
+    },
+    "draw_failed": {
+      "message": "Aucune citation n'a pu être tirée pour {profile} ; voir la réparation ou le journal."
+    },
+    "bad_file_name": {
+      "message": "{file} n'est pas un nom de fichier valide dans le dossier de vos propres bases de données."
+    },
+    "file_not_found": {
+      "message": "Le fichier {file} n'existe pas dans le dossier de vos propres bases de données."
+    }
+  },
+  "services": {
+    "get": {
+      "name": "Obtenir une citation",
+      "description": "Donne une maxime au hasard, comme fortune avec ses options.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Configuration",
+          "description": "La configuration Fortune à utiliser. Peut rester vide."
+        },
+        "sources": {
+          "name": "Sources",
+          "description": "Facultatif : fichiers, dossiers ou « all », chacun éventuellement précédé d'un pourcentage, p. ex. « 90% startrek 10% pratchett » ou « off/art ». Vide signifie toutes les bases standard."
+        },
+        "all": {
+          "name": "Toutes les listes (-a)",
+          "description": "Choisir parmi toutes les listes de maximes, y compris les choquantes."
+        },
+        "offensive": {
+          "name": "Choquantes uniquement (-o)",
+          "description": "Choisir uniquement parmi les bases choquantes (fortune-mod -o)."
+        },
+        "length_filter": {
+          "name": "Longueur (-s / -l)",
+          "description": "Uniquement les citations courtes (-s), uniquement les longues (-l), ou toutes."
+        },
+        "length": {
+          "name": "Limite court/long (-n)",
+          "description": "Longueur maximale en caractères encore considérée comme courte. Par défaut 160."
+        },
+        "equal": {
+          "name": "Fichiers de taille égale (-e)",
+          "description": "Considérer tous les fichiers comme de taille égale au lieu de les pondérer par leur nombre de citations."
+        },
+        "show_file": {
+          "name": "Afficher le fichier source (-c)",
+          "description": "Faire précéder la citation du fichier dont elle provient, comme fortune -c."
+        },
+        "wait": {
+          "name": "Attendre (-w)",
+          "description": "Attendre avant de répondre pendant une durée calculée d'après la longueur de la citation, pour qu'on puisse la lire (au moins 6 secondes, 20 caractères par seconde)."
+        }
+      }
+    },
+    "search": {
+      "name": "Rechercher des citations",
+      "description": "Renvoie toutes les citations correspondant à un motif, comme fortune -m. Le champ database est une base fortune valide.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Configuration",
+          "description": "La configuration Fortune à utiliser. Peut rester vide."
+        },
+        "sources": {
+          "name": "Sources",
+          "description": "Facultatif : fichiers, dossiers ou « all », chacun éventuellement précédé d'un pourcentage, p. ex. « 90% startrek 10% pratchett » ou « off/art ». Vide signifie toutes les bases standard."
+        },
+        "all": {
+          "name": "Toutes les listes (-a)",
+          "description": "Choisir parmi toutes les listes de maximes, y compris les choquantes."
+        },
+        "offensive": {
+          "name": "Choquantes uniquement (-o)",
+          "description": "Choisir uniquement parmi les bases choquantes (fortune-mod -o)."
+        },
+        "length_filter": {
+          "name": "Longueur (-s / -l)",
+          "description": "Uniquement les citations courtes (-s), uniquement les longues (-l), ou toutes."
+        },
+        "length": {
+          "name": "Limite court/long (-n)",
+          "description": "Longueur maximale en caractères encore considérée comme courte. Par défaut 160."
+        },
+        "show_file": {
+          "name": "Afficher le fichier source (-c)",
+          "description": "Placer le nom du fichier source entre parenthèses avant chaque résultat dans le texte database, comme fortune -m avec la sortie d'erreur redirigée dans le fichier."
+        },
+        "pattern": {
+          "name": "Motif (-m)",
+          "description": "Expression régulière de base comme dans grep, p. ex. « Rincewind » ou « Ferengi.*profit »."
+        },
+        "ignore_case": {
+          "name": "Ignorer la casse (-i)",
+          "description": "Ignorer les majuscules et minuscules pour le motif."
+        },
+        "max_results": {
+          "name": "Résultats maximum",
+          "description": "Renvoyer au plus ce nombre de résultats ; le nombre total est toujours indiqué."
+        }
+      }
+    },
+    "list_files": {
+      "name": "Lister les fichiers fortune",
+      "description": "Renvoie les fichiers qui seraient utilisés et leurs probabilités, comme fortune -f.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Configuration",
+          "description": "La configuration Fortune à utiliser. Peut rester vide."
+        },
+        "sources": {
+          "name": "Sources",
+          "description": "Facultatif : fichiers, dossiers ou « all », chacun éventuellement précédé d'un pourcentage, p. ex. « 90% startrek 10% pratchett » ou « off/art ». Vide signifie toutes les bases standard."
+        },
+        "all": {
+          "name": "Toutes les listes (-a)",
+          "description": "Choisir parmi toutes les listes de maximes, y compris les choquantes."
+        },
+        "offensive": {
+          "name": "Choquantes uniquement (-o)",
+          "description": "Choisir uniquement parmi les bases choquantes (fortune-mod -o)."
+        },
+        "length_filter": {
+          "name": "Longueur (-s / -l)",
+          "description": "Uniquement les citations courtes (-s), uniquement les longues (-l), ou toutes."
+        },
+        "length": {
+          "name": "Limite court/long (-n)",
+          "description": "Longueur maximale en caractères encore considérée comme courte. Par défaut 160."
+        },
+        "equal": {
+          "name": "Fichiers de taille égale (-e)",
+          "description": "Considérer tous les fichiers comme de taille égale au lieu de les pondérer par leur nombre de citations."
+        }
+      }
+    },
+    "strfile": {
+      "name": "Créer l'index (strfile)",
+      "description": "Crée l'index .dat d'un fichier texte du dossier de vos propres bases de données pour que fortune l'utilise. Les citations sont séparées par des lignes ne contenant que %.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Configuration",
+          "description": "La configuration Fortune à utiliser. Peut rester vide."
+        },
+        "file": {
+          "name": "Fichier",
+          "description": "Nom de fichier relatif au dossier de vos propres bases de données, p. ex. « mes-citations » ou « off/mes-blagues »."
+        },
+        "rotated": {
+          "name": "Encodé en ROT13",
+          "description": "Le fichier texte est encodé en ROT13, comme le sont traditionnellement les bases choquantes."
+        }
+      }
+    }
+  }
+}

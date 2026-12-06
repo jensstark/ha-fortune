@@ -249,3 +249,33 @@ async def test_long_fortune_state(hass: HomeAssistant, init_integration: MockCon
     assert state.state.endswith("…") and len(state.state) <= 255
     assert state.attributes["text"] == text
     assert state.attributes["truncated"] is True
+
+
+def test_translations_complete() -> None:
+    """Every language has exactly the keys and placeholders of strings.json."""
+    import json
+    from pathlib import Path
+    import re
+
+    base = Path(__file__).parent.parent / "custom_components" / "fortune"
+    placeholder = re.compile(r"\{[a-z_]+\}")
+
+    def flat(obj: Any, prefix: str = "") -> dict[str, str]:
+        if isinstance(obj, dict):
+            out: dict[str, str] = {}
+            for key, value in obj.items():
+                out.update(flat(value, f"{prefix}/{key}"))
+            return out
+        return {prefix: obj}
+
+    reference = flat(json.loads((base / "strings.json").read_text(encoding="utf-8")))
+    languages = sorted(p.stem for p in (base / "translations").glob("*.json"))
+    assert languages == ["de", "en", "es", "fr", "it"]
+    for lang in languages:
+        data = flat(json.loads((base / "translations" / f"{lang}.json").read_text("utf-8")))
+        assert data.keys() == reference.keys(), lang
+        for key, text in reference.items():
+            assert sorted(placeholder.findall(data[key])) == sorted(placeholder.findall(text)), (
+                lang,
+                key,
+            )

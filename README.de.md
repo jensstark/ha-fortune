@@ -13,7 +13,8 @@ den vollständigen englischen Spruch-Datenbanken von
 - alle Optionen der Manpage: `-a -c -e -f -i -l -m -n -s -w` und
   `[n%] datei/verzeichnis/all`, dazu `-o` aus fortune-mod
 - eigene Datenbanken im klassischen strfile-Format
-- Benutzeroberfläche auf Deutsch und Englisch
+- Benutzeroberfläche auf Englisch, Französisch, Italienisch, Deutsch und
+  Spanisch, passend zur Sprache deines Home Assistant
 
 ## Was die Integration anlegt
 

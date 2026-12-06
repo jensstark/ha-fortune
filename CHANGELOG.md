@@ -4,7 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/).
 
-## 1.3.1 - 2026-12-06
+## 1.4.0 - 2026-12-06
+
+### Added
+- French, Italian and Spanish user interface (EFIGS together with English and
+  German): setup, profiles, entity names, dropdown options, repairs, errors and
+  all actions follow the language of Home Assistant.
+- A test checks that every language has all keys and placeholders.
 
 ### Changed
 - Documentation: the example dashboard uses a plain button for a new fortune

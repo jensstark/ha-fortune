@@ -43,11 +43,15 @@ Test coverage of the integration is 100 %; keep it above 95 %
 
 ## Translations
 
-The user interface is English (`strings.json`, `translations/en.json`) and
-German (`translations/de.json`).
+The user interface follows the Home Assistant language in English
+(`strings.json`, `translations/en.json`), French (`fr.json`), Italian
+(`it.json`), German (`de.json`) and Spanish (`es.json`) – EFIGS.
 
 - `strings.json` and `translations/en.json` must stay identical.
-- Every key needs both languages; add new keys to all three files.
+- Every key needs every language; add new keys to all six files.
+  `test_translations_complete` checks keys and `{placeholders}`.
+- French uses the formal *vous*, German, Italian and Spanish the informal
+  form, as Home Assistant itself does.
 - Exceptions use translation keys (`exception-translations` rule); the keys of
   `FortuneError` in `engine.py` are listed under `exceptions` and, where the
   profile flow can show them, under `config_subentries.profile.error`.

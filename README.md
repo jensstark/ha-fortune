@@ -16,7 +16,8 @@ with the complete English databases of
 - every option of the man page: `-a -c -e -f -i -l -m -n -s -w` and
   `[n%] file/dir/all`, plus `-o` from fortune-mod
 - your own databases in the classic strfile format
-- user interface in English and German
+- user interface in English, French, Italian, German and Spanish, following
+  the language of your Home Assistant
 
 ## What the integration creates
 
