@@ -274,6 +274,9 @@ def test_translations_complete() -> None:
     for lang in languages:
         data = flat(json.loads((base / "translations" / f"{lang}.json").read_text("utf-8")))
         assert data.keys() == reference.keys(), lang
+        for text in data.values():
+            # hassfest rejects anything that looks like a [%key:...] reference
+            assert not re.search(r"\[[^\]]*%\]", text), (lang, text)
         for key, text in reference.items():
             assert sorted(placeholder.findall(data[key])) == sorted(placeholder.findall(text)), (
                 lang,
