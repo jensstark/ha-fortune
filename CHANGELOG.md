@@ -8,15 +8,19 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 - Profile card for dashboards (`custom:fortune-profile-card`), shipped with the
-  integration and loaded automatically: every database as a tick box in two
-  groups (inoffensive / offensive) with its number of fortunes and a
-  percentage field, *All* and *None* buttons per group, plus lists, length,
-  no repeats, interval, daily draw time, free sources and the switches.
-  Changes are checked by drawing once and saved at once. Administrators only.
-  The settings dialog stays as it is; both change the same profile.
-- Profile management in the card: switch between profiles, add a new one,
-  copy, rename and delete (with a confirmation click). With `profile:` in the
-  card configuration the card stays on that one profile.
+  integration and loaded automatically, built from Home Assistant's own
+  elements:
+  - profiles: switch between them, add a new one, copy, rename and delete
+    (with a confirmation click); with `profile:` in the card configuration the
+    card stays on that one profile;
+  - databases as chips in two groups (inoffensive / offensive), each with
+    *All* and *None*;
+  - *Shares*: a percentage field for every selected database;
+  - *Settings*: lists, length, no repeats, interval, daily draw time, the
+    switches and free sources.
+
+  Every change is checked by drawing once and saved at once. Administrators
+  only. The settings dialog stays as it is; both change the same profile.
 
 ## 1.5.3 - 2026-12-06
 
