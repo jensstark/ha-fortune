@@ -49,6 +49,7 @@
             "equal": "Equal file sizes (-e)",
             "length_filter": "Length (-s / -l)",
             "length": "Short/long limit (-n)",
+            "fit_state": "At most 255 characters",
             "show_file": "Show cookie file (-c)",
             "interval": "Draw interval"
           },
@@ -60,6 +61,7 @@
             "equal": "Consider all fortune files to be of equal size instead of weighting them by their number of fortunes.",
             "length_filter": "Only short fortunes (-s), only long ones (-l), or any.",
             "length": "Longest fortune length in characters still considered short. Default 160.",
+            "fit_state": "Only draw fortunes that fit completely into the sensor state (a Home Assistant limit of 255 characters), so nothing is cut. Works like -s with -n 255; a smaller -n still applies. Cannot be combined with long only (-l).",
             "show_file": "Prefix the fortune with the cookie file it came from, as fortune -c does.",
             "interval": "Minutes between automatically drawn fortunes. 0 draws only when the button or an action asks for it."
           }
@@ -75,6 +77,7 @@
             "equal": "Equal file sizes (-e)",
             "length_filter": "Length (-s / -l)",
             "length": "Short/long limit (-n)",
+            "fit_state": "At most 255 characters",
             "show_file": "Show cookie file (-c)",
             "interval": "Draw interval"
           },
@@ -86,6 +89,7 @@
             "equal": "Consider all fortune files to be of equal size instead of weighting them by their number of fortunes.",
             "length_filter": "Only short fortunes (-s), only long ones (-l), or any.",
             "length": "Longest fortune length in characters still considered short. Default 160.",
+            "fit_state": "Only draw fortunes that fit completely into the sensor state (a Home Assistant limit of 255 characters), so nothing is cut. Works like -s with -n 255; a smaller -n still applies. Cannot be combined with long only (-l).",
             "show_file": "Prefix the fortune with the cookie file it came from, as fortune -c does.",
             "interval": "Minutes between automatically drawn fortunes. 0 draws only when the button or an action asks for it."
           }
@@ -98,7 +102,7 @@
         "percent_under": "The percentages add up to {detail}%, less than 100%, and no source is left to take the rest.",
         "percent_no_room": "The percentages already add up to 100%, so sources without a percentage would never be chosen.",
         "no_matching_fortunes": "No fortune matches the length limit of {detail} characters (fortune itself would loop forever here).",
-        "short_and_long": "Short only and long only cannot be combined.",
+        "short_and_long": "Short only (or at most 255 characters) and long only cannot be combined.",
         "bad_length": "The length limit must be at least 1.",
         "no_databases": "No fortune databases found.",
         "bad_dat_file": "The index file {detail} is damaged; recreate it with the strfile action.",
@@ -190,7 +194,7 @@
       "message": "No fortune matches the length limit of {length} characters (fortune itself would loop forever here)."
     },
     "short_and_long": {
-      "message": "Short only and long only cannot be combined."
+      "message": "Short only (or at most 255 characters) and long only cannot be combined."
     },
     "bad_length": {
       "message": "The length limit must be at least 1."

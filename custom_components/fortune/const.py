@@ -23,6 +23,7 @@ CONF_EQUAL: Final = "equal"
 CONF_LENGTH_FILTER: Final = "length_filter"
 CONF_LENGTH: Final = "length"
 CONF_SHOW_FILE: Final = "show_file"
+CONF_FIT_STATE: Final = "fit_state"  # only fortunes that fit into a state
 CONF_INTERVAL: Final = "interval"
 
 ATTR_CONFIG_ENTRY_ID: Final = "config_entry_id"

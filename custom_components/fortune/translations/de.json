@@ -49,6 +49,7 @@
             "equal": "Gleich große Dateien (-e)",
             "length_filter": "Länge (-s / -l)",
             "length": "Grenze kurz/lang (-n)",
+            "fit_state": "Höchstens 255 Zeichen",
             "show_file": "Spruchdatei anzeigen (-c)",
             "interval": "Ziehintervall"
           },
@@ -60,6 +61,7 @@
             "equal": "Alle Spruchdateien als gleich groß betrachten, statt sie nach der Zahl ihrer Sprüche zu gewichten.",
             "length_filter": "Nur kurze Sprüche (-s), nur lange (-l) oder beliebige.",
             "length": "Größte Länge in Zeichen, die noch als kurz gilt. Standard 160.",
+            "fit_state": "Nur Sprüche ziehen, die vollständig in den Sensorzustand passen (Grenze von Home Assistant: 255 Zeichen), damit nichts abgeschnitten wird. Wirkt wie -s mit -n 255; ein kleineres -n gilt weiter. Nicht zusammen mit „nur lange“ (-l).",
             "show_file": "Dem Spruch die Spruchdatei voranstellen, aus der er stammt, wie bei fortune -c.",
             "interval": "Minuten zwischen automatisch gezogenen Sprüchen. Bei 0 wird nur auf Knopfdruck oder per Aktion gezogen."
           }
@@ -75,6 +77,7 @@
             "equal": "Gleich große Dateien (-e)",
             "length_filter": "Länge (-s / -l)",
             "length": "Grenze kurz/lang (-n)",
+            "fit_state": "Höchstens 255 Zeichen",
             "show_file": "Spruchdatei anzeigen (-c)",
             "interval": "Ziehintervall"
           },
@@ -86,6 +89,7 @@
             "equal": "Alle Spruchdateien als gleich groß betrachten, statt sie nach der Zahl ihrer Sprüche zu gewichten.",
             "length_filter": "Nur kurze Sprüche (-s), nur lange (-l) oder beliebige.",
             "length": "Größte Länge in Zeichen, die noch als kurz gilt. Standard 160.",
+            "fit_state": "Nur Sprüche ziehen, die vollständig in den Sensorzustand passen (Grenze von Home Assistant: 255 Zeichen), damit nichts abgeschnitten wird. Wirkt wie -s mit -n 255; ein kleineres -n gilt weiter. Nicht zusammen mit „nur lange“ (-l).",
             "show_file": "Dem Spruch die Spruchdatei voranstellen, aus der er stammt, wie bei fortune -c.",
             "interval": "Minuten zwischen automatisch gezogenen Sprüchen. Bei 0 wird nur auf Knopfdruck oder per Aktion gezogen."
           }
@@ -98,7 +102,7 @@
         "percent_under": "Die Prozentangaben ergeben zusammen {detail} %, weniger als 100 %, und es gibt keine Quelle für den Rest.",
         "percent_no_room": "Die Prozentangaben ergeben schon 100 %, Quellen ohne Prozentangabe kämen nie an die Reihe.",
         "no_matching_fortunes": "Kein Spruch passt zur Längengrenze von {detail} Zeichen (fortune selbst würde hier endlos suchen).",
-        "short_and_long": "„Nur kurze“ und „nur lange“ lassen sich nicht kombinieren.",
+        "short_and_long": "„Nur kurze“ (oder „Höchstens 255 Zeichen“) und „nur lange“ lassen sich nicht kombinieren.",
         "bad_length": "Die Längengrenze muss mindestens 1 sein.",
         "no_databases": "Keine Spruch-Datenbanken gefunden.",
         "bad_dat_file": "Die Indexdatei {detail} ist beschädigt; lege sie mit der Aktion strfile neu an.",
@@ -190,7 +194,7 @@
       "message": "Kein Spruch passt zur Längengrenze von {length} Zeichen (fortune selbst würde hier endlos suchen)."
     },
     "short_and_long": {
-      "message": "„Nur kurze“ und „nur lange“ lassen sich nicht kombinieren."
+      "message": "„Nur kurze“ (oder „Höchstens 255 Zeichen“) und „nur lange“ lassen sich nicht kombinieren."
     },
     "bad_length": {
       "message": "Die Längengrenze muss mindestens 1 sein."

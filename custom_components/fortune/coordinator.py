@@ -19,6 +19,7 @@ from .const import (
     CONF_ALL,
     CONF_DATABASES,
     CONF_EQUAL,
+    CONF_FIT_STATE,
     CONF_INTERVAL,
     CONF_LENGTH,
     CONF_LENGTH_FILTER,
@@ -34,6 +35,7 @@ from .const import (
     LISTS_ALL,
     LISTS_OFFENSIVE,
     LISTS_STANDARD,
+    MAX_STATE_LENGTH,
 )
 from .engine import OFFENSIVE_DIR, Fortune, FortuneError, FortuneLibrary, Options
 
@@ -85,13 +87,18 @@ def lists_data(choice: str) -> dict[str, bool]:
 def options_from(data: Mapping[str, Any]) -> Options:
     """Translate profile or action data into fortune options."""
     length_filter = data.get(CONF_LENGTH_FILTER)
+    length = int(data.get(CONF_LENGTH, DEFAULT_LENGTH))
+    # "At most 255 characters" is -s with -n capped at the state limit, so every
+    # drawn fortune fits into the sensor state uncut. With -l it is rejected
+    # like -s -l (short_and_long).
+    fit = bool(data.get(CONF_FIT_STATE, False))
     return Options(
         all_forts=bool(data.get(CONF_ALL, False)),
         offensive=bool(data.get(CONF_OFFENSIVE, False)),
         equal=bool(data.get(CONF_EQUAL, False)),
-        short_only=length_filter == LENGTH_SHORT,
+        short_only=length_filter == LENGTH_SHORT or fit,
         long_only=length_filter == LENGTH_LONG,
-        length=int(data.get(CONF_LENGTH, DEFAULT_LENGTH)),
+        length=min(length, MAX_STATE_LENGTH) if fit and length_filter != LENGTH_LONG else length,
         sources=[
             *str(data.get(CONF_SOURCES) or "").split(),
             *(str(name) for name in data.get(CONF_DATABASES) or []),

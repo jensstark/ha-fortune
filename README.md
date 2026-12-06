@@ -77,6 +77,7 @@ Requires Home Assistant 2026.3 or newer.
 | Equal file sizes | `-e` | every file equally likely instead of weighted by its number of fortunes |
 | Length | `-s` / `-l` | short only, long only or any |
 | Short/long limit | `-n` | default 160 characters |
+| At most 255 characters | `-s -n 255` | only fortunes that fit completely into the sensor state, so nothing is cut; a smaller limit above still applies; not with *long only* |
 | Show cookie file | `-c` | `formatted` starts with `(file)` and `%` |
 | Draw interval | | minutes; 0 = only via the button, `homeassistant.update_entity` or an action |
 
@@ -147,13 +148,34 @@ automation:
           message: "{{ cookie.text }}"
 ```
 
-The full text of a profile on a Markdown card:
+### Showing the whole fortune
 
-```yaml
-type: markdown
-content: >
-  {{ state_attr('sensor.fortune_fortune', 'text') }}
-```
+Entity and tile cards show the sensor state: one line, at most 255 characters.
+To see a fortune complete and formatted as `fortune` prints it (line breaks,
+indented `-- Author` lines, ASCII art), put the `text` attribute into a
+Markdown card as a code block. This dashboard view shows the fortune, a
+button for a new one and the list choice:
+
+````yaml
+title: Fortune
+path: fortune
+cards:
+  - type: markdown
+    title: Fortune
+    content: |
+      ```text
+      {{ state_attr('sensor.fortune_fortune', 'text') }}
+      ```
+  - type: tile
+    entity: button.fortune_draw_new_fortune
+  - type: tile
+    entity: select.fortune_lists
+````
+
+Replace the entity IDs with those of your profile (with a German interface
+they are `sensor.fortune_spruch`, `button.fortune_neuen_spruch_ziehen` and
+`select.fortune_listen`). If you prefer short fortunes that fit any card,
+turn on *At most 255 characters* in the profile.
 
 Every Ferengi rule about profit:
 
@@ -190,7 +212,8 @@ Databases are read when the integration loads and after `fortune.strfile`.
 - A sensor state can hold at most 255 characters (a Home Assistant limit).
   Longer fortunes end with `…` in the state and `truncated` is `true`; the
   complete text is in the `text` attribute, which is not recorded in the
-  history. Show it with the Markdown card above instead of an entity card.
+  history. Show it with the Markdown card above instead of an entity card,
+  or turn on *At most 255 characters* in the profile.
 - Only English databases are bundled; your own can be in any language.
 - Where the real fortune loops forever on impossible length requests (man
   page, `-n`), the integration reports an error.

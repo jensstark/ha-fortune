@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/).
 
+## 1.3.0 - 2026-12-06
+
+### Added
+- Profile option *At most 255 characters*: only fortunes that fit completely
+  into the sensor state are drawn (like `-s -n 255`), so nothing is cut.
+- Documentation: a ready-made dashboard view with a Markdown card that shows
+  the complete fortune as a code block, formatted as `fortune` prints it,
+  plus the draw button and the list choice.
+
 ## 1.2.0 - 2026-12-06
 
 ### Changed

@@ -74,6 +74,7 @@ Voraussetzung: Home Assistant 2026.3 oder neuer.
 | Gleich große Dateien | `-e` | jede Datei gleich wahrscheinlich statt nach Spruchzahl |
 | Länge | `-s` / `-l` | nur kurze, nur lange oder beliebige |
 | Grenze kurz/lang | `-n` | Standard 160 Zeichen |
+| Höchstens 255 Zeichen | `-s -n 255` | nur Sprüche, die vollständig in den Sensorzustand passen, damit nichts abgeschnitten wird; eine kleinere Grenze oben gilt weiter; nicht zusammen mit „nur lange“ |
 | Spruchdatei anzeigen | `-c` | `formatted` beginnt mit `(datei)` und `%` |
 | Ziehintervall | | Minuten; 0 = nur per Taste, `homeassistant.update_entity` oder Aktion |
 
@@ -144,13 +145,34 @@ automation:
           message: "{{ keks.text }}"
 ```
 
-Der vollständige Text eines Profils auf einer Markdown-Karte:
+### Den ganzen Spruch anzeigen
 
-```yaml
-type: markdown
-content: >
-  {{ state_attr('sensor.fortune_spruch', 'text') }}
-```
+Entitäts- und Kachelkarten zeigen den Sensorzustand: eine Zeile, höchstens
+255 Zeichen. Vollständig und so formatiert, wie `fortune` ihn ausgibt
+(Zeilenumbrüche, eingerückte „-- Autor“-Zeilen, ASCII-Art), zeigt ihn eine
+Markdown-Karte mit dem Attribut `text` als Codeblock. Diese Dashboard-Ansicht
+zeigt den Spruch, eine Taste für einen neuen und die Listenwahl:
+
+````yaml
+title: Fortune
+path: fortune
+cards:
+  - type: markdown
+    title: Fortune
+    content: |
+      ```text
+      {{ state_attr('sensor.fortune_spruch', 'text') }}
+      ```
+  - type: tile
+    entity: button.fortune_neuen_spruch_ziehen
+  - type: tile
+    entity: select.fortune_listen
+````
+
+Die Entitäts-IDs gegen die deines Profils tauschen (mit englischer Oberfläche
+heißen sie `sensor.fortune_fortune`, `button.fortune_draw_new_fortune` und
+`select.fortune_lists`). Wer lieber kurze Sprüche hat, die in jede Karte
+passen, schaltet im Profil „Höchstens 255 Zeichen“ ein.
 
 Alle Ferengi-Regeln über Profit:
 
@@ -187,7 +209,8 @@ Datenbanken werden beim Laden der Integration und nach `fortune.strfile` gelesen
 - Ein Sensorzustand fasst höchstens 255 Zeichen (Grenze von Home Assistant).
   Längere Sprüche enden im Zustand mit `…`, `truncated` ist dann `true`; der
   vollständige Text steht im Attribut `text`, das nicht im Verlauf gespeichert
-  wird. Zum Anzeigen die Markdown-Karte oben statt einer Entitätskarte nehmen.
+  wird. Zum Anzeigen die Markdown-Karte oben statt einer Entitätskarte nehmen
+  oder im Profil „Höchstens 255 Zeichen“ einschalten.
 - Mitgeliefert werden nur englische Datenbanken; eigene in jeder Sprache sind
   möglich.
 - Wo das echte fortune bei unerfüllbaren Längenwünschen endlos sucht (Manpage,

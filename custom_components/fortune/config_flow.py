@@ -32,6 +32,7 @@ from .const import (
     CONF_ALL,
     CONF_DATABASES,
     CONF_EQUAL,
+    CONF_FIT_STATE,
     CONF_INTERVAL,
     CONF_LENGTH,
     CONF_LENGTH_FILTER,
@@ -100,6 +101,9 @@ def _profile_schema(
             ): NumberSelector(
                 NumberSelectorConfig(min=1, max=100000, step=1, mode=NumberSelectorMode.BOX)
             ),
+            vol.Required(
+                CONF_FIT_STATE, default=defaults.get(CONF_FIT_STATE, False)
+            ): BooleanSelector(),
             vol.Required(
                 CONF_SHOW_FILE, default=defaults.get(CONF_SHOW_FILE, False)
             ): BooleanSelector(),
@@ -174,6 +178,7 @@ class FortuneConfigFlow(ConfigFlow, domain=DOMAIN):
                                     CONF_EQUAL: False,
                                     CONF_LENGTH_FILTER: LENGTH_ANY,
                                     CONF_LENGTH: DEFAULT_LENGTH,
+                                    CONF_FIT_STATE: False,
                                     CONF_SHOW_FILE: False,
                                     CONF_INTERVAL: DEFAULT_INTERVAL,
                                 }
