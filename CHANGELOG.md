@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/).
 
+## 1.5.6 - 2026-12-14
+
+### Security
+- The `sources` of `fortune.get`, `fortune.search` and `fortune.list_files`
+  (and of profiles) only reach databases inside the library folders: absolute
+  paths and `..` segments are rejected, and symbolic links that lead out of
+  the library folders are not followed. Before, any logged-in user could read
+  or list text files elsewhere that had a `.dat` file next to them.
+
 ## 1.5.5 - 2026-12-06
 
 ### Fixed

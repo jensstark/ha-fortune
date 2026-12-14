@@ -126,9 +126,7 @@ def test_bad_sources(lib: FortuneLibrary, sources: list[str], key: str) -> None:
 
 
 def test_explicit_paths(lib: FortuneLibrary, tmp_path: Path) -> None:
-    """Absolute paths and off/ names."""
-    path = str(tmp_path / "fortunes" / "funny")
-    assert lib.get(Options(sources=[path])).file == path
+    """off/ names work; nothing outside the library roots can be reached."""
     assert lib.get(Options(sources=["off/funny"])).offensive
     assert lib.get(Options(sources=["off"])).offensive
 
@@ -249,3 +247,49 @@ def test_bundled_databases() -> None:
     assert "Ferengi Rule of Acquisition" in lib.get(Options(sources=["rules-of-acquisition"])).text
     off = lib.get(Options(offensive=True))
     assert off.offensive and off.text.strip()
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "ABSOLUTE",
+        "../outside/secret",
+        "../outside",
+        "dir/../../outside/secret",
+        "off/../../outside/secret",
+        "..\\outside\\secret",
+        "..",
+    ],
+)
+def test_sources_stay_inside_roots(lib: FortuneLibrary, tmp_path: Path, source: str) -> None:
+    """Absolute paths and '..' are rejected, even for files that exist."""
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    _db(outside / "secret", ["top secret"])
+    if source == "ABSOLUTE":
+        source = str(outside / "secret")
+    for call in (
+        lambda: lib.get(Options(sources=[source])),
+        lambda: lib.list_files(Options(sources=[source])),
+        lambda: lib.search("secret", Options(sources=[source])),
+    ):
+        with pytest.raises(FortuneError) as err:
+            call()
+        assert err.value.key == "unknown_source"
+    # The legitimate databases still work.
+    assert lib.get(Options(sources=["funny"])).text
+
+
+def test_symlinks_out_of_roots_are_ignored(lib: FortuneLibrary, tmp_path: Path) -> None:
+    """A symlink inside a root that points outside it is not followed."""
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    _db(outside / "secret", ["top secret"])
+    root = tmp_path / "fortunes"
+    (root / "link").symlink_to(outside / "secret")
+    (root / "link.dat").symlink_to(outside / "secret.dat")
+    (root / "linkdir").symlink_to(outside, target_is_directory=True)
+    for name in ("link", "linkdir"):
+        with pytest.raises(FortuneError):
+            lib.get(Options(sources=[name]))
+    assert "link" not in lib.all_names()

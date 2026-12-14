@@ -337,7 +337,18 @@ class FortuneLibrary:
         """Forget cached headers, e.g. after strfile."""
         self._cache.clear()
 
+    def _inside_roots(self, path: str) -> bool:
+        """Tell whether path, with symlinks resolved, lies inside one of the roots."""
+        real = os.path.realpath(path)
+        for root in self.roots:
+            real_root = os.path.realpath(root)
+            if real == real_root or real.startswith(real_root + os.sep):
+                return True
+        return False
+
     def _file(self, path: str, name: str, offensive: bool) -> FortuneFile | None:
+        if not self._inside_roots(path) or not self._inside_roots(path + ".dat"):
+            return None
         if not (os.path.isfile(path) and os.path.isfile(path + ".dat")):
             return None
         key = os.path.abspath(path)
@@ -349,6 +360,8 @@ class FortuneLibrary:
 
     def _dir_files(self, path: str, prefix: str, offensive: bool) -> list[FortuneFile]:
         out: list[FortuneFile] = []
+        if not self._inside_roots(path):
+            return out
         try:
             entries = sorted(os.listdir(path))
         except OSError:
@@ -400,22 +413,29 @@ class FortuneLibrary:
             return Node("all", None, children=[Node(f.name, None, file=f) for f in files])
 
         candidates: list[tuple[str, str, bool]] = []  # (path, name, offensive)
-        if os.path.isabs(spec):
-            off = os.path.basename(os.path.dirname(spec.rstrip("/"))) == OFFENSIVE_DIR
-            candidates.append((spec, spec, off))
-        else:
-            clean = spec.strip("/")
-            explicit_off = clean.startswith(OFFENSIVE_DIR + "/") or clean == OFFENSIVE_DIR
-            for root in self.roots:
-                if explicit_off:
-                    candidates.append((os.path.join(root, clean), clean, True))
-                    continue
-                if not opts.offensive or opts.all_forts:
-                    candidates.append((os.path.join(root, clean), clean, False))
-                if opts.offensive or opts.all_forts:
-                    candidates.append(
-                        (os.path.join(root, OFFENSIVE_DIR, clean), f"{OFFENSIVE_DIR}/{clean}", True)
-                    )
+        clean = spec.replace("\\", "/")
+        parts = clean.split("/")
+        if (
+            os.path.isabs(spec)
+            or clean.startswith("/")
+            or os.path.splitdrive(spec)[0]
+            or ".." in parts
+        ):
+            # Sources name databases inside the library roots only; absolute
+            # paths and ".." could reach any file on the system.
+            raise FortuneError("unknown_source", source=spec)
+        clean = clean.strip("/")
+        explicit_off = clean.startswith(OFFENSIVE_DIR + "/") or clean == OFFENSIVE_DIR
+        for root in self.roots:
+            if explicit_off:
+                candidates.append((os.path.join(root, clean), clean, True))
+                continue
+            if not opts.offensive or opts.all_forts:
+                candidates.append((os.path.join(root, clean), clean, False))
+            if opts.offensive or opts.all_forts:
+                candidates.append(
+                    (os.path.join(root, OFFENSIVE_DIR, clean), f"{OFFENSIVE_DIR}/{clean}", True)
+                )
 
         found: list[Node] = []
         names: set[str] = set()
